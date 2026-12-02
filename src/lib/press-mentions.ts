@@ -30,20 +30,20 @@ const PRESS_MENTIONS: PressMention[] = [
     languages: ['nl'],
   },
   {
+    publication: 'Tips & Trucs',
+    kind: 'print',
+    image: { src: '/media/tips-en-trucs-nov-2026.jpg', width: 1239, height: 1752 },
+    details: 'nr. 11, november 2026: artikel met handleiding',
+    logo: { src: '/images/press/press-tips-en-trucs.png', width: 229, height: 50 },
+    languages: ['nl'],
+  },
+  {
     publication: 'Computer Idee',
     kind: 'print',
     image: { src: '/media/computer-idee-19.jpg', width: 1239, height: 1752 },
     pdf: '/media/AliasVault_Computer-Idee_19-2026.pdf',
     details: 'nr. 19, september 2026: artikel van 4 pagina’s met handleiding',
     logo: { src: '/images/press/press-computer-idee.png', width: 174, height: 60 },
-    languages: ['nl'],
-  },
-  {
-    publication: 'Tips & Trucs',
-    kind: 'print',
-    image: { src: '/media/tips-en-trucs-nov-2026.jpg', width: 1239, height: 1752 },
-    details: 'nr. 11, november 2026: artikel met handleiding',
-    logo: { src: '/images/press/press-tips-en-trucs.png', width: 229, height: 50 },
     languages: ['nl'],
   },
   {

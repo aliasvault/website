@@ -66,6 +66,7 @@
     "tagline": "Onafhankelijk. Open source. End-to-end versleuteld. Gebruik onze managed service in de EU, of host het zelf.",
     "cta": "Maak je gratis vault",
     "github": "GitHub",
+    "rating": "<strong>{average}</strong> uit {count} beoordelingen",
     "alt": {
       "githubStars": "GitHub repo sterren",
       "appStore": "Download op de App Store",
@@ -1627,9 +1628,31 @@
     "title": "Documentatie",
     "description": "Technische documentatie voor AliasVault: installatie, self-hosting, architectuur, API-referentie en geavanceerde configuratiehandleidingen."
   },
+  "featuredIn": {
+    "title": "AliasVault in de Nederlandse media",
+    "readArticle": "Lees het artikel (PDF)",
+    "kinds": {
+      "print": "Tijdschrift",
+      "article": "Artikel",
+      "listing": "Downloads",
+      "video": "Video"
+    }
+  },
+  "storeRatings": {
+    "title": "AliasVault in cijfers",
+    "description": "Sinds 2024 vertrouwen duizenden mensen elke dag op AliasVault om hun wachtwoorden en e-mailadressen privé te houden, in onze cloud of op hun eigen server.",
+    "footnote": "Beoordelingen uit de App Store, Google Play, Chrome Web Store en Firefox Add-ons samen. Cijfers van {month}.",
+    "averageLabel": "uit {count} beoordelingen",
+    "starsLabel": "{average} van de 5 sterren",
+    "usage": {
+      "cloudRegistrations": "cloudgebruikers",
+      "selfHostedDownloads": "self-hosted downloads",
+      "emailAliasesCreated": "e-mailaliassen in de cloud"
+    }
+  },
   "statistics": {
     "title": "Cijfers",
-    "description": "Belangrijke cijfers die AliasVault's groeiende impact op digitale privacy weergeven. Cijfers: november 2026.",
+    "description": "Belangrijke cijfers die AliasVault's groeiende impact op digitale privacy weergeven. Cijfers: december 2026.",
     "githubStars": "GitHub sterren",
     "cloudRegistrations": "Cloud gebruikers",
     "selfHostedDownloads": "Self-hosted downloads",

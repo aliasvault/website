@@ -12,6 +12,10 @@ import Video from "@/components/Video";
 import RecentBlogAndNews from "@/components/Blog/RecentBlogs";
 import { getTranslations } from 'next-intl/server';
 import { generatePageSEOMetadata } from '@/lib/seo-utils';
+import FeaturedIn from "@/components/FeaturedIn";
+import StoreRatings from "@/components/StoreRatings";
+import { getStoreRatings } from "@/lib/store-ratings";
+import { getGitHubStars } from "@/lib/github-stars";
 
 export async function generateMetadata({
   params
@@ -36,6 +40,8 @@ interface HomeProps {
 
 export default async function Home({ params }: HomeProps) {
   const { locale } = await params;
+  const ratings = getStoreRatings(locale);
+  const githubStars = await getGitHubStars();
 
   return (
     <>
@@ -43,11 +49,13 @@ export default async function Home({ params }: HomeProps) {
         <ScrollHandler />
       </Suspense>
       <ScrollUp />
-      <Hero />
+      <Hero rating={{ average: ratings.average, count: ratings.count }} githubStars={githubStars} />
+      <FeaturedIn locale={locale} />
       <Video />
       <Features />
       <SectionSpacing withBorder />
       <AboutSectionOne />
+      <StoreRatings locale={locale} ratings={ratings} />
       <SectionSpacing className="pt-16" />
       <CallToAction />
       <SectionSpacing withBorder className="pt-16 md:pt-20" />

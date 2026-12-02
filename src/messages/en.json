@@ -66,6 +66,7 @@
     "tagline": "Independent. Open source. End-to-end encrypted. Use our managed service, or host it yourself.",
     "cta": "Create your free vault",
     "github": "GitHub",
+    "rating": "<strong>{average}</strong> from {count} ratings",
     "alt": {
       "githubStars": "GitHub Repo stars",
       "appStore": "Download on the App Store",
@@ -1627,9 +1628,31 @@
     "title": "Documentation",
     "description": "Technical documentation for AliasVault: installation, self-hosting, architecture, API reference and advanced configuration guides."
   },
+  "featuredIn": {
+    "title": "Featured in",
+    "readArticle": "Read the article (PDF)",
+    "kinds": {
+      "print": "Magazine",
+      "article": "Article",
+      "listing": "Downloads",
+      "video": "Video"
+    }
+  },
+  "storeRatings": {
+    "title": "AliasVault in numbers",
+    "description": "Since 2024, thousands of people have trusted AliasVault every day to keep their passwords and email addresses private, in our cloud or on their own server.",
+    "footnote": "Ratings from the App Store, Google Play, Chrome Web Store and Firefox Add-ons combined. Figures as of {month}.",
+    "averageLabel": "from {count} ratings",
+    "starsLabel": "{average} out of 5 stars",
+    "usage": {
+      "cloudRegistrations": "cloud users",
+      "selfHostedDownloads": "self-hosted downloads",
+      "emailAliasesCreated": "email aliases in the cloud"
+    }
+  },
   "statistics": {
     "title": "Statistics",
-    "description": "Key numbers that show AliasVault's growing impact on digital privacy (as of November 2026).",
+    "description": "Key numbers that show AliasVault's growing impact on digital privacy (as of December 2026).",
     "githubStars": "GitHub Stars",
     "cloudRegistrations": "Cloud User Registrations",
     "selfHostedDownloads": "Self-hosted Downloads",
