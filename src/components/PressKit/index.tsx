@@ -2,13 +2,13 @@
 import PressKitEN from './PressKitEN';
 import PressKitNL from './PressKitNL';
 
-const PressKit = ({ locale }: { locale: string }) => {
+const PressKit = ({ locale, githubStars }: { locale: string; githubStars: number | null }) => {
 
   if (locale === 'nl') {
-    return <PressKitNL />;
+    return <PressKitNL githubStars={githubStars} />;
   }
 
-  return <PressKitEN />;
+  return <PressKitEN githubStars={githubStars} />;
 };
 
 export default PressKit;

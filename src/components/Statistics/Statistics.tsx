@@ -1,5 +1,7 @@
 "use client";
 import { useTranslations } from "next-intl";
+import { GITHUB_STARS_FALLBACK, formatStarCount } from "@/lib/github-stars";
+import { USAGE_STATS } from "@/lib/usage-stats";
 
 interface StatisticItemProps {
   number: string;
@@ -25,7 +27,8 @@ const StatisticItem = ({ number, label, icon }: StatisticItemProps) => {
   );
 };
 
-const Statistics = () => {
+/** Press kit numbers. `githubStars` is the live count, fetched on the server by the page. */
+const Statistics = ({ githubStars }: { githubStars: number | null }) => {
   const t = useTranslations("statistics");
 
   return (
@@ -41,7 +44,7 @@ const Statistics = () => {
         <div className="mx-auto max-w-6xl">
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             <StatisticItem
-              number="3.6k"
+              number={formatStarCount(githubStars ?? GITHUB_STARS_FALLBACK)}
               label={t("githubStars")}
               icon={
                 <svg className="h-8 w-8 text-primary" fill="currentColor" viewBox="0 0 24 24">
@@ -51,7 +54,7 @@ const Statistics = () => {
             />
 
             <StatisticItem
-              number="24k"
+              number={USAGE_STATS.cloudRegistrations}
               label={t("cloudRegistrations")}
               icon={
                 <svg className="h-8 w-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -61,21 +64,21 @@ const Statistics = () => {
             />
 
             <StatisticItem
-              number="500k+"
-              label={t("selfHostedDownloads")}
+              number={USAGE_STATS.emailAliasesCreated}
+              label={t("emailAliasesCreated")}
               icon={
                 <svg className="h-8 w-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
               }
             />
 
             <StatisticItem
-              number="140k"
-              label={t("emailAliasesCreated")}
+              number={USAGE_STATS.selfHostedDownloads}
+              label={t("selfHostedDownloads")}
               icon={
                 <svg className="h-8 w-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10" />
                 </svg>
               }
             />

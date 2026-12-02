@@ -4,6 +4,7 @@ import PressKitContent from "@/components/PressKit";
 import { getTranslations } from "next-intl/server";
 import { Metadata } from "next";
 import { generatePageSEOMetadata } from '@/lib/seo-utils';
+import { getGitHubStars } from '@/lib/github-stars';
 
 export async function generateMetadata({
   params
@@ -24,7 +25,7 @@ export async function generateMetadata({
 
 const PressKitPage = async ({ params }: { params: Promise<{ locale: string }> }) => {
   const { locale } = await params;
-  const t = await getTranslations();
+  const [t, githubStars] = await Promise.all([getTranslations(), getGitHubStars()]);
 
   return (
     <Page>
@@ -32,7 +33,7 @@ const PressKitPage = async ({ params }: { params: Promise<{ locale: string }> })
         pageName={t('pressKit.title')}
         description={t('pressKit.pageDescription')}
       />
-      <PressKitContent locale={locale} />
+      <PressKitContent locale={locale} githubStars={githubStars} />
     </Page>
   );
 };

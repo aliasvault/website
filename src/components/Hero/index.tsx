@@ -2,12 +2,24 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import Badge from "../Common/Badge";
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import { motion, useReducedMotion } from "framer-motion";
 import { useLayoutEffect, useMemo, useState } from "react";
 import AnimatedBackground, { HeroWaves } from "./AnimatedBackground";
 import { buttonClasses } from "@/components/Common/Button";
+import Badge from "@/components/Common/Badge";
+import Stars from "@/components/Common/Stars";
+import { formatStarCount } from "@/lib/github-stars";
+
+/** AliasVault store/extension badges under the hero buttons. */
+const PLATFORMS = [
+  { alt: "appStore", href: "https://apps.apple.com/app/id6745490915", iconLight: "/images/app-store/apple-light.svg", iconDark: "/images/app-store/apple-dark.svg" },
+  { alt: "android", href: "https://play.google.com/store/apps/details?id=net.aliasvault.app", iconLight: "/images/app-store/android.svg", iconDark: "/images/app-store/android.svg" },
+  { alt: "chrome", href: "https://chromewebstore.google.com/detail/aliasvault/bmoggiinmnodjphdjnmpcnlleamkfedj", iconLight: "/images/browser-icons/chrome.svg", iconDark: "/images/browser-icons/chrome.svg" },
+  { alt: "firefox", href: "https://addons.mozilla.org/en-US/firefox/addon/aliasvault/", iconLight: "/images/browser-icons/firefox.svg", iconDark: "/images/browser-icons/firefox.svg" },
+  { alt: "edge", href: "https://microsoftedge.microsoft.com/addons/detail/aliasvault/kabaanafahnjkfkplbnllebdmppdemfo", iconLight: "/images/browser-icons/edge.svg", iconDark: "/images/browser-icons/edge.svg" },
+  { alt: "safari", href: "https://apps.apple.com/app/id6743163173", iconLight: "/images/browser-icons/safari.svg", iconDark: "/images/browser-icons/safari.svg" },
+] as const;
 
 const useNarrowViewport = () => {
   const [narrow, setNarrow] = useState(false);
@@ -21,14 +33,18 @@ const useNarrowViewport = () => {
   return narrow;
 };
 
-const Hero = () => {
+interface HeroProps {
+  rating?: { average: number; count: number };
+  githubStars?: number | null;
+}
+
+const Hero = ({ rating, githubStars }: HeroProps) => {
   const t = useTranslations('hero');
+  const format = useFormatter();
   const hasLongTitleWord = (t.raw('title') as string).split(/\s+/).some((word) => word.length > 12);
   const prefersReducedMotion = useReducedMotion();
   const narrowViewport = useNarrowViewport();
-  /** Boolean only — `useReducedMotion()` is `null` before subscribe; including raw null in deps recreated variants and could re-trigger the entrance on desktop. */
   const reduceMotion = prefersReducedMotion === true;
-  // Springs + stagger are noticeably janky on iOS when combined with hero paint cost.
   const { containerVariants, itemVariants, imageVariants, badgeContainerVariants, badgeVariants } =
     useMemo(() => {
       if (reduceMotion) {
@@ -241,7 +257,7 @@ const Hero = () => {
                   </Link>
                   <Link
                     href="https://github.com/aliasvault/aliasvault"
-                    className="inline-flex items-center justify-center py-4 text-base font-semibold transition-all duration-300 hover:text-primary dark:text-white dark:hover:text-primary"
+                    className="group inline-flex items-center justify-center py-4 text-base font-semibold transition-colors duration-300 hover:text-primary dark:text-white dark:hover:text-primary"
                   >
                     <svg
                       className="mr-2 h-5 w-5"
@@ -255,106 +271,57 @@ const Hero = () => {
                         clipRule="evenodd"
                       />
                     </svg>
-                    {t('github')} <Image
-                      className="inline-block ml-3"
-                      alt={t('alt.githubStars')}
-                      src="https://img.shields.io/github/stars/aliasvault/aliasvault"
-                      width={90}
-                      height={20}
-                      unoptimized
-                    />
+                    {t('github')}
+                    {/* Mirrors GitHub's own Star button (Primer colours), with the live count. */}
+                    <span
+                      className="ml-3 inline-flex h-7 items-center gap-1.5 rounded-md border border-[#1f2328]/15 bg-[#f6f8fa] px-2.5 text-xs font-medium text-[#24292f] transition-colors duration-200 group-hover:border-[#1f2328]/40 group-hover:bg-[#eaeef2] group-hover:text-[#1f2328] dark:border-[#f0f6fc]/10 dark:bg-[#21262d] dark:text-[#c9d1d9] dark:group-hover:border-[#f0f6fc]/30 dark:group-hover:bg-[#30363d] dark:group-hover:text-[#f0f6fc]"
+                      title={t('alt.githubStars')}
+                    >
+                      <svg className="h-4 w-4 fill-[#59636e] transition-colors duration-200 group-hover:fill-[#9a6700] dark:fill-[#9198a1] dark:group-hover:fill-[#e3b341]" viewBox="0 0 16 16" aria-hidden="true">
+                        <path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Zm0 2.445L6.615 5.5a.75.75 0 0 1-.564.41l-3.097.45 2.24 2.184a.75.75 0 0 1 .216.664l-.528 3.084 2.769-1.456a.75.75 0 0 1 .698 0l2.77 1.456-.53-3.084a.75.75 0 0 1 .216-.664l2.24-2.183-3.096-.45a.75.75 0 0 1-.564-.41L8 2.694Z" />
+                      </svg>
+                      Star
+                      {typeof githubStars === 'number' && (
+                        <span className="rounded-full bg-[#818b98]/20 px-1.5 py-0.5 font-semibold leading-none transition-colors duration-200 group-hover:bg-[#818b98]/30 dark:bg-[#656c76]/40 dark:group-hover:bg-[#656c76]/60">
+                          {formatStarCount(githubStars)}
+                        </span>
+                      )}
+                    </span>
                   </Link>
                 </motion.div>
                 <motion.div
-                  className="mt-6 flex items-center justify-center lg:justify-start space-x-2"
+                  className="mt-6 flex flex-wrap items-center justify-center gap-2 lg:justify-start"
                   variants={badgeContainerVariants}
                   initial="hidden"
                   animate="visible"
                 >
-                  {/* Apple App Store Badge */}
-                  <motion.div variants={badgeVariants}>
-                    <Badge
-                      href="https://apps.apple.com/app/id6745490915"
-                      iconLight="/images/app-store/apple-light.svg"
-                      iconDark="/images/app-store/apple-dark.svg"
-                      alt={t('alt.appStore')}
-                    />
-                  </motion.div>
-
-                  {/* Android Play Store Badge */}
-                  <motion.div variants={badgeVariants}>
-                    <Badge
-                      href="https://play.google.com/store/apps/details?id=net.aliasvault.app"
-                      iconLight="/images/app-store/android.svg"
-                      iconDark="/images/app-store/android.svg"
-                      alt={t('alt.android')}
-                    />
-                  </motion.div>
-
-                  {/* Chrome Extension Badge */}
-                  <motion.div variants={badgeVariants}>
-                    <Badge
-                      href="https://chromewebstore.google.com/detail/aliasvault/bmoggiinmnodjphdjnmpcnlleamkfedj"
-                      iconLight="/images/browser-icons/chrome.svg"
-                      iconDark="/images/browser-icons/chrome.svg"
-                      alt={t('alt.chrome')}
-                    />
-                  </motion.div>
-
-                  {/* Firefox Extension Badge */}
-                  <motion.div variants={badgeVariants}>
-                    <Badge
-                      href="https://addons.mozilla.org/en-US/firefox/addon/aliasvault/"
-                      iconLight="/images/browser-icons/firefox.svg"
-                      iconDark="/images/browser-icons/firefox.svg"
-                      alt={t('alt.firefox')}
-                    />
-                  </motion.div>
-
-                  {/* Microsoft Edge Extension Badge */}
-                  <motion.div variants={badgeVariants}>
-                    <Badge
-                      href="https://microsoftedge.microsoft.com/addons/detail/aliasvault/kabaanafahnjkfkplbnllebdmppdemfo"
-                      iconLight="/images/browser-icons/edge.svg"
-                      iconDark="/images/browser-icons/edge.svg"
-                      alt={t('alt.edge')}
-                    />
-                  </motion.div>
-
-                  {/* Safari Extension Badge */}
-                  <motion.div variants={badgeVariants}>
-                    <Badge
-                      href="https://apps.apple.com/app/id6743163173"
-                      iconLight="/images/browser-icons/safari.svg"
-                      iconDark="/images/browser-icons/safari.svg"
-                      alt={t('alt.safari')}
-                    />
-                  </motion.div>
-
-                  {/* Brave Extension Badge */}
-                  <motion.div variants={badgeVariants}>
-                    <Badge
-                      href="https://chromewebstore.google.com/detail/aliasvault/bmoggiinmnodjphdjnmpcnlleamkfedj"
-                      iconLight="/images/browser-icons/brave.svg"
-                      iconDark="/images/browser-icons/brave.svg"
-                      alt={t('alt.brave')}
-                    />
-                  </motion.div>
-
-                  {/* Divider */}
-                  <motion.span
-                    className="text-gray-400 dark:text-gray-600 flex items-center"
-                    variants={badgeVariants}
-                  >
-                    -
-                  </motion.span>
-
-                  {/* Made in NL Badge */}
-                  <motion.div className="flex items-center space-x-2" variants={badgeVariants}>
+                  {PLATFORMS.map((p) => (
+                    <motion.div key={p.alt} variants={badgeVariants}>
+                      <Badge href={p.href} iconLight={p.iconLight} iconDark={p.iconDark} alt={t(`alt.${p.alt}`)} />
+                    </motion.div>
+                  ))}
+                  <motion.div variants={badgeVariants} className="ml-2 flex items-center gap-2">
                     <Image src="/images/flags/nl.svg" width={24} height={16} alt={t('alt.madeInNL')} title={t('alt.madeInNL')} />
                     <Image src="/images/flags/gdpr.svg" width={24} height={24} alt={t('alt.gdpr')} title={t('alt.gdpr')} />
                   </motion.div>
                 </motion.div>
+                {rating && (
+                  <motion.div className="mt-4 flex justify-center lg:justify-start" variants={itemVariants}>
+                    <a
+                      href="#ratings"
+                      className="inline-flex items-center gap-2 text-sm text-body-color transition-colors hover:text-black dark:text-body-color-dark dark:hover:text-white"
+                    >
+                      <Stars value={rating.average} />
+                      <span>
+                        {t.rich('rating', {
+                          average: format.number(rating.average, { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
+                          count: rating.count,
+                          strong: (chunks) => <strong className="font-semibold text-black dark:text-white">{chunks}</strong>,
+                        })}
+                      </span>
+                    </a>
+                  </motion.div>
+                )}
               </motion.div>
             </div>
             <div className="w-full px-4 lg:w-1/2">

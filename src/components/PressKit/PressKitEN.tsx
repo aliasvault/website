@@ -8,7 +8,7 @@ import PressKitQuotes from "@/components/PressKit/components/PressKitQuotes";
 import PressKitContact from "@/components/PressKit/components/PressKitContact";
 import Card from "@/components/Common/Card";
 
-const PressKitEN = () => {
+const PressKitEN = ({ githubStars }: { githubStars: number | null }) => {
 
   return (
     <>
@@ -16,7 +16,7 @@ const PressKitEN = () => {
       <PressKitAbout />
 
       {/* Statistics Section */}
-      <Statistics />
+      <Statistics githubStars={githubStars} />
 
       {/* What Makes AliasVault Different */}
       <div className="py-16 md:py-20 lg:py-24">
@@ -330,6 +330,32 @@ const PressKitEN = () => {
                   <div className="group">
                     <div className="flex items-start justify-between">
                       <div className="flex-1">
+                        <span className="font-medium text-black dark:text-white">
+                          Computer!Totaal: article with tutorial
+                        </span>
+                        <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
+                          Dutch print magazine
+                        </p>
+                      </div>
+                      <span className="ml-4 text-xs text-gray-500 dark:text-gray-400">Nov 2026</span>
+                    </div>
+                  </div>
+                  <div className="group">
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
+                        <span className="font-medium text-black dark:text-white">
+                          Tips &amp; Trucs nr. 11: article with tutorial
+                        </span>
+                        <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
+                          Dutch print magazine
+                        </p>
+                      </div>
+                      <span className="ml-4 text-xs text-gray-500 dark:text-gray-400">Nov 2026</span>
+                    </div>
+                  </div>
+                  <div className="group">
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
                         <a
                           href="https://id.nl/huis-en-entertainment/computer-en-gaming/laptops-en-ultrabooks/aliasvault-voor-elk-account-een-andere-identiteit"
                           target="_blank"
@@ -349,7 +375,7 @@ const PressKitEN = () => {
                     <div className="flex items-start justify-between">
                       <div className="flex-1">
                         <span className="font-medium text-black dark:text-white">
-                          Computer Idee nr. 19: 4-page feature article
+                          Computer Idee nr. 19: 4-page article with tutorial
                         </span>
                         <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
                           Dutch print magazine
