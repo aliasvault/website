@@ -55,6 +55,15 @@ const PRESS_MENTIONS: PressMention[] = [
     languages: ['nl'],
   },
   {
+    publication: 'Veiliginternetten.nl',
+    kind: 'article',
+    details: 'Wat is een wachtwoordmanager? AliasVault in het overzicht van Europese wachtwoordmanagers',
+    url: 'https://veiliginternetten.nl/wat-een-wachtwoordmanager/',
+    // Rebuilt from their header logo (check circle + text pill, PP Mori), one colour.
+    logo: { src: '/images/press/press-veiliginternetten.svg', width: 270, height: 52 },
+    languages: ['nl'],
+  },
+  {
     publication: 'Tweakers',
     kind: 'listing',
     details: 'AliasVault 0.32.0 in Tweakers Downloads',

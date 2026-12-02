@@ -59,7 +59,7 @@ const FeaturedIn = async ({ locale }: { locale: string }) => {
             {mentions.map((m) => {
               const title = `${m.publication}: ${m.details}`;
               return (
-                <li key={m.publication} className="flex w-1/2 justify-center px-3 sm:w-1/3 lg:w-1/5">
+                <li key={m.publication} className="flex w-1/2 justify-center px-3 sm:w-1/3 lg:w-1/6">
                   {m.image ? (
                     <CoverLightbox image={m.image} publication={m.publication} caption={m.details} pdf={m.pdf} className={linkClasses}>
                       <Logo mention={m} kind={t(`kinds.${m.kind}`)} />

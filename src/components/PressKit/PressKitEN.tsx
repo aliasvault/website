@@ -358,6 +358,24 @@ const PressKitEN = ({ githubStars }: { githubStars: number | null }) => {
                     <div className="flex items-start justify-between">
                       <div className="flex-1">
                         <a
+                          href="https://veiliginternetten.nl/wat-een-wachtwoordmanager/"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-medium text-primary hover:underline"
+                        >
+                          Veiliginternetten.nl: listed among European password managers
+                        </a>
+                        <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
+                          Dutch online safety information website
+                        </p>
+                      </div>
+                      <span className="ml-4 text-xs text-gray-500 dark:text-gray-400">2026</span>
+                    </div>
+                  </div>
+                  <div className="group">
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
+                        <a
                           href="https://id.nl/huis-en-entertainment/computer-en-gaming/laptops-en-ultrabooks/aliasvault-voor-elk-account-een-andere-identiteit"
                           target="_blank"
                           rel="noopener noreferrer"
