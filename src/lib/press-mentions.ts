@@ -13,6 +13,8 @@ export interface PressMention {
   url?: string
   /** Image shown in a lightbox when the logo is clicked (print: the cover). */
   image?: { src: string; width: number; height: number }
+  /** PDF of the article (in public/media/), offered under the cover in the lightbox. */
+  pdf?: string
   logo: { src: string; width: number; height: number }
   /** Homepage languages that show this mention. */
   languages: Locale[]
@@ -31,6 +33,7 @@ const PRESS_MENTIONS: PressMention[] = [
     publication: 'Computer Idee',
     kind: 'print',
     image: { src: '/media/computer-idee-19.jpg', width: 1239, height: 1752 },
+    pdf: '/media/AliasVault_Computer-Idee_19-2026.pdf',
     details: 'nr. 19, september 2026: artikel van 4 pagina’s met handleiding',
     logo: { src: '/images/press/press-computer-idee.png', width: 174, height: 60 },
     languages: ['nl'],
