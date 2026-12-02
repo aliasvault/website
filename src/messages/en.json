@@ -1641,7 +1641,7 @@
   "storeRatings": {
     "title": "AliasVault in numbers",
     "description": "Since 2024, thousands of people have trusted AliasVault every day to keep their passwords and email addresses private, in our cloud or on their own server.",
-    "footnote": "Ratings from the App Store, Google Play, Chrome Web Store and Firefox Add-ons combined. Figures as of {month}.",
+    "footnote": "(Ratings from the App Store, Google Play, Chrome Web Store and Firefox Add-ons combined. Figures as of {month}.)",
     "averageLabel": "from {count} ratings",
     "starsLabel": "{average} out of 5 stars",
     "usage": {

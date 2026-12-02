@@ -1641,7 +1641,7 @@
   "storeRatings": {
     "title": "AliasVault in cijfers",
     "description": "Sinds 2024 vertrouwen duizenden mensen elke dag op AliasVault om hun wachtwoorden en e-mailadressen privé te houden, in onze cloud of op hun eigen server.",
-    "footnote": "Beoordelingen uit de App Store, Google Play, Chrome Web Store en Firefox Add-ons samen. Cijfers van {month}.",
+    "footnote": "(Beoordelingen uit de App Store, Google Play, Chrome Web Store en Firefox Add-ons samen. Cijfers van {month}.)",
     "averageLabel": "uit {count} beoordelingen",
     "starsLabel": "{average} van de 5 sterren",
     "usage": {
