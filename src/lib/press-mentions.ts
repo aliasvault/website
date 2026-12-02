@@ -69,3 +69,8 @@ export function getStripMentions(locale: string): PressMention[] {
   const lang: Locale = locale === 'nl' ? 'nl' : 'en'
   return PRESS_MENTIONS.filter((m) => m.languages.includes(lang))
 }
+
+/** A mention by publication name, e.g. to open the same cover lightbox from the press kit. */
+export function getPressMention(publication: string): PressMention | undefined {
+  return PRESS_MENTIONS.find((m) => m.publication === publication)
+}

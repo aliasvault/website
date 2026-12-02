@@ -7,6 +7,7 @@ import PressKitScreenshots from "@/components/PressKit/components/PressKitScreen
 import PressKitQuotes from "@/components/PressKit/components/PressKitQuotes";
 import PressKitContact from "@/components/PressKit/components/PressKitContact";
 import Card from "@/components/Common/Card";
+import PrintCoverLink from "@/components/PressKit/components/PrintCoverLink";
 
 const PressKitEN = ({ githubStars }: { githubStars: number | null }) => {
 
@@ -330,9 +331,9 @@ const PressKitEN = ({ githubStars }: { githubStars: number | null }) => {
                   <div className="group">
                     <div className="flex items-start justify-between">
                       <div className="flex-1">
-                        <span className="font-medium text-black dark:text-white">
+                        <PrintCoverLink publication="Computer!Totaal" caption="Dutch print magazine · Nov 2026">
                           Computer!Totaal: article with tutorial
-                        </span>
+                        </PrintCoverLink>
                         <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
                           Dutch print magazine
                         </p>
@@ -343,9 +344,9 @@ const PressKitEN = ({ githubStars }: { githubStars: number | null }) => {
                   <div className="group">
                     <div className="flex items-start justify-between">
                       <div className="flex-1">
-                        <span className="font-medium text-black dark:text-white">
+                        <PrintCoverLink publication="Tips & Trucs" caption="Dutch print magazine · Nov 2026">
                           Tips &amp; Trucs nr. 11: article with tutorial
-                        </span>
+                        </PrintCoverLink>
                         <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
                           Dutch print magazine
                         </p>
@@ -374,9 +375,9 @@ const PressKitEN = ({ githubStars }: { githubStars: number | null }) => {
                   <div className="group">
                     <div className="flex items-start justify-between">
                       <div className="flex-1">
-                        <span className="font-medium text-black dark:text-white">
+                        <PrintCoverLink publication="Computer Idee" caption="Dutch print magazine · Sept 2026">
                           Computer Idee nr. 19: 4-page article with tutorial
-                        </span>
+                        </PrintCoverLink>
                         <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
                           Dutch print magazine
                         </p>
