@@ -1321,8 +1321,8 @@
               "text": "Data Model Updates, Rebuilt Web App, Faster Syncing"
             },
             {
-              "month": "9",
-              "label": "Q3/Q4",
+              "month": "12",
+              "label": "Q4",
               "status": "now",
               "text": "Password/Vault Sharing, FIDO Login",
               "detail": "Building on the new data model, we are adding secure sharing of vaults between accounts. This also lays the groundwork for features we want to build later."
@@ -1330,9 +1330,9 @@
             {
               "month": "12",
               "label": "Q4",
-              "status": "next",
+              "status": "now",
               "text": "Security Audit",
-              "detail": "AliasVault will be audited by an external third party in preparation for the official v1.0 release. Scheduled after the vault architecture work is complete, so the audit covers the core functionality that ships in v1.0."
+              "detail": "An independent third party is auditing AliasVault ahead of the v1.0 release. Once the audit is complete, the full report will be published publicly on our website."
             }
           ]
         },

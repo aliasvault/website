@@ -1321,8 +1321,8 @@
               "text": "Datamodel-updates, vernieuwde web-app, sneller synchroniseren"
             },
             {
-              "month": "9",
-              "label": "Q3/Q4",
+              "month": "12",
+              "label": "Q4",
               "status": "now",
               "text": "Wachtwoorden/Vaults delen, FIDO-auth",
               "detail": "Voortbouwend op het nieuwe datamodel voegen we het veilig delen van vaults tussen accounts toe. Dit legt ook de basis voor toekomstige nieuwe functies."
@@ -1330,9 +1330,9 @@
             {
               "month": "12",
               "label": "Q4",
-              "status": "next",
+              "status": "now",
               "text": "Security audit",
-              "detail": "AliasVault wordt door een externe partij geaudit ter voorbereiding op de officiële v1.0-release. Ingepland nadat het bovenstaande werk aan de vault-architectuur is afgerond, zodat de audit de kernfunctionaliteit dekt die in v1.0 wordt uitgebracht."
+              "detail": "Een onafhankelijke partij voert een security audit uit op AliasVault, ter voorbereiding op de v1.0-release. Na afronding van de audit publiceren we het volledige rapport openbaar op onze website."
             }
           ]
         },
