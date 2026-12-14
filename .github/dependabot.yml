@@ -1,0 +1,42 @@
+# Dependabot version updates: weekly PRs for outdated dependencies.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      payload:
+        patterns:
+          - payload
+          - "@payloadcms/*"
+        update-types: [minor, patch]
+      next:
+        patterns:
+          - next
+          - "@next/*"
+          - eslint-config-next
+        update-types: [minor, patch]
+      react:
+        patterns:
+          - react
+          - react-dom
+          - "@types/react"
+          - "@types/react-dom"
+        update-types: [minor, patch]
+      other:
+        patterns:
+          - "*"
+        update-types: [minor, patch]
+      payload-security:
+        applies-to: security-updates
+        patterns:
+          - payload
+          - "@payloadcms/*"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
