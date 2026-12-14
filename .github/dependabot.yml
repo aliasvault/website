@@ -7,36 +7,33 @@ updates:
       interval: weekly
       day: monday
     open-pull-requests-limit: 5
+    ignore:
+      # Keep @types/node in line with the Node version in the Dockerfile.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     groups:
-      payload:
-        patterns:
-          - payload
-          - "@payloadcms/*"
-        update-types: [minor, patch]
-      next:
-        patterns:
-          - next
-          - "@next/*"
-          - eslint-config-next
-        update-types: [minor, patch]
-      react:
-        patterns:
-          - react
-          - react-dom
-          - "@types/react"
-          - "@types/react-dom"
-        update-types: [minor, patch]
-      other:
+      # All minor and patch updates in one PR.
+      npm-minor-patch:
         patterns:
           - "*"
         update-types: [minor, patch]
-      payload-security:
+      # All major updates in one separate PR, so a breaking upgrade
+      # (e.g. Payload 4) does not hold back the routine updates above.
+      npm-major:
+        patterns:
+          - "*"
+        update-types: [major]
+      # All security fixes in one PR.
+      npm-security:
         applies-to: security-updates
         patterns:
-          - payload
-          - "@payloadcms/*"
+          - "*"
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
+    groups:
+      github-actions:
+        patterns:
+          - "*"
