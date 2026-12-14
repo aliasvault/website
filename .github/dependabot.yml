@@ -1,29 +1,11 @@
-# Dependabot version updates: weekly PRs for outdated dependencies.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: weekly
-      day: monday
-    open-pull-requests-limit: 5
-    ignore:
-      # Keep @types/node in line with the Node version in the Dockerfile.
-      - dependency-name: "@types/node"
-        update-types: ["version-update:semver-major"]
+    open-pull-requests-limit: 0
     groups:
-      # All minor and patch updates in one PR.
-      npm-minor-patch:
-        patterns:
-          - "*"
-        update-types: [minor, patch]
-      # All major updates in one separate PR, so a breaking upgrade
-      # (e.g. Payload 4) does not hold back the routine updates above.
-      npm-major:
-        patterns:
-          - "*"
-        update-types: [major]
-      # All security fixes in one PR.
       npm-security:
         applies-to: security-updates
         patterns:
@@ -32,8 +14,10 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: monthly
+      interval: weekly
+    open-pull-requests-limit: 0
     groups:
-      github-actions:
+      github-actions-security:
+        applies-to: security-updates
         patterns:
           - "*"
