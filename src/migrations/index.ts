@@ -2,6 +2,7 @@ import * as migration_20260624_074028_initial_schema from './20260624_074028_ini
 import * as migration_20260624_193323_help_center_schema from './20260624_193323_help_center_schema';
 import * as migration_20260624_222124_help_rename_schema from './20260624_222124_help_rename_schema';
 import * as migration_20261108_131059_faqs_schema from './20261108_131059_faqs_schema';
+import * as migration_20261214_130829_payload_3_96_upgrade from './20261214_130829_payload_3_96_upgrade';
 
 export const migrations = [
   {
@@ -23,5 +24,10 @@ export const migrations = [
     up: migration_20261108_131059_faqs_schema.up,
     down: migration_20261108_131059_faqs_schema.down,
     name: '20261108_131059_faqs_schema',
+  },
+  {
+    up: migration_20261214_130829_payload_3_96_upgrade.up,
+    down: migration_20261214_130829_payload_3_96_upgrade.down,
+    name: '20261214_130829_payload_3_96_upgrade',
   },
 ];
