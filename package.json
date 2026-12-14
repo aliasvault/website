@@ -53,8 +53,8 @@
   "devDependencies": {
     "@types/aos": "^3.0.7",
     "@types/node": "^20.8.9",
-    "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "autoprefixer": "^10.4.17",
     "postcss": "^8.5.15",
     "prettier": "^3.2.5",
