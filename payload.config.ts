@@ -12,6 +12,7 @@ import { News } from './src/payload/collections/News'
 import { HelpArticles } from './src/payload/collections/HelpArticles'
 import { Faqs } from './src/payload/collections/Faqs'
 import { GitHubReleaseBlock } from './src/payload/blocks/GitHubReleaseBlock'
+import { surveysPlugin } from './src/payload/surveys'
 import { migrations } from './src/migrations'
 import { assertRequiredEnv } from './src/lib/env'
 
@@ -27,6 +28,8 @@ export default buildConfig({
   },
   // Content first in the sidebar, admin collections last.
   collections: [HelpArticles, Faqs, Posts, News, Media, Users],
+  // Adds the Surveys (`forms`) and Survey responses (`form-submissions`) collections.
+  plugins: [surveysPlugin],
   // Enable inline uploads (with a caption field) and the GitHubRelease block so
   // the migrated <ClickableImage>/<GitHubRelease> content validates and renders.
   editor: lexicalEditor({

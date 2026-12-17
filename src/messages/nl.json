@@ -1801,5 +1801,33 @@
         "linkText": "Beveiligingsbeleid (SECURITY.md)"
       }
     }
+  },
+  "survey": {
+    "metaTitle": "Enquête",
+    "metaDescription": "Een anonieme enquête van het AliasVault-team.",
+    "privacy": {
+      "title": "Anonieme enquête",
+      "body": "Alle gegevens worden anoniem opgeslagen op onze eigen servers, zonder koppeling met je IP-adres. De meeste vragen zijn optioneel. Vermeld geen persoonlijke gegevens in je antwoorden."
+    },
+    "required": "Verplicht",
+    "multipleHint": "Selecteer alles wat van toepassing is.",
+    "textHint": "Vermeld geen persoonlijke gegevens.",
+    "selectPlaceholder": "Kies een optie",
+    "submit": "Verzenden",
+    "sending": "Bezig met verzenden…",
+    "honeypot": "Laat dit veld leeg",
+    "closed": {
+      "title": "Deze enquête is gesloten",
+      "body": "Bedankt voor je interesse. Deze enquête neemt geen antwoorden meer aan."
+    },
+    "errors": {
+      "required": "Beantwoord deze vraag.",
+      "invalid": "Kies een van de opties.",
+      "tooLong": "Dit antwoord is te lang.",
+      "summary": "Controleer de gemarkeerde vragen.",
+      "empty": "Beantwoord ten minste één vraag.",
+      "closed": "Deze enquête neemt geen antwoorden meer aan.",
+      "generic": "Er ging iets mis bij het versturen van je antwoorden. Probeer het opnieuw."
+    }
   }
 }

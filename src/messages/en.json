@@ -1801,5 +1801,33 @@
         "linkText": "Security Policy (SECURITY.md)"
       }
     }
+  },
+  "survey": {
+    "metaTitle": "Survey",
+    "metaDescription": "An anonymous survey from the AliasVault team.",
+    "privacy": {
+      "title": "Anonymous survey",
+      "body": "All data is anonymously stored on our own servers, without any link to your IP address. Most questions are optional. Please don't include personal details in your answers."
+    },
+    "required": "Required",
+    "multipleHint": "Select all that apply.",
+    "textHint": "Please don't include personal details.",
+    "selectPlaceholder": "Choose an option",
+    "submit": "Submit",
+    "sending": "Sending…",
+    "honeypot": "Leave this field empty",
+    "closed": {
+      "title": "This survey is closed",
+      "body": "Thanks for your interest. This survey no longer accepts responses."
+    },
+    "errors": {
+      "required": "Please answer this question.",
+      "invalid": "Please choose one of the options.",
+      "tooLong": "This answer is too long.",
+      "summary": "Please check the highlighted questions.",
+      "empty": "Please answer at least one question.",
+      "closed": "This survey no longer accepts responses.",
+      "generic": "Something went wrong while sending your answers. Please try again."
+    }
   }
 }

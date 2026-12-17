@@ -20,6 +20,8 @@ const localeTitles = {
   nl: 'AliasVault Blog'
 };
 
+const cdata = (text: string) => `<![CDATA[${text.replaceAll(']]>', ']]]]><![CDATA[>')}]]>`;
+
 export async function GET(
   request: Request,
   { params }: { params: Promise<{ locale: string }> }
@@ -54,13 +56,13 @@ export async function GET(
         ${alternateLinks}
         ${posts.map((post) => `
           <item>
-            <title><![CDATA[${post.title}]]></title>
-            <link>${baseUrl}${locale === 'en' ? '' : '/' + locale}/${post.type}/${post.slug}</link>
-            <guid>${baseUrl}${locale === 'en' ? '' : '/' + locale}/${post.type}/${post.slug}</guid>
+            <title>${cdata(post.title)}</title>
+            <link>${baseUrl}${locale === 'en' ? '' : '/' + locale}/${post.type}/${encodeURIComponent(post.slug)}</link>
+            <guid>${baseUrl}${locale === 'en' ? '' : '/' + locale}/${post.type}/${encodeURIComponent(post.slug)}</guid>
             <pubDate>${new Date(post.date).toUTCString()}</pubDate>
-            <description><![CDATA[${post.description}]]></description>
-            <category><![CDATA[${post.tags.join(', ')}]]></category>
-            <dc:creator><![CDATA[${post.author.name}]]></dc:creator>
+            <description>${cdata(post.description)}</description>
+            <category>${cdata(post.tags.join(', '))}</category>
+            <dc:creator>${cdata(post.author.name)}</dc:creator>
           </item>
         `).join('')}
       </channel>

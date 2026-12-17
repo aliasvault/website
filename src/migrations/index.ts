@@ -3,6 +3,7 @@ import * as migration_20260624_193323_help_center_schema from './20260624_193323
 import * as migration_20260624_222124_help_rename_schema from './20260624_222124_help_rename_schema';
 import * as migration_20261108_131059_faqs_schema from './20261108_131059_faqs_schema';
 import * as migration_20261214_130829_payload_3_96_upgrade from './20261214_130829_payload_3_96_upgrade';
+import * as migration_20261214_140018_surveys from './20261214_140018_surveys';
 
 export const migrations = [
   {
@@ -29,5 +30,10 @@ export const migrations = [
     up: migration_20261214_130829_payload_3_96_upgrade.up,
     down: migration_20261214_130829_payload_3_96_upgrade.down,
     name: '20261214_130829_payload_3_96_upgrade',
+  },
+  {
+    up: migration_20261214_140018_surveys.up,
+    down: migration_20261214_140018_surveys.down,
+    name: '20261214_140018_surveys',
   },
 ];

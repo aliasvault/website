@@ -136,5 +136,5 @@ export function sectionJsonLd({
 
 /** Serialize for a <script type="application/ld+json"> tag. */
 export function jsonLdScript(data: unknown): string {
-  return JSON.stringify(data)
+  return JSON.stringify(data).replace(/</g, '\\u003c')
 }
