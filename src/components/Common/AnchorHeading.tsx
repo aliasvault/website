@@ -59,6 +59,13 @@ export default function AnchorHeading({
       {derivedId ? (
         <a
           href={`#${derivedId}`}
+          onClick={(e) => {
+            if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            e.preventDefault();
+            window.history.pushState(null, "", `#${derivedId}`);
+            const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            e.currentTarget.parentElement?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+          }}
           className="no-underline hover:underline decoration-primary/30 underline-offset-4"
         >
           {children}

@@ -4,7 +4,7 @@ import { Metadata } from "next";
 import Breadcrumb from "@/components/Common/Breadcrumb";
 import { generatePageSEOMetadata } from "@/lib/seo-utils";
 import { getTranslations } from "next-intl/server";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import Page from "@/components/Common/Page";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -21,14 +21,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 const TermsAndConditionsPage = () => {
   const t = useTranslations();
-  const locale = useLocale();
 
   return (
     <Page>
       <Breadcrumb
         pageName={t('termsAndConditions.title')}
       />
-      <LegalDocument doc={termsAndConditions} locale={locale} />
+      <LegalDocument doc={termsAndConditions} linkableHeadings />
     </Page>
   );
 };
