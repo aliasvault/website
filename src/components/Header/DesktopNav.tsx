@@ -169,12 +169,15 @@ export default function DesktopNav({ entries }: { entries: NavEntry[] }) {
 
               {menu && (
                 // pt-3 keeps the hover area continuous between trigger and panel.
+                // pointer-events-none so a fading panel can't be hovered back open.
                 <div
                   className={`absolute top-full z-20 pt-3 transition-all duration-150 ${panelAlign[menu.align]} ${
-                    isOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"
+                    isOpen
+                      ? "visible translate-y-0 opacity-100"
+                      : "pointer-events-none invisible -translate-y-1 opacity-0"
                   }`}
                 >
-                  <div className="rounded-2xl border border-gray-200 bg-white p-2 shadow-xl shadow-black/[0.08] dark:border-gray-800 dark:bg-gray-dark dark:shadow-black/40">
+                  <div className="rounded-2xl border border-gray-200 bg-white p-2 shadow-xl shadow-black/[0.08] dark:border-white/10 dark:bg-[#242A37] dark:shadow-black/60">
                     <MenuPanel menu={menu} onNavigate={() => setOpen(null)} />
                   </div>
                 </div>

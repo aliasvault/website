@@ -23,10 +23,20 @@ const Header = ({ banner, githubStars }: { banner?: ReactNode; githubStars?: num
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
-    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Snap to the new scroll state on load and page changes; only animate real scrolling.
+  const [animate, setAnimate] = useState(false);
+  useEffect(() => {
+    setAnimate(false);
+    setScrolled(window.scrollY > 10);
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => setAnimate(true));
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [pathname]);
 
   const [mobileOpen, setMobileOpen] = useState(false);
   useEffect(() => setMobileOpen(false), [pathname]);
@@ -44,7 +54,9 @@ const Header = ({ banner, githubStars }: { banner?: ReactNode; githubStars?: num
 
   return (
     <header
-      className={`header fixed inset-x-0 top-0 z-[9999] flex flex-col transition-[background-color,box-shadow] duration-300 ${
+      className={`header fixed inset-x-0 top-0 z-[9999] flex flex-col ${
+        animate ? "transition-[background-color,box-shadow] duration-300" : ""
+      } ${
         mobileOpen
           ? "h-[100dvh] bg-white dark:bg-gray-dark lg:h-auto"
           : scrolled
@@ -53,7 +65,7 @@ const Header = ({ banner, githubStars }: { banner?: ReactNode; githubStars?: num
       }`}
     >
       {banner}
-      <TopBar collapsed={scrolled} githubStars={githubStars} />
+      <TopBar collapsed={scrolled} animate={animate} githubStars={githubStars} />
 
       <div className="container">
         <div className="flex h-[72px] items-center gap-4 xl:gap-8">

@@ -22,12 +22,20 @@ const linkClass = "transition-colors hover:text-primary";
  * Slim utility bar above the main navigation (desktop only): trust signals on
  * the left, status link and language/theme on the right. Collapses on scroll.
  */
-export default function TopBar({ collapsed, githubStars }: { collapsed: boolean; githubStars?: number | null }) {
+export default function TopBar({
+  collapsed,
+  animate,
+  githubStars,
+}: {
+  collapsed: boolean;
+  animate: boolean;
+  githubStars?: number | null;
+}) {
   const t = useTranslations("navigation");
 
   return (
     <div
-      className="hidden transition-[grid-template-rows,opacity] duration-300 ease-out lg:grid"
+      className={`hidden lg:grid ${animate ? "transition-[grid-template-rows,opacity] duration-300 ease-out" : ""}`}
       style={{ gridTemplateRows: collapsed ? "0fr" : "1fr", opacity: collapsed ? 0 : 1 }}
       inert={collapsed}
     >
