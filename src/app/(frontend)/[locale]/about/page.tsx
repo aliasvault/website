@@ -1,4 +1,5 @@
-import AboutSectionOne from "@/components/About/AboutSectionOne";
+import AboutIndependence from "@/components/About/AboutIndependence";
+import AboutTeam from "@/components/About/AboutTeam";
 import Breadcrumb from "@/components/Common/Breadcrumb";
 import Page from "@/components/Common/Page";
 import Founder from "@/components/Founder";
@@ -32,7 +33,8 @@ const AboutPage = async () => {
         pageName={t('about.title')}
         description={t('about.pageDescription')}
       />
-      <AboutSectionOne />
+      <AboutTeam />
+      <AboutIndependence />
       <Founder />
     </Page>
   );

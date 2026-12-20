@@ -276,6 +276,49 @@
     },
     "title": "Over AliasVault",
     "pageDescription": "AliasVault is de wachtwoordmanager uit Nederland, voor jou: open source, end-to-end versleuteld, zelf-gefinancierd en onafhankelijk. Beveilig je wachtwoorden en houd je persoonlijke e-mailadres privé met een uniek alias voor elke website. Gebruik onze managed service in de EU, of host het zelf.",
+    "team": {
+      "title": "Wie zit er achter AliasVault",
+      "subtitle": "AliasVault is een onafhankelijk Nederlands bedrijf, volledig in eigen handen. De oprichter bouwt AliasVault, gesteund door een community van vrijwilligers.",
+      "founder": {
+        "name": "Leendert de Borst",
+        "role": "Founder",
+        "tagline": "Engineer en ondernemer, bouwt sinds 2013 privacytools.",
+        "bio": "Leendert is al sinds 2007 actief met online diensten en bouwt sinds 2011 professioneel software. Tot zijn eigen producten behoort SpamOK.com, de tijdelijke e-maildienst die hij in 2013 lanceerde en nog altijd runt.\n\nNaast zijn eigen projecten werkt Leendert ook als onafhankelijk software-architect en consultant, onder meer ruim tien jaar bij de Tweede Kamer. Daar bouwde hij systemen die het parlementaire proces ondersteunen en de persoonsgegevens van burgers en Kamerleden beschermen. Sinds 2024 leidt hij de architectuur en ontwikkeling van AliasVault.",
+        "focus": "Architectuur, beveiliging, apps, support",
+        "photoAlt": "Leendert de Borst"
+      },
+      "focusLabel": "Werkt aan",
+      "community": {
+        "count": "60+",
+        "title": "En 60+ vrijwilligers",
+        "text": "Mensen die AliasVault vertalen in meer dan 20 talen, nieuwe releases testen, bugs melden, functionaliteiten voorstellen, andere gebruikers helpen en fixes insturen. Zonder hen zou AliasVault niet zijn wat het nu is.",
+        "join": "Word lid van de community",
+        "translate": "Help vertalen",
+        "contributors": "Bekijk de bijdragers"
+      }
+    },
+    "independence": {
+      "title": "Hoe AliasVault wordt gerund",
+      "subtitle": "Een wachtwoordmanager bewaart de sleutels tot je digitale leven. Je wilt dus weten wie erachter zit en of je er op de lange termijn op kunt rekenen.",
+      "items": {
+        "owned": {
+          "title": "In handen van de oprichters",
+          "text": "AliasVault is 100% eigendom van de oprichters. Geen investeerders, geen leningen en geen advertenties, dus we leggen alleen verantwoording af aan onze gebruikers."
+        },
+        "funded": {
+          "title": "Gebouwd voor de lange termijn",
+          "text": "We hebben een <link>roadmap</link> voor de komende jaren en werken daar actief aan, gefinancierd uit eigen spaargeld en los van de omzet op korte termijn. En omdat AliasVault open source en self-hostable is, hangt je vault nooit alleen van ons af."
+        },
+        "history": {
+          "title": "In ontwikkeling sinds 2024",
+          "text": "De ontwikkeling begon in mei 2024 en in december dat jaar volgde de eerste bèta. Elke wijziging sindsdien is openbaar op GitHub."
+        },
+        "security": {
+          "title": "Beveiliging voorop",
+          "text": "Je vault is end-to-end versleuteld, dus alleen jij kunt erin kijken. De code is openbaar en door iedereen te controleren, en onderzoekers die een probleem melden via onze <link>responsible disclosure</link> worden publiekelijk vermeld."
+        }
+      }
+    },
     "sectionOne": {
       "title": "Je privacy. Beschermd.",
       "paragraph": "In een ideale wereld heb je AliasVault niet nodig, in werkelijkheid wel. Veel bedrijven volgen je online activiteit zonder je toestemming, en stellen zo gedetailleerde [shadowProfileLink]schaduwprofielen[/shadowProfileLink] over je samen. Zelfs de meest gerenommeerde bedrijven kunnen slachtoffer worden van [dataBreachLink]datalekken[/dataBreachLink], waardoor je persoonlijke informatie in verkeerde handen valt. AliasVault helpt je online veilig te blijven door je controle te geven over hoe websites je zien en volgen.",
@@ -385,8 +428,8 @@
     },
     "why": {
       "title": "Waarom je steun belangrijk is",
-      "paragraph1": "We werken fulltime aan AliasVault: nieuwe functies, apps voor elk platform en het bijhouden van veranderingen in browsers en besturingssystemen. Daarnaast zijn er externe kosten, zoals onafhankelijke beveiligingsaudits en het draaien van de officiële clouddienst op onze eigen servers.",
-      "paragraph2": "Met donaties kunnen we fulltime aan AliasVault doorwerken en blijven we onafhankelijk, zodat we verantwoording afleggen aan onze gebruikers en niet aan investeerders. Bijdragen via Open Collective zijn zichtbaar op onze openbare Open Collective-pagina.",
+      "paragraph1": "AliasVault is onze hoofdfocus: nieuwe functies, apps voor elk platform en het bijhouden van veranderingen in browsers en besturingssystemen. Daarnaast zijn er externe kosten, zoals onafhankelijke beveiligingsaudits en het draaien van de officiële clouddienst op onze eigen servers.",
+      "paragraph2": "Met donaties kunnen we meer tijd aan AliasVault besteden en blijven we onafhankelijk, zodat we verantwoording afleggen aan onze gebruikers en niet aan investeerders. Bijdragen via Open Collective zijn zichtbaar op onze openbare Open Collective-pagina.",
       "paragraph3": "Aan iedereen die doneert: bedankt! Met jouw vrijblijvende donatie help je AliasVault gratis te houden voor mensen die zelf niet kunnen bijdragen. Zo help je ook hun privacy te beschermen."
     },
     "audience": {

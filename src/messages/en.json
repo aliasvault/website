@@ -276,6 +276,49 @@
     },
     "title": "About AliasVault",
     "pageDescription": "AliasVault is the people's password manager: open source, end-to-end encrypted, self-funded and independent. Secure your passwords and keep your personal email private with a unique alias for every website. Use our managed service, or host it yourself.",
+    "team": {
+      "title": "Who is behind AliasVault",
+      "subtitle": "AliasVault is an independent, founder-owned company from the Netherlands, built by its founder and backed by a community of volunteers.",
+      "founder": {
+        "name": "Leendert de Borst",
+        "role": "Founder",
+        "tagline": "Engineer and entrepreneur, building privacy tools since 2013.",
+        "bio": "Leendert has been running online services since 2007 and building software professionally since 2011. His own products include SpamOK.com, the temporary email service he launched in 2013 and still runs.\n\nAlongside his own projects, Leendert also works as an independent software architect and consultant, including over a decade at the Dutch House of Representatives. There he built systems that support the parliamentary process and protect the personal data of citizens and members of parliament. Since 2024 he leads the architecture and engineering of AliasVault.",
+        "focus": "Architecture, security, apps, support",
+        "photoAlt": "Leendert de Borst"
+      },
+      "focusLabel": "Works on",
+      "community": {
+        "count": "60+",
+        "title": "And 60+ volunteers",
+        "text": "People who translate AliasVault into more than 20 languages, test early releases, report bugs, suggest features, help other users and send in fixes. AliasVault would not be what it is without them.",
+        "join": "Join the community",
+        "translate": "Help translate",
+        "contributors": "See contributors"
+      }
+    },
+    "independence": {
+      "title": "How AliasVault is run",
+      "subtitle": "A password manager holds the keys to your digital life, so you should know who runs it and how long it will be around.",
+      "items": {
+        "owned": {
+          "title": "Owned by its founders",
+          "text": "AliasVault is 100% owned by its founders. There are no investors, no loans and no ads, so we answer to our users only."
+        },
+        "funded": {
+          "title": "Built to last",
+          "text": "We have a <link>roadmap</link> for the coming years and are actively working through it, funded from our own savings and regardless of short-term revenue. And because AliasVault is open source and self-hostable, your vault never depends on us alone."
+        },
+        "history": {
+          "title": "Built since 2024",
+          "text": "Development started in May 2024, and the first beta followed that December. Every change since then is public on GitHub."
+        },
+        "security": {
+          "title": "Security first",
+          "text": "Your vault is end-to-end encrypted, so only you can read it. The code is open for anyone to review, and researchers who report issues through our <link>responsible disclosure</link> program are credited publicly."
+        }
+      }
+    },
     "sectionOne": {
       "title": "Your privacy. Protected.",
       "paragraph": "In an ideal world you don't need AliasVault, in reality you do. Many companies track your online activity without your permission or knowledge, creating [shadowProfileLink]shadow profiles[/shadowProfileLink] of you. Even the most reputable companies can fall victim to [dataBreachLink]data breaches[/dataBreachLink], causing your personal information to fall into the wrong hands. AliasVault helps keep you safe online by letting you control how websites see and track you.",
@@ -385,8 +428,8 @@
     },
     "why": {
       "title": "Why your support matters",
-      "paragraph1": "We work on AliasVault full-time: building new features, apps for every platform, and keeping up with changes in browsers and operating systems. On top of that, there are external costs, such as independent security audits and running the official cloud service on our own servers.",
-      "paragraph2": "Donations help us keep working on AliasVault full-time and stay independent, so we answer to our users rather than to investors. Contributions made via Open Collective are visible on our public collective page.",
+      "paragraph1": "Working on AliasVault is our main focus: building new features, apps for every platform, and keeping up with changes in browsers and operating systems. On top of that, there are external costs, such as independent security audits and running the official cloud service on our own servers.",
+      "paragraph2": "Donations let us spend more time on AliasVault and stay independent, so we answer to our users rather than to investors. Contributions made via Open Collective are visible on our public collective page.",
       "paragraph3": "To everyone who donates: thank you! Your donation also helps keep AliasVault free for people who aren't able to contribute themselves. That way, you're helping protect their privacy too."
     },
     "audience": {
