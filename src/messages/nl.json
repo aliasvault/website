@@ -359,7 +359,8 @@
       },
       "company": {
         "title": "Bedrijfsgegevens",
-        "name": "Bedrijf",
+        "name": "Bedrijfsnaam",
+        "launched": "Gelanceerd in",
         "location": "Gevestigd in",
         "kvk": "KvK-nummer",
         "legalNotice": "Bekijk colofon"

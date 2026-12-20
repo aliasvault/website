@@ -11,14 +11,35 @@ import { getStatusPageUrl } from "@/lib/status-banner";
 const ContactContent = () => {
   const t = useTranslations();
   const statusUrl = getStatusPageUrl();
+  const companyFacts = [
+    { label: t('contact.content.company.name'), value: 'AliasVault' },
+    { label: t('contact.content.company.launched'), value: '2024' },
+    {
+      label: t('contact.content.company.location'),
+      value: (
+        <>
+          <Image
+            src="/images/flags/nl.svg"
+            width={16}
+            height={11}
+            alt=""
+            aria-hidden="true"
+            className="w-4 rounded-[2px] ring-1 ring-black/10 dark:ring-white/10"
+          />
+          {t('footer.location')}
+        </>
+      ),
+    },
+    { label: t('contact.content.company.kvk'), value: '51592193' },
+  ];
 
   return (
     <section className="pb-16 pt-8">
       <div className="container">
         <div className="mx-auto">
           {/* Primary channel and company details */}
-          <div className="mb-12 grid gap-6 lg:grid-cols-3">
-            <Card id="contact" variant="highlight" padding="lg" className="flex flex-col lg:col-span-2">
+          <div className="mb-12 grid gap-6 lg:grid-cols-5 xl:grid-cols-3">
+            <Card id="contact" variant="highlight" padding="lg" className="flex flex-col lg:col-span-3 xl:col-span-2">
               <div className="mb-4 flex items-center gap-4">
                 <IconTile>
                   <FiMail className="h-6 w-6" aria-hidden="true" />
@@ -46,31 +67,15 @@ const ContactContent = () => {
               </ul>
             </Card>
 
-            <Card id="company" padding="lg" className="flex flex-col">
-              <h2 className="mb-5 text-lg font-semibold text-black dark:text-white">{t('contact.content.company.title')}</h2>
-              <dl className="mb-6 space-y-4 text-base">
-                <div>
-                  <dt className="text-sm text-body-color dark:text-body-color-dark">{t('contact.content.company.name')}</dt>
-                  <dd className="font-medium text-black dark:text-white">AliasVault</dd>
-                </div>
-                <div>
-                  <dt className="text-sm text-body-color dark:text-body-color-dark">{t('contact.content.company.location')}</dt>
-                  <dd className="flex items-center gap-2 font-medium text-black dark:text-white">
-                    <Image
-                      src="/images/flags/nl.svg"
-                      width={16}
-                      height={11}
-                      alt=""
-                      aria-hidden="true"
-                      className="w-4 rounded-[2px] ring-1 ring-black/10 dark:ring-white/10"
-                    />
-                    {t('footer.location')}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-sm text-body-color dark:text-body-color-dark">{t('contact.content.company.kvk')}</dt>
-                  <dd className="font-medium text-black dark:text-white">51592193</dd>
-                </div>
+            <Card id="company" padding="lg" className="flex flex-col lg:col-span-2 xl:col-span-1">
+              <h2 className="mb-4 text-lg font-semibold text-black dark:text-white">{t('contact.content.company.title')}</h2>
+              <dl className="mb-6 divide-y divide-body-color/15 text-sm dark:divide-body-color-dark/15">
+                {companyFacts.map(({ label, value }) => (
+                  <div key={label} className="flex items-center justify-between gap-4 py-2.5 first:pt-0 last:pb-0">
+                    <dt className="whitespace-nowrap text-body-color dark:text-body-color-dark">{label}</dt>
+                    <dd className="flex items-center gap-2 text-right font-medium text-black dark:text-white">{value}</dd>
+                  </div>
+                ))}
               </dl>
               <Link href="/legal-notice" className="group mt-auto inline-flex items-center gap-2 text-sm font-medium text-primary">
                 {t('contact.content.company.legalNotice')}

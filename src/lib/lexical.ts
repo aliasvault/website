@@ -211,6 +211,14 @@ export function lexicalToMarkdown(data: any): string {
       case 'horizontalrule':
         blocks.push('---')
         break
+      case 'block': {
+        const f = node.fields
+        if (f?.blockType === 'callToAction' && f.label && f.url) {
+          const parts = [f.title && `**${f.title}**`, f.description, `[${f.label}](${f.url})`]
+          blocks.push(parts.filter(Boolean).join('\n\n'))
+        }
+        break
+      }
       default: {
         const text = inlineToMarkdown(node?.children).trim()
         if (text) blocks.push(text)

@@ -34,6 +34,7 @@ const sizeClasses: Record<ButtonSize, string> = {
 /**
  * Class names for the shared button style. Apply to whatever element fits the
  * use (`Link`, `<a>`, `<button>`), so all buttons share one shape and hover.
+ * `no-underline` keeps prose link styles (e.g. `.rich-text a`) off buttons.
  */
 export function buttonClasses({
   variant = "primary",
@@ -42,7 +43,7 @@ export function buttonClasses({
   className = "",
 }: ButtonClassOptions = {}): string {
   return [
-    "inline-flex items-center justify-center rounded-full font-semibold transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-gray-900",
+    "inline-flex items-center justify-center rounded-full font-semibold no-underline hover:no-underline transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-gray-900",
     variantClasses[variant],
     sizeClasses[size],
     fullWidth && "w-full",

@@ -359,9 +359,10 @@
       },
       "company": {
         "title": "Company details",
-        "name": "Company",
+        "name": "Company name",
+        "launched": "Launched in",
         "location": "Based in",
-        "kvk": "Chamber of Commerce (KVK)",
+        "kvk": "Chamber of Commerce",
         "legalNotice": "View legal notice"
       },
       "status": {

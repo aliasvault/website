@@ -12,6 +12,7 @@ import { News } from './src/payload/collections/News'
 import { HelpArticles } from './src/payload/collections/HelpArticles'
 import { Faqs } from './src/payload/collections/Faqs'
 import { GitHubReleaseBlock } from './src/payload/blocks/GitHubReleaseBlock'
+import { CallToActionBlock } from './src/payload/blocks/CallToActionBlock'
 import { surveysPlugin } from './src/payload/surveys'
 import { migrations } from './src/migrations'
 import { assertRequiredEnv } from './src/lib/env'
@@ -42,7 +43,7 @@ export default buildConfig({
           },
         },
       }),
-      BlocksFeature({ blocks: [GitHubReleaseBlock] }),
+      BlocksFeature({ blocks: [GitHubReleaseBlock, CallToActionBlock] }),
     ],
   }),
   secret: payloadSecret || '',

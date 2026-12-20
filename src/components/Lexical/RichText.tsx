@@ -2,6 +2,8 @@ import { RichText as PayloadRichText } from '@payloadcms/richtext-lexical/react'
 import ClickableImage from '@/components/MDX/ClickableImage'
 import { GitHubRelease } from '@/components/Common/GitHubRelease'
 import CodeBlock from '@/components/Common/CodeBlock'
+import CtaBlock, { CtaButton } from '@/components/Common/CtaBlock'
+import { isAllowedCtaUrl } from '@/payload/blocks/CallToActionBlock'
 import { headingId, transformCodeBlocks } from '@/lib/lexical'
 
 /**
@@ -11,6 +13,7 @@ import { headingId, transformCodeBlocks } from '@/lib/lexical'
  * - `upload` nodes render the ClickableImage lightbox (src resolved to the
  *   static /uploads/<filename> path, with caption).
  * - `githubRelease` blocks render the live GitHubRelease download widget.
+ * - `callToAction` blocks render a theme button, or a CtaBlock card with a title.
  * - `codeblock` nodes (synthesised from literal ```fences``` by
  *   transformCodeBlocks) render the styled CodeBlock component.
  */
@@ -62,6 +65,29 @@ const jsxConverters = ({ defaultConverters }: any) => ({
         <GitHubRelease version={node?.fields?.version || 'latest'} />
       </div>
     ),
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    callToAction: ({ node }: any) => {
+      const { label, url, title, description } = node?.fields ?? {}
+      if (!label || !isAllowedCtaUrl(url)) return null
+      const href = url.trim()
+      const external = !href.startsWith('/')
+      return (
+        <div className="rich-text-embed my-8">
+          {title ? (
+            <CtaBlock
+              title={title}
+              description={description}
+              buttonLabel={label}
+              href={href}
+              external={external}
+              variant="highlight"
+            />
+          ) : (
+            <CtaButton label={label} href={href} external={external} size="lg" />
+          )}
+        </div>
+      )
+    },
   },
 })
 
