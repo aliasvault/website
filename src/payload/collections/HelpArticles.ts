@@ -3,6 +3,7 @@ import { publishedOrAuthenticated, authenticated, adminsOnly } from '../access'
 import { previewUrl } from '../livePreview'
 import { revalidateAfterChange, revalidateAfterDelete } from '../hooks/revalidate'
 import { authorSelectOptions } from '@/lib/authors'
+import { faqAnswerEditor } from './faqAnswerEditor'
 import {
   helpSectionSelectOptions,
   HELP_DEFAULT_SECTION,
@@ -83,9 +84,11 @@ export const HelpArticles: CollectionConfig = {
     {
       name: 'description',
       type: 'textarea',
-      required: true,
       localized: true,
-      admin: { description: 'Shown in listings and used as the SEO meta description.' },
+      admin: {
+        description:
+          'Optional. One sentence (~150 characters) for article lists, search and the SEO meta description. When empty, the start of the summary or article is used.',
+      },
     },
     {
       name: 'summary',
@@ -93,7 +96,7 @@ export const HelpArticles: CollectionConfig = {
       localized: true,
       admin: {
         description:
-          'Optional TL;DR (~30–60 words). Rendered as a lead answer at the top of the article and reused for AI/LLM indexing. Falls back to the description.',
+          'Optional TL;DR (~30–60 words). Rendered as a lead answer at the top of the article and reused for AI/LLM indexing.',
       },
     },
     {
@@ -126,7 +129,7 @@ export const HelpArticles: CollectionConfig = {
       },
       fields: [
         { name: 'question', type: 'text', required: true },
-        { name: 'answer', type: 'textarea', required: true },
+        { name: 'answer', type: 'richText', required: true, editor: faqAnswerEditor },
       ],
     },
     {

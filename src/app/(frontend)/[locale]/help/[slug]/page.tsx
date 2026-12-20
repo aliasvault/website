@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: HelpSlugPageProps): Promise<M
   const t2 = await getTranslations({ locale })
   return generatePageSEOMetadata({
     title: article.seoTitle || article.title,
-    description: article.summary || article.description,
+    description: article.description,
     path: `/help/${slug}`,
     locale,
     type: 'article',

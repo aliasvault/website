@@ -2,18 +2,25 @@ import { getPayloadClient } from '@/payload/client'
 import type { User } from '@/payload-types'
 import { routing } from '@/i18n/routing'
 import { HELP_DEFAULT_SECTION, getHelpSection } from '@/lib/help-sections'
+import { lexicalToMarkdown, lexicalToPlainText } from '@/lib/lexical'
 
 export type HelpStatus = 'draft' | 'published'
 
 export interface HelpFaqItem {
   question: string
-  answer: string
+  /** Lexical rich text. */
+  answer: unknown
+  /** Answer as plain text (JSON-LD). */
+  answerText: string
+  /** Answer as Markdown with links (.md twin). */
+  answerMarkdown: string
 }
 
 /** Lightweight reference to another article (for related lists). */
 export interface HelpArticleRef {
   slug: string
   title: string
+  /** Short teaser for lists, search and the meta description. */
   description: string
   section: string
   group?: string
@@ -40,12 +47,22 @@ type Locale = 'en' | 'nl'
 
 const asLocale = (locale: string): Locale => (locale === 'nl' ? 'nl' : 'en')
 
+/** Shortens text to at most `max` characters, cut at a word boundary. */
+function excerpt(text: string, max = 160): string {
+  const clean = text.replace(/\s+/g, ' ').trim()
+  if (clean.length <= max) return clean
+  const cut = clean.slice(0, max - 1)
+  const lastSpace = cut.lastIndexOf(' ')
+  return `${(lastSpace > max / 2 ? cut.slice(0, lastSpace) : cut).replace(/[\s.,;:!?-]+$/, '')}…`
+}
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function mapRef(doc: any): HelpArticleRef {
   return {
     slug: doc.slug,
     title: doc.title,
-    description: doc.description ?? '',
+    // Optional in the CMS: falls back to the start of the summary or the article.
+    description: doc.description || excerpt(doc.summary || lexicalToPlainText(doc.content)),
     section: getHelpSection(doc.section) ? doc.section : HELP_DEFAULT_SECTION,
     group: doc.group || undefined,
   }
@@ -62,9 +79,13 @@ function mapArticle(doc: any): HelpArticle {
     faq: Array.isArray(doc.faq)
       ? doc.faq
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          .filter((f: any) => f?.question && f?.answer)
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          .map((f: any) => ({ question: f.question, answer: f.answer }))
+          .map((f: any) => ({
+            question: f?.question ?? '',
+            answer: f?.answer,
+            answerText: lexicalToPlainText(f?.answer),
+            answerMarkdown: lexicalToMarkdown(f?.answer),
+          }))
+          .filter((f: HelpFaqItem) => f.question && f.answerText)
       : [],
     related: Array.isArray(doc.related)
       ? // eslint-disable-next-line @typescript-eslint/no-explicit-any

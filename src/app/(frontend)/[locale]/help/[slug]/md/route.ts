@@ -29,7 +29,7 @@ export async function GET(
     article.section
 
   const parts: string[] = [`# ${article.title}`, '']
-  if (article.summary || article.description) parts.push(`> ${article.summary || article.description}`, '')
+  if (article.summary) parts.push(`> ${article.summary}`, '')
   parts.push(`*Section: ${sectionTitle}*`)
   if (article.group) parts.push(`*Topic: ${article.group}*`)
   if (article.updated) parts.push(`*Last updated: ${article.updated}*`)
@@ -37,7 +37,7 @@ export async function GET(
 
   if (article.faq.length) {
     parts.push('', '## Frequently asked questions', '')
-    for (const f of article.faq) parts.push(`### ${f.question}`, '', f.answer, '')
+    for (const f of article.faq) parts.push(`### ${f.question}`, '', f.answerMarkdown, '')
   }
 
   return new Response(parts.join('\n'), {

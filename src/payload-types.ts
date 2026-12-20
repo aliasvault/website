@@ -149,11 +149,11 @@ export interface HelpArticle {
    */
   group?: string | null;
   /**
-   * Shown in listings and used as the SEO meta description.
+   * Optional. One sentence (~150 characters) for article lists, search and the SEO meta description. When empty, the start of the summary or article is used.
    */
-  description: string;
+  description?: string | null;
   /**
-   * Optional TL;DR (~30–60 words). Rendered as a lead answer at the top of the article and reused for AI/LLM indexing. Falls back to the description.
+   * Optional TL;DR (~30–60 words). Rendered as a lead answer at the top of the article and reused for AI/LLM indexing.
    */
   summary?: string | null;
   /**
@@ -171,7 +171,21 @@ export interface HelpArticle {
   faq?:
     | {
         question: string;
-        answer: string;
+        answer: {
+          root: {
+            type: string;
+            children: {
+              type: any;
+              version: number;
+              [k: string]: unknown;
+            }[];
+            direction: ('ltr' | 'rtl') | null;
+            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+            indent: number;
+            version: number;
+          };
+          [k: string]: unknown;
+        };
         id?: string | null;
       }[]
     | null;

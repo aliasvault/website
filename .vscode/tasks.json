@@ -4,12 +4,19 @@
         {
             "label": "Dev server",
             "dependsOrder": "sequence",
-            "dependsOn": ["Run dev server", "Open in Chrome"],
+            "dependsOn": ["Run migrations", "Run dev server", "Open in Chrome"],
             "problemMatcher": [],
             "group": {
                 "kind": "build",
                 "isDefault": true
             }
+        },
+        {
+            "label": "Run migrations",
+            "type": "shell",
+            "command": "npm",
+            "args": ["run", "migrate"],
+            "problemMatcher": []
         },
         {
             "label": "Run dev server",

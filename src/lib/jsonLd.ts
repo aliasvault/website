@@ -1,7 +1,7 @@
 /**
  * schema.org / JSON-LD builders.
  */
-import type { HelpArticle, HelpFaqItem } from '@/lib/help'
+import type { HelpArticle } from '@/lib/help'
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.aliasvault.com'
 
@@ -59,7 +59,13 @@ function breadcrumbList(crumbs: BreadcrumbCrumb[]) {
   }
 }
 
-function faqPage(faq: HelpFaqItem[]) {
+/** A question with a plain-text answer. */
+export interface FaqJsonLdItem {
+  question: string
+  answer: string
+}
+
+function faqPage(faq: FaqJsonLdItem[]) {
   return {
     '@type': 'FAQPage',
     mainEntity: faq.map((f) => ({
@@ -71,7 +77,7 @@ function faqPage(faq: HelpFaqItem[]) {
 }
 
 /** JSON-LD for the /faq page: one FAQPage with every published question (plain-text answers). */
-export function faqPageJsonLd({ items, url, locale }: { items: HelpFaqItem[]; url: string; locale: string }) {
+export function faqPageJsonLd({ items, url, locale }: { items: FaqJsonLdItem[]; url: string; locale: string }) {
   return { '@context': 'https://schema.org', ...faqPage(items), url, inLanguage: locale }
 }
 
@@ -103,7 +109,9 @@ export function articleJsonLd({
     },
     breadcrumbList(crumbs),
   ]
-  if (article.faq.length) graph.push(faqPage(article.faq))
+  if (article.faq.length) {
+    graph.push(faqPage(article.faq.map((f) => ({ question: f.question, answer: f.answerText }))))
+  }
   return { '@context': 'https://schema.org', '@graph': graph }
 }
 

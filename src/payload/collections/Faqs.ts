@@ -1,15 +1,5 @@
 import type { CollectionConfig } from 'payload'
-import {
-  BoldFeature,
-  InlineCodeFeature,
-  InlineToolbarFeature,
-  ItalicFeature,
-  LinkFeature,
-  OrderedListFeature,
-  ParagraphFeature,
-  UnorderedListFeature,
-  lexicalEditor,
-} from '@payloadcms/richtext-lexical'
+import { faqAnswerEditor } from './faqAnswerEditor'
 import { publishedOrAuthenticated, authenticated, adminsOnly } from '../access'
 import { revalidateFaqsAfterChange, revalidateFaqsAfterDelete } from '../hooks/revalidate'
 import {
@@ -56,19 +46,7 @@ export const Faqs: CollectionConfig = {
       type: 'richText',
       required: true,
       localized: true,
-      // Short answers only: paragraphs, emphasis, links, lists and inline code.
-      editor: lexicalEditor({
-        features: () => [
-          ParagraphFeature(),
-          BoldFeature(),
-          ItalicFeature(),
-          InlineCodeFeature(),
-          LinkFeature(),
-          UnorderedListFeature(),
-          OrderedListFeature(),
-          InlineToolbarFeature(),
-        ],
-      }),
+      editor: faqAnswerEditor,
     },
     {
       name: 'slug',

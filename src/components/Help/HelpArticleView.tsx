@@ -96,9 +96,9 @@ export default async function HelpArticleView({ article, locale, isPreview }: He
               )}
             </div>
 
-            {(article.summary || article.description) && (
+            {article.summary && (
               <Card variant="highlight" className="mb-10 text-base leading-relaxed text-black dark:text-white">
-                {article.summary || article.description}
+                {article.summary}
               </Card>
             )}
 
@@ -115,9 +115,7 @@ export default async function HelpArticleView({ article, locale, isPreview }: He
                       <h3 className="mb-2 text-lg font-semibold text-black dark:text-white">
                         {item.question}
                       </h3>
-                      <p className="text-base leading-relaxed text-body-color dark:text-body-color-dark">
-                        {item.answer}
-                      </p>
+                      <RichText data={item.answer} className="faq-answer" />
                     </Card>
                   ))}
                 </div>

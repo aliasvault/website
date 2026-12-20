@@ -43,10 +43,10 @@ export default function TableOfContents({
       <p className="mb-4 font-semibold text-black dark:text-white">{label}</p>
       <ul className="space-y-2 border-l border-body-color border-opacity-20 dark:border-white dark:border-opacity-20">
         {headings.map((h) => (
-          <li key={h.id} className={h.level === 3 ? 'pl-7' : 'pl-4'}>
+          <li key={h.id}>
             <a
               href={`#${h.id}`}
-              className={`-ml-px block border-l-2 py-0.5 transition-colors ${
+              className={`-ml-px block border-l-2 py-0.5 transition-colors ${h.level === 3 ? 'pl-7' : 'pl-4'} ${
                 active === h.id
                   ? 'border-primary font-medium text-primary'
                   : 'border-transparent text-body-color hover:text-primary'
