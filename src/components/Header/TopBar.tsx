@@ -43,7 +43,7 @@ export default function TopBar({
       <div className={`min-h-0 ${collapsed ? "overflow-hidden" : "overflow-visible"}`}>
         <div className="border-b border-black/[0.06] dark:border-white/[0.08]">
           <div className="container flex h-9 items-center justify-between gap-6 text-[13px] text-body-color dark:text-body-color-dark">
-            <ul className="hidden items-center gap-5 xl:flex">
+            <ul className="flex items-center gap-5">
               <li>
                 <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className={`flex items-center gap-1.5 ${linkClass}`}>
                   <FiGithub className="h-3.5 w-3.5 text-primary" aria-hidden />

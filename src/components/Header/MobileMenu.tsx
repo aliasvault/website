@@ -31,6 +31,9 @@ export default function MobileMenu({
   return (
     <div id={id} className="min-h-0 flex-1 overflow-y-auto border-t border-black/[0.06] dark:border-white/[0.08] lg:hidden">
       <nav aria-label={t("mainLabel")} className="container pb-10">
+        <a href={LOGIN_URL} className={buttonClasses({ variant: "secondary", fullWidth: true, className: "mb-2 mt-4" })}>
+          {t("logIn")}
+        </a>
         <ul className="divide-y divide-black/[0.06] dark:divide-white/[0.08]">
           {entries.map((entry) => {
             const { menu } = entry;
@@ -116,12 +119,9 @@ export default function MobileMenu({
           })}
         </ul>
 
-        <div className="mt-6 grid gap-3">
+        <div className="mt-6">
           <a href={SIGNUP_URL} className={buttonClasses({ fullWidth: true })}>
             {t("createAccount")}
-          </a>
-          <a href={LOGIN_URL} className={buttonClasses({ variant: "secondary", fullWidth: true })}>
-            {t("logIn")}
           </a>
         </div>
 

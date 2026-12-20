@@ -78,12 +78,16 @@ const Header = ({ banner, githubStars }: { banner?: ReactNode; githubStars?: num
           <div className="ml-auto flex items-center gap-2">
             <a
               href={LOGIN_URL}
-              className="hidden rounded-full px-3 py-2 text-[15px] font-medium text-black/80 transition-colors hover:text-primary dark:text-white/75 dark:hover:text-primary md:inline-flex"
+              className="hidden rounded-full px-3 py-2 text-[15px] font-medium text-black/80 transition-colors hover:text-primary dark:text-white/75 dark:hover:text-primary sm:inline-flex"
             >
               {t("navigation.logIn")}
             </a>
             <a href={SIGNUP_URL} className={buttonClasses({ size: "sm", className: "hidden whitespace-nowrap sm:inline-flex" })}>
               {t("navigation.createAccount")}
+            </a>
+            {/* Short label on phones; too tight below 360px. */}
+            <a href={SIGNUP_URL} className={buttonClasses({ size: "sm", className: "whitespace-nowrap max-[359px]:hidden sm:hidden" })}>
+              {t("navigation.signUp")}
             </a>
             <button
               type="button"
