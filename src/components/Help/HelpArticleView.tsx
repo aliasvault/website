@@ -1,5 +1,5 @@
-import { getTranslations } from 'next-intl/server'
-import { FiArrowRight, FiClock, FiRefreshCw, FiUser } from 'react-icons/fi'
+import { getFormatter, getTranslations } from 'next-intl/server'
+import { FiArrowRight, FiCalendar, FiClock, FiRefreshCw, FiUser } from 'react-icons/fi'
 import RichText from '@/components/Lexical/RichText'
 import { Link } from '@/i18n/navigation'
 import { routing } from '@/i18n/routing'
@@ -21,6 +21,9 @@ interface HelpArticleViewProps {
 
 export default async function HelpArticleView({ article, locale, isPreview }: HelpArticleViewProps) {
   const t = await getTranslations({ locale })
+  const format = await getFormatter({ locale })
+  const formatDay = (day: string) =>
+    format.dateTime(new Date(`${day}T12:00:00Z`), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
   const section = getHelpSection(article.section) ?? getHelpSection(HELP_DEFAULT_SECTION)!
 
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.aliasvault.com'
@@ -88,10 +91,20 @@ export default async function HelpArticleView({ article, locale, isPreview }: He
                   {author.name}
                 </span>
               )}
+              {article.published && (
+                <span className="inline-flex items-center gap-1.5">
+                  <FiCalendar className="h-4 w-4 text-primary" />
+                  <span>
+                    {t('help.published')} <time dateTime={article.published}>{formatDay(article.published)}</time>
+                  </span>
+                </span>
+              )}
               {article.updated && (
                 <span className="inline-flex items-center gap-1.5">
                   <FiRefreshCw className="h-4 w-4 text-primary" />
-                  {t('help.lastUpdated')} {article.updated}
+                  <span>
+                    {t('help.lastUpdated')} <time dateTime={article.updated}>{formatDay(article.updated)}</time>
+                  </span>
                 </span>
               )}
             </div>

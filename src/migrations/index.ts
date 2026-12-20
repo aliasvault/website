@@ -5,6 +5,7 @@ import * as migration_20261108_131059_faqs_schema from './20261108_131059_faqs_s
 import * as migration_20261214_130829_payload_3_96_upgrade from './20261214_130829_payload_3_96_upgrade';
 import * as migration_20261214_140018_surveys from './20261214_140018_surveys';
 import * as migration_20261220_130300_help_faq_rich_text from './20261220_130300_help_faq_rich_text';
+import * as migration_20261220_134553_help_published_date from './20261220_134553_help_published_date';
 
 export const migrations = [
   {
@@ -41,5 +42,10 @@ export const migrations = [
     up: migration_20261220_130300_help_faq_rich_text.up,
     down: migration_20261220_130300_help_faq_rich_text.down,
     name: '20261220_130300_help_faq_rich_text',
+  },
+  {
+    up: migration_20261220_134553_help_published_date.up,
+    down: migration_20261220_134553_help_published_date.down,
+    name: '20261220_134553_help_published_date',
   },
 ];

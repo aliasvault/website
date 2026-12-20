@@ -205,6 +205,13 @@ export interface HelpArticle {
    * Optional stable id to reuse this answer as an inline help snippet (e.g. in the FAQ).
    */
   snippetId?: string | null;
+  /**
+   * Shown on the article. Set automatically on first publish; change it to correct the date.
+   */
+  publishedAt?: string | null;
+  /**
+   * Optional. Set when the content changes meaningfully (not for typo fixes). Shown only when later than the published date.
+   */
   updated?: string | null;
   content: {
     root: {
@@ -758,6 +765,7 @@ export interface HelpArticlesSelect<T extends boolean = true> {
   order?: T;
   featured?: T;
   snippetId?: T;
+  publishedAt?: T;
   updated?: T;
   content?: T;
   updatedAt?: T;

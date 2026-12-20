@@ -64,7 +64,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const helpRoutes: MetadataRoute.Sitemap = routing.locales.flatMap((locale) =>
         helpArticles.map((article) => ({
             url: urlFor(locale, `/help/${article.slug}`),
-            ...(article.updated ? { lastModified: new Date(article.updated) } : {}),
+            ...(article.updated || article.published ? { lastModified: new Date(article.updated || article.published!) } : {}),
         }))
     )
 

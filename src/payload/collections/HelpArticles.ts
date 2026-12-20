@@ -29,7 +29,7 @@ export const HelpArticles: CollectionConfig = {
   labels: { singular: 'Help Article', plural: 'Help' },
   admin: {
     useAsTitle: 'title',
-    defaultColumns: ['title', 'section', 'group', '_status', 'updatedAt'],
+    defaultColumns: ['title', 'section', 'group', '_status', 'publishedAt'],
     group: 'Content',
     livePreview: { url: previewUrl('help') },
     preview: (doc, { locale }) => previewUrl('help')({ data: doc as Record<string, unknown>, locale }),
@@ -164,7 +164,35 @@ export const HelpArticles: CollectionConfig = {
         description: 'Optional stable id to reuse this answer as an inline help snippet (e.g. in the FAQ).',
       },
     },
-    { name: 'updated', type: 'date', admin: { position: 'sidebar' } },
+    {
+      name: 'publishedAt',
+      type: 'date',
+      label: 'Published',
+      admin: {
+        position: 'sidebar',
+        date: { pickerAppearance: 'dayOnly', displayFormat: 'd MMM yyyy' },
+        description: 'Shown on the article. Set automatically on first publish; change it to correct the date.',
+      },
+      hooks: {
+        beforeChange: [
+          ({ value, originalDoc, siblingData }) => {
+            if (value) return value
+            if (originalDoc?.publishedAt) return originalDoc.publishedAt
+            return siblingData?._status === 'published' ? new Date().toISOString() : value
+          },
+        ],
+      },
+    },
+    {
+      name: 'updated',
+      type: 'date',
+      label: 'Last updated',
+      admin: {
+        position: 'sidebar',
+        date: { pickerAppearance: 'dayOnly', displayFormat: 'd MMM yyyy' },
+        description: 'Optional. Set when the content changes meaningfully (not for typo fixes). Shown only when later than the published date.',
+      },
+    },
     { name: 'content', type: 'richText', required: true, localized: true },
   ],
 }
