@@ -36,7 +36,7 @@ const SingleNews = ({ news }: SingleNewsProps) => {
             {news.title}
           </Link>
         </h3>
-        <p className="mb-6 border-b border-body-color border-opacity-10 pb-6 text-base font-medium text-body-color dark:border-white dark:border-opacity-10">
+        <p className="mb-6 border-b border-body-color border-opacity-10 pb-6 text-base text-body-color dark:border-white dark:border-opacity-10">
           {news.description}
         </p>
         <div className="flex items-center">

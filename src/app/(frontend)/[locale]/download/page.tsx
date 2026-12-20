@@ -13,12 +13,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return generatePageSEOMetadata({
     title: t('platforms.metadata.title'),
     description: t('platforms.metadata.description'),
-    path: '/platforms',
+    path: '/download',
     locale,
   });
 }
 
-const PluginsPage = () => {
+const DownloadPage = () => {
   const t = useTranslations();
 
   return (
@@ -32,4 +32,4 @@ const PluginsPage = () => {
   );
 };
 
-export default PluginsPage;
+export default DownloadPage;

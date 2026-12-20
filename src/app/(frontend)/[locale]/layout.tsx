@@ -16,6 +16,7 @@ import { notFound } from 'next/navigation';
 import { routing } from "@/i18n/routing";
 import { generateSEOMetadata } from '@/components/SEO/SEOMetadata';
 import { siteJsonLd, jsonLdScript } from '@/lib/jsonLd';
+import { getGitHubStars } from '@/lib/github-stars';
 
 export async function generateMetadata({
   params
@@ -62,6 +63,7 @@ export default async function RootLayout({
 
   // Providing all messages to the client
   const messages = await getMessages();
+  const githubStars = await getGitHubStars();
 
   // The status banner is fetched client-side (StatusBannerProvider) so a slow
   // status API never blocks this render. The provider feeds both the header bar
@@ -76,7 +78,7 @@ export default async function RootLayout({
       <Providers>
         <AOSInit />
         <StatusBannerProvider>
-          <Header banner={<StatusBannerBar />} />
+          <Header banner={<StatusBannerBar />} githubStars={githubStars} />
           <StatusBannerSpacer />
           {children}
           <Footer />

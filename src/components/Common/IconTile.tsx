@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 const sizeClasses = {
+  sm: "h-10 w-10 rounded-xl",
   md: "h-12 w-12 rounded-xl",
   lg: "h-14 w-14 rounded-2xl",
 };

@@ -17,12 +17,89 @@
     "seoSuffix": "AliasVault"
   },
   "navigation": {
-    "features": "Functies",
+    "product": "Product",
     "pricing": "Prijzen",
-    "platforms": "Platforms",
-    "blog": "Blog",
+    "download": "Download",
+    "resources": "Resources",
     "contact": "Contact",
-    "help": "Help"
+    "compare": "Vergelijk",
+    "logIn": "Inloggen",
+    "createAccount": "Gratis account aanmaken",
+    "openMenu": "Menu openen",
+    "closeMenu": "Menu sluiten",
+    "mainLabel": "Hoofdmenu",
+    "items": {
+      "features": {
+        "title": "Functies",
+        "description": "Alles wat AliasVault kan"
+      },
+      "security": {
+        "title": "Beveiliging",
+        "description": "Zo beschermen we je gegevens"
+      },
+      "openSource": {
+        "title": "Open source",
+        "description": "Alle code openbaar op GitHub"
+      },
+      "roadmap": {
+        "title": "Roadmap",
+        "description": "Waar we nu aan bouwen"
+      },
+      "help": {
+        "title": "Helpcentrum",
+        "description": "Handleidingen en uitleg"
+      },
+      "faq": {
+        "title": "FAQ",
+        "description": "Antwoorden op veelgestelde vragen"
+      },
+      "docs": {
+        "title": "Documentatie",
+        "description": "Self-hosting en technische documentatie"
+      },
+      "blog": {
+        "title": "Blog",
+        "description": "Nieuws, releases en verhalen"
+      },
+      "status": {
+        "title": "Servicestatus",
+        "description": "Actuele status van onze diensten"
+      },
+      "about": {
+        "title": "Over AliasVault",
+        "description": "De mensen achter AliasVault"
+      },
+      "mission": {
+        "title": "Onze missie",
+        "description": "Waarom we AliasVault bouwen"
+      },
+      "supportUs": {
+        "title": "Steun ons",
+        "description": "Help AliasVault onafhankelijk te houden"
+      },
+      "pressKit": {
+        "title": "Perskit",
+        "description": "Logo's, screenshots en feiten"
+      },
+      "contact": {
+        "title": "Contact",
+        "description": "Vragen? Neem contact op"
+      }
+    },
+    "compareItems": {
+      "1password": "vs 1Password",
+      "bitwarden": "vs Bitwarden",
+      "protonPass": "vs Proton Pass",
+      "simplelogin": "vs SimpleLogin"
+    },
+    "topbar": {
+      "openSource": "Open source",
+      "country": "Nederland",
+      "since": "Sinds 2024",
+      "basedIn": "Sinds 2024 gevestigd in Nederland",
+      "githubStars": "{count} sterren op GitHub",
+      "status": "Status"
+    }
   },
   "help": {
     "title": "Helpcentrum",
@@ -94,8 +171,7 @@
       "roadmap": "Roadmap",
       "features": "Functies",
       "pricing": "Prijzen",
-      "platforms": "Platforms",
-      "downloads": "Downloads",
+      "download": "Download",
       "documentation": "Documentatie",
       "source": "Open source",
       "support_us": "Steun ons",
@@ -337,10 +413,10 @@
   },
   "platforms": {
     "metadata": {
-      "title": "Platforms",
+      "title": "Download",
       "description": "Gebruik AliasVault op iOS, Android, Windows, macOS en Linux, met browserextensies voor Chrome, Firefox, Safari, Edge en Brave: altijd gesynchroniseerd."
     },
-    "title": "Platforms",
+    "title": "Download",
     "subtitle": "Overal beschikbaar",
     "description": "AliasVault is beschikbaar op alle belangrijke platforms en browsers.",
     "pageDescription": "AliasVault is beschikbaar op alle belangrijke platforms, inclusief web, browser extensies en smartphones.",
@@ -428,7 +504,9 @@
         "paragraph2": "Privacy staat centraal in onze missie. Door alle broncode publiek te maken en houden maken we onafhankelijke review mogelijk, zodat gebruikers met een gerust hart op AliasVault kunnen vertrouwen."
       },
       "selfHosting": {
-        "paragraph": "AliasVault kan volledig zelf gehost worden door gebruikers met technische ervaring. Als je volledige controle wilt over je infrastructuur, kun je AliasVault zelf installeren op je eigen server met behulp van onze",
+        "title": "Zelf hosten",
+        "paragraph": "AliasVault kan volledig zelf gehost worden door gebruikers met technische ervaring. Als je volledige controle wilt over je infrastructuur, kun je AliasVault op je eigen server installeren.",
+        "linkText": "Bekijk de installatiehandleiding",
         "installationLinkText": "installatiedocumentatie"
       },
       "support": {
@@ -504,15 +582,6 @@
         "description": "Wie we zijn."
       }
     }
-  },
-  "header": {
-    "loginButton": "Inloggen",
-    "loginButtonFull": "Log in op je vault",
-    "mobileMenuAriaLabel": "Mobiel menu",
-    "githubAriaLabel": "GitHub",
-    "githubTitle": "GitHub",
-    "discordAriaLabel": "Discord",
-    "discordTitle": "Discord"
   },
   "video": {
     "title": "AliasVault demo",

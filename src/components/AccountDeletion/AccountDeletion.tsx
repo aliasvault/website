@@ -9,7 +9,7 @@ const AccountDeletion = () => {
       <div className="container">
         <div className="space-y-8">
           <div>
-            <p className="text-base font-medium leading-relaxed text-body-color dark:text-body-color-dark">
+            <p className="text-base leading-relaxed text-body-color dark:text-body-color-dark">
               {t("lastUpdated")}
             </p>
           </div>
@@ -18,10 +18,10 @@ const AccountDeletion = () => {
             <h3 className="mb-4 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
               {t("howToRequest.title")}
             </h3>
-            <p className="mb-4 text-base font-medium leading-relaxed text-body-color dark:text-body-color-dark">
+            <p className="mb-4 text-base leading-relaxed text-body-color dark:text-body-color-dark">
               {t("howToRequest.intro")}
             </p>
-            <ul className="list-inside list-disc space-y-2 text-base font-medium leading-relaxed text-body-color dark:text-body-color-dark">
+            <ul className="list-inside list-disc space-y-2 text-base leading-relaxed text-body-color dark:text-body-color-dark">
               <li>
                 <strong>{t("howToRequest.option1.title")}</strong>{" "}
                 {t("howToRequest.option1.description")}
@@ -38,7 +38,7 @@ const AccountDeletion = () => {
                 {t("howToRequest.option2.suffix")}
               </li>
             </ul>
-            <p className="mt-4 text-base font-medium leading-relaxed text-body-color dark:text-body-color-dark">
+            <p className="mt-4 text-base leading-relaxed text-body-color dark:text-body-color-dark">
               {t("howToRequest.permanent")}
             </p>
           </div>
@@ -47,7 +47,7 @@ const AccountDeletion = () => {
             <h3 className="mb-4 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
               {t("whatIsDeleted.title")}
             </h3>
-            <ul className="list-inside list-disc space-y-2 text-base font-medium leading-relaxed text-body-color dark:text-body-color-dark">
+            <ul className="list-inside list-disc space-y-2 text-base leading-relaxed text-body-color dark:text-body-color-dark">
               <li>{t("whatIsDeleted.profile")}</li>
               <li>{t("whatIsDeleted.content")}</li>
               <li>{t("whatIsDeleted.userData")}</li>
@@ -60,7 +60,7 @@ const AccountDeletion = () => {
             <h3 className="mb-4 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
               {t("whatMayBeRetained.title")}
             </h3>
-            <ul className="list-inside list-disc space-y-2 text-base font-medium leading-relaxed text-body-color dark:text-body-color-dark">
+            <ul className="list-inside list-disc space-y-2 text-base leading-relaxed text-body-color dark:text-body-color-dark">
               <li>{t("whatMayBeRetained.fraudPrevention")}</li>
               <li>{t("whatMayBeRetained.offsiteBackups")}</li>
             </ul>
@@ -70,7 +70,7 @@ const AccountDeletion = () => {
             <h3 className="mb-4 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
               {t("retentionPeriod.title")}
             </h3>
-            <p className="text-base font-medium leading-relaxed text-body-color dark:text-body-color-dark">
+            <p className="text-base leading-relaxed text-body-color dark:text-body-color-dark">
               {t("retentionPeriod.description")}
             </p>
           </div>
@@ -79,7 +79,7 @@ const AccountDeletion = () => {
             <h3 className="mb-4 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
               {t("processingTime.title")}
             </h3>
-            <p className="text-base font-medium leading-relaxed text-body-color dark:text-body-color-dark">
+            <p className="text-base leading-relaxed text-body-color dark:text-body-color-dark">
               {t("processingTime.description")}
             </p>
           </div>
@@ -88,7 +88,7 @@ const AccountDeletion = () => {
             <h3 className="mb-4 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
               {t("developerInfo.title")}
             </h3>
-            <p className="text-base font-medium leading-relaxed text-body-color dark:text-body-color-dark">
+            <p className="text-base leading-relaxed text-body-color dark:text-body-color-dark">
               {t("developerInfo.description")}
             </p>
           </div>
@@ -97,13 +97,13 @@ const AccountDeletion = () => {
             <h3 className="mb-4 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
               {t("whyGoogle.title")}
             </h3>
-            <p className="text-base font-medium leading-relaxed text-body-color dark:text-body-color-dark">
+            <p className="text-base leading-relaxed text-body-color dark:text-body-color-dark">
               {t("whyGoogle.description")}
             </p>
           </div>
 
           <div>
-            <p className="text-base font-medium leading-relaxed text-body-color dark:text-body-color-dark">
+            <p className="text-base leading-relaxed text-body-color dark:text-body-color-dark">
               {t("moreInfo")}{" "}
               <Link
                 href="/privacy-policy"

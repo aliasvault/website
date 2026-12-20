@@ -37,15 +37,15 @@ const TrustAndSecurityPage = () => {
               <h3 className="mb-4 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
                 {t("encryption.title")}
               </h3>
-              <p className="text-base font-medium leading-relaxed text-body-color dark:text-body-color-dark">
+              <p className="text-base leading-relaxed text-body-color dark:text-body-color-dark">
                 {t("encryption.intro")}
               </p>
-              <ul className="mt-4 list-disc space-y-2 pl-6 text-base font-medium leading-relaxed text-body-color dark:text-body-color-dark">
+              <ul className="mt-4 list-disc space-y-2 pl-6 text-base leading-relaxed text-body-color dark:text-body-color-dark">
                 <li>{t("encryption.points.keys")}</li>
                 <li>{t("encryption.points.emails")}</li>
                 <li>{t("encryption.points.server")}</li>
               </ul>
-              <p className="mt-4 text-base font-medium leading-relaxed text-body-color dark:text-body-color-dark">
+              <p className="mt-4 text-base leading-relaxed text-body-color dark:text-body-color-dark">
                 {t("encryption.docsText")}{" "}
                 <a
                   href="https://docs.aliasvault.com/architecture/"
@@ -63,10 +63,10 @@ const TrustAndSecurityPage = () => {
               <h3 className="mb-4 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
                 {t("infrastructure.title")}
               </h3>
-              <p className="text-base font-medium leading-relaxed text-body-color dark:text-body-color-dark">
+              <p className="text-base leading-relaxed text-body-color dark:text-body-color-dark">
                 {t("infrastructure.intro")}
               </p>
-              <div className="mt-4 space-y-4 text-base font-medium leading-relaxed text-body-color dark:text-body-color-dark">
+              <div className="mt-4 space-y-4 text-base leading-relaxed text-body-color dark:text-body-color-dark">
                 {PROVIDERS.map(({ key, locations }) => (
                   <div key={key}>
                     <p className="font-semibold text-black dark:text-white">
@@ -99,7 +99,7 @@ const TrustAndSecurityPage = () => {
                   </div>
                 ))}
               </div>
-              <p className="mt-4 text-base font-medium leading-relaxed text-body-color dark:text-body-color-dark">
+              <p className="mt-4 text-base leading-relaxed text-body-color dark:text-body-color-dark">
                 {t("infrastructure.gdpr")}
               </p>
             </div>
@@ -108,16 +108,16 @@ const TrustAndSecurityPage = () => {
               <h3 className="mb-4 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
                 {t("backups.title")}
               </h3>
-              <p className="text-base font-medium leading-relaxed text-body-color dark:text-body-color-dark">
+              <p className="text-base leading-relaxed text-body-color dark:text-body-color-dark">
                 {t("backups.intro")}
               </p>
-              <ul className="mt-4 list-disc space-y-2 pl-6 text-base font-medium leading-relaxed text-body-color dark:text-body-color-dark">
+              <ul className="mt-4 list-disc space-y-2 pl-6 text-base leading-relaxed text-body-color dark:text-body-color-dark">
                 <li>{t("backups.points.frequency")}</li>
                 <li>{t("backups.points.encrypted")}</li>
                 <li>{t("backups.points.offsite")}</li>
                 <li>{t("backups.points.replication")}</li>
               </ul>
-              <p className="mt-4 text-base font-medium leading-relaxed text-body-color dark:text-body-color-dark">
+              <p className="mt-4 text-base leading-relaxed text-body-color dark:text-body-color-dark">
                 {t("backups.statusText")}{" "}
                 <a
                   href="https://status.aliasvault.com"

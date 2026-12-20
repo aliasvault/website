@@ -37,6 +37,8 @@ const nextConfig = {
     return [
       { source: '/source-code', destination: '/open-source', permanent: true },
       { source: '/:locale(en|nl)/source-code', destination: '/:locale/open-source', permanent: true },
+      { source: '/platforms', destination: '/download', permanent: true },
+      { source: '/:locale(en|nl)/platforms', destination: '/:locale/download', permanent: true },
     ]
   },
   async headers() {

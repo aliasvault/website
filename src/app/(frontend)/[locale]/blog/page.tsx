@@ -1,6 +1,7 @@
 import { getAllBlogAndNewsPosts } from '@/lib/blog'
 import SingleBlog from "@/components/Blog/SingleBlog";
 import Breadcrumb from "@/components/Common/Breadcrumb";
+import Page from "@/components/Common/Page";
 import { Metadata } from "next";
 import SingleNews from '@/components/Blog/SingleNews';
 import { Link } from '@/i18n/navigation';
@@ -50,13 +51,13 @@ export default async function Blog({ params, searchParams }: BlogPageProps) {
   const currentPosts = allPosts.slice(startIndex, endIndex);
 
   return (
-    <>
+    <Page>
       <Breadcrumb
         pageName={t('blogPage.breadcrumb.title')}
         description={t('blogPage.breadcrumb.description')}
       />
 
-      <section className="pb-[120px] pt-[120px]">
+      <section className="pt-9">
         <div className="container">
           <div className="mb-8 flex items-center justify-between">
             <h2 className="text-2xl font-bold text-black dark:text-white">{t('blogComponent.latestPosts')}</h2>
@@ -119,6 +120,6 @@ export default async function Blog({ params, searchParams }: BlogPageProps) {
           )}
         </div>
       </section>
-    </>
+    </Page>
   );
 }

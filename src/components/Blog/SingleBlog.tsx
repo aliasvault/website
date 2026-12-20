@@ -36,7 +36,7 @@ const SingleBlog = ({ blog }: SingleBlogProps) => {
             {blog.title}
           </Link>
         </h3>
-        <p className="mb-6 border-b border-body-color border-opacity-10 pb-6 text-base font-medium text-body-color dark:border-white dark:border-opacity-10 dark:text-body-color-dark">
+        <p className="mb-6 border-b border-body-color border-opacity-10 pb-6 text-base text-body-color dark:border-white dark:border-opacity-10 dark:text-body-color-dark">
           {blog.description}
         </p>
         <div className="flex items-center">

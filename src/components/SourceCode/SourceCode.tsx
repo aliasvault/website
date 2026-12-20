@@ -1,4 +1,4 @@
-import { FiArrowRight } from "react-icons/fi";
+import { FiArrowRight, FiArrowUpRight } from "react-icons/fi";
 import { SiCodeberg, SiGithub, SiGitlab } from "react-icons/si";
 import { useTranslations } from "next-intl";
 import AnchorHeading from "@/components/Common/AnchorHeading";
@@ -17,10 +17,10 @@ export default function SourceCode() {
             {t("sourceCode.sections.foss.title")}
           </AnchorHeading>
 
-          <p className="text-base font-medium leading-relaxed text-body-color dark:text-body-color-dark">
+          <p className="text-base leading-relaxed text-body-color dark:text-body-color-dark">
             {t("sourceCode.sections.foss.paragraph1")}
           </p>
-          <p className="text-base font-medium leading-relaxed text-body-color dark:text-body-color-dark">
+          <p className="text-base leading-relaxed text-body-color dark:text-body-color-dark">
             {t("sourceCode.sections.foss.paragraph2")}
           </p>
 
@@ -59,24 +59,29 @@ export default function SourceCode() {
             </div>
           </div>
 
-          <p className="pt-2 text-base font-medium leading-relaxed text-body-color dark:text-body-color-dark">
-            {t("sourceCode.sections.selfHosting.paragraph")}{" "}
+          <div className="pt-4">
+            <AnchorHeading as="h2" id="self-hosting" className="mb-2 text-2xl font-bold text-black dark:text-white sm:text-3xl">
+              {t("sourceCode.sections.selfHosting.title")}
+            </AnchorHeading>
+            <p className="mb-4 text-base leading-relaxed text-body-color dark:text-body-color-dark">
+              {t("sourceCode.sections.selfHosting.paragraph")}
+            </p>
             <a
               href="https://docs.aliasvault.com/installation/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-primary hover:underline"
+              className="group inline-flex items-center gap-2 text-base font-medium text-primary"
             >
-              {t("sourceCode.sections.selfHosting.installationLinkText")}
+              {t("sourceCode.sections.selfHosting.linkText")}
+              <FiArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
             </a>
-            .
-          </p>
+          </div>
 
           <div className="pt-4">
             <AnchorHeading as="h2" id="support" className="mb-2 text-2xl font-bold text-black dark:text-white sm:text-3xl">
               {t("sourceCode.sections.support.title")}
             </AnchorHeading>
-            <p className="mb-4 text-base font-medium leading-relaxed text-body-color dark:text-body-color-dark">
+            <p className="mb-4 text-base leading-relaxed text-body-color dark:text-body-color-dark">
               {t("sourceCode.sections.support.paragraph")}
             </p>
             <Link href="/support-us" className="group inline-flex items-center gap-2 text-base font-medium text-primary">
@@ -89,7 +94,7 @@ export default function SourceCode() {
             <AnchorHeading as="h2" id="roadmap" className="mb-2 text-2xl font-bold text-black dark:text-white sm:text-3xl">
               {t("platforms.roadmap.title")}
             </AnchorHeading>
-            <p className="mb-4 text-base font-medium leading-relaxed text-body-color dark:text-body-color-dark">
+            <p className="mb-4 text-base leading-relaxed text-body-color dark:text-body-color-dark">
               {t("platforms.roadmap.description")}
             </p>
 
@@ -97,7 +102,7 @@ export default function SourceCode() {
               <h3 className="mb-3 text-lg font-semibold text-black dark:text-white">
                 {t("platforms.roadmap.statusTitle")}
               </h3>
-              <ul className="list-disc space-y-2 pl-6 text-base font-medium text-body-color dark:text-body-color-dark">
+              <ul className="list-disc space-y-2 pl-6 text-base text-body-color dark:text-body-color-dark">
                 <li>{t("platforms.roadmap.statusItems.releases")}</li>
                 <li>{t("platforms.roadmap.statusItems.production")}</li>
                 <li>{t("platforms.roadmap.statusItems.migration")}</li>
@@ -105,7 +110,7 @@ export default function SourceCode() {
               </ul>
             </Card>
 
-            <p className="mt-4 text-base font-medium leading-relaxed text-body-color dark:text-body-color-dark">
+            <p className="mt-4 text-base leading-relaxed text-body-color dark:text-body-color-dark">
               {t("platforms.roadmap.roadmapLink")}{" "}
               <Link href="/roadmap" className="text-primary hover:underline">
                 {t("platforms.roadmap.roadmapLinkText")}

@@ -17,12 +17,89 @@
     "seoSuffix": "AliasVault"
   },
   "navigation": {
-    "features": "Features",
+    "product": "Product",
     "pricing": "Pricing",
-    "platforms": "Platforms",
-    "blog": "Blog",
+    "download": "Download",
+    "resources": "Resources",
     "contact": "Contact",
-    "help": "Help"
+    "compare": "Compare",
+    "logIn": "Log in",
+    "createAccount": "Create a free account",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "mainLabel": "Main",
+    "items": {
+      "features": {
+        "title": "Features",
+        "description": "Everything AliasVault can do"
+      },
+      "security": {
+        "title": "Security",
+        "description": "How we protect your data"
+      },
+      "openSource": {
+        "title": "Open source",
+        "description": "Every line of code on GitHub"
+      },
+      "roadmap": {
+        "title": "Roadmap",
+        "description": "What we're building next"
+      },
+      "help": {
+        "title": "Help Center",
+        "description": "Guides and how-to articles"
+      },
+      "faq": {
+        "title": "FAQ",
+        "description": "Answers to common questions"
+      },
+      "docs": {
+        "title": "Documentation",
+        "description": "Self-hosting and technical docs"
+      },
+      "blog": {
+        "title": "Blog",
+        "description": "News, releases and stories"
+      },
+      "status": {
+        "title": "Service status",
+        "description": "Live status of our services"
+      },
+      "about": {
+        "title": "About us",
+        "description": "The people behind AliasVault"
+      },
+      "mission": {
+        "title": "Our mission",
+        "description": "Why we build AliasVault"
+      },
+      "supportUs": {
+        "title": "Support us",
+        "description": "Help keep AliasVault independent"
+      },
+      "pressKit": {
+        "title": "Press kit",
+        "description": "Logos, screenshots and facts"
+      },
+      "contact": {
+        "title": "Contact",
+        "description": "Questions? Get in touch"
+      }
+    },
+    "compareItems": {
+      "1password": "vs 1Password",
+      "bitwarden": "vs Bitwarden",
+      "protonPass": "vs Proton Pass",
+      "simplelogin": "vs SimpleLogin"
+    },
+    "topbar": {
+      "openSource": "Open source",
+      "country": "Netherlands",
+      "since": "Est. 2024",
+      "basedIn": "Based in the Netherlands since 2024",
+      "githubStars": "{count} stars on GitHub",
+      "status": "Status"
+    }
   },
   "help": {
     "title": "Help Center",
@@ -94,8 +171,7 @@
       "roadmap": "Roadmap",
       "features": "Features",
       "pricing": "Pricing",
-      "platforms": "Platforms",
-      "downloads": "Downloads",
+      "download": "Download",
       "documentation": "Documentation",
       "source": "Open source",
       "support_us": "Support us",
@@ -337,10 +413,10 @@
   },
   "platforms": {
     "metadata": {
-      "title": "Platforms",
+      "title": "Download",
       "description": "Use AliasVault on iOS, Android, Windows, macOS and Linux, with browser extensions for Chrome, Firefox, Safari, Edge and Brave: always in sync."
     },
-    "title": "Platforms",
+    "title": "Download",
     "subtitle": "Available everywhere",
     "description": "AliasVault is available on all major platforms and browsers.",
     "pageDescription": "AliasVault is available on all major platforms, including web, desktop, and mobile.",
@@ -428,7 +504,9 @@
         "paragraph2": "Privacy is at the core of our mission. Keeping the source code public helps build trust and enables independent review, so users can rely on AliasVault with confidence."
       },
       "selfHosting": {
-        "paragraph": "AliasVault can be fully self-hosted by users with technical experience. If you want full control over your infrastructure, you can deploy AliasVault yourself using our",
+        "title": "Self-hosting",
+        "paragraph": "AliasVault can be fully self-hosted by users with technical experience. If you want full control over your infrastructure, you can run AliasVault on your own server.",
+        "linkText": "Read the installation guide",
         "installationLinkText": "installation docs"
       },
       "support": {
@@ -504,15 +582,6 @@
         "description": "Who we are."
       }
     }
-  },
-  "header": {
-    "loginButton": "Log in",
-    "loginButtonFull": "Log in to your vault",
-    "mobileMenuAriaLabel": "Mobile Menu",
-    "githubAriaLabel": "GitHub",
-    "githubTitle": "GitHub",
-    "discordAriaLabel": "Discord",
-    "discordTitle": "Discord"
   },
   "video": {
     "title": "AliasVault demo",

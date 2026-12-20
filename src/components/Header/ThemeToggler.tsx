@@ -1,7 +1,21 @@
 import { useTheme } from "next-themes";
+import { FiMoon, FiSun } from "react-icons/fi";
 
-const ThemeToggler = () => {
+/** `compact`: small icon for the header top bar and mobile menu. */
+const ThemeToggler = ({ compact = false }: { compact?: boolean }) => {
   const { theme, setTheme } = useTheme();
+  if (compact) {
+    return (
+      <button
+        aria-label="theme toggler"
+        onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+        className="flex items-center justify-center rounded-full text-current transition-colors hover:text-primary"
+      >
+        <FiMoon className="h-4 w-4 dark:hidden" aria-hidden />
+        <FiSun className="hidden h-4 w-4 dark:block" aria-hidden />
+      </button>
+    );
+  }
   return (
     <button aria-label='theme toggler'
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}

@@ -9,7 +9,7 @@ import { buttonClasses } from "@/components/Common/Button";
 const BUY_ME_A_COFFEE_URL = "https://www.buymeacoffee.com/lanedirt";
 const OPEN_COLLECTIVE_URL = "https://opencollective.com/aliasvault";
 
-const paragraphClassName = "text-base font-medium leading-relaxed text-body-color dark:text-body-color-dark";
+const paragraphClassName = "text-base leading-relaxed text-body-color dark:text-body-color-dark";
 const headingClassName = "mb-4 text-xl font-bold text-black dark:text-white sm:text-2xl";
 const linkClassName = "text-primary hover:underline";
 
@@ -96,7 +96,7 @@ const SupportUs = () => {
             </AnchorHeading>
             <p className={`mb-4 ${paragraphClassName}`}>{t("otherWays.description")}</p>
             <ul className={`list-disc space-y-2 pl-6 ${paragraphClassName}`}>
-              <li>{t.rich("otherWays.review", { link: richLink("/platforms") })}</li>
+              <li>{t.rich("otherWays.review", { link: richLink("/download") })}</li>
               <li>{t.rich("otherWays.translate", { link: richLink("https://crowdin.com/project/aliasvault") })}</li>
               <li>{t.rich("otherWays.star", { link: richLink("https://github.com/aliasvault/aliasvault") })}</li>
               <li>

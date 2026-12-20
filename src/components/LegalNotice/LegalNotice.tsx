@@ -9,7 +9,7 @@ const LegalNotice = () => {
             <h3 className="mb-4 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
               Website Operator
             </h3>
-            <p className="text-base font-medium leading-relaxed text-body-color dark:text-body-color-dark">
+            <p className="text-base leading-relaxed text-body-color dark:text-body-color-dark">
               AliasVault is a product and registered trade name of XIVISOFT, a sole proprietorship owned by{" "}
               <a href="https://github.com/lanedirt" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Leendert de Borst</a>.
             </p>
@@ -19,7 +19,7 @@ const LegalNotice = () => {
             <h3 className="mb-4 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
               Business Registration
             </h3>
-            <p className="text-base font-medium leading-relaxed text-body-color dark:text-body-color-dark">
+            <p className="text-base leading-relaxed text-body-color dark:text-body-color-dark">
               KVK (Chamber of Commerce): 51592193<br />
               Registered trade name: AliasVault<br />
               Based in: The Hague, the Netherlands
@@ -30,7 +30,7 @@ const LegalNotice = () => {
             <h3 className="mb-4 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
               Trademarks
             </h3>
-            <p className="text-base font-medium leading-relaxed text-body-color dark:text-body-color-dark">
+            <p className="text-base leading-relaxed text-body-color dark:text-body-color-dark">
               AliasVault&trade; and the AliasVault logo are trademarks of XIVISOFT. Trademark registration is pending.
               <br /><br />
               The AliasVault source code is available under its{" "}
@@ -50,7 +50,7 @@ const LegalNotice = () => {
             <h3 className="mb-4 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
               Hosting & Data Protection
             </h3>
-            <p className="text-base font-medium leading-relaxed text-body-color dark:text-body-color-dark">
+            <p className="text-base leading-relaxed text-body-color dark:text-body-color-dark">
               Our cloud-hosted service runs on dedicated servers in Germany, Finland, the Netherlands, and France. Geographically separated to cover single points of failure. Primary infrastructure is in Germany, hosted by{" "}
               <a
                 href="https://www.hetzner.com"
@@ -81,7 +81,7 @@ const LegalNotice = () => {
             <h3 className="mb-4 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
               Contact
             </h3>
-            <p className="text-base font-medium leading-relaxed text-body-color dark:text-body-color-dark">
+            <p className="text-base leading-relaxed text-body-color dark:text-body-color-dark">
               Email:{" "}
               <a
                 href="mailto:support@aliasvault.com"
@@ -98,7 +98,7 @@ const LegalNotice = () => {
             <h3 className="mb-4 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
               Responsible for Content
             </h3>
-            <p className="text-base font-medium leading-relaxed text-body-color dark:text-body-color-dark">
+            <p className="text-base leading-relaxed text-body-color dark:text-body-color-dark">
               Leendert de Borst<br />
               The Hague, the Netherlands<br />
               Full postal address available upon request
@@ -109,7 +109,7 @@ const LegalNotice = () => {
             <h3 className="mb-4 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
               Dispute Resolution
             </h3>
-            <p className="text-base font-medium leading-relaxed text-body-color dark:text-body-color-dark">
+            <p className="text-base leading-relaxed text-body-color dark:text-body-color-dark">
               We believe in open communication and resolving issues directly. If you have any concerns, please reach out to us first; we&apos;re happy to help.
             </p>
           </div>
@@ -118,7 +118,7 @@ const LegalNotice = () => {
             <h3 className="mb-4 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
               Content Responsibility
             </h3>
-            <p className="text-base font-medium leading-relaxed text-body-color dark:text-body-color-dark">
+            <p className="text-base leading-relaxed text-body-color dark:text-body-color-dark">
               We take responsibility for our own content on this website. As AliasVault is a platform where users store their own encrypted data, we cannot access or monitor user-stored content. If you notice any issues with our website content, please let us know.
             </p>
           </div>
@@ -127,7 +127,7 @@ const LegalNotice = () => {
             <h3 className="mb-4 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
               External Links
             </h3>
-            <p className="text-base font-medium leading-relaxed text-body-color dark:text-body-color-dark">
+            <p className="text-base leading-relaxed text-body-color dark:text-body-color-dark">
               Our website includes links to external resources that we find helpful. While we review these links when adding them, we don&apos;t control their content and can&apos;t be responsible for external websites. If you find a broken or problematic link, please let us know so we can review it.
             </p>
           </div>

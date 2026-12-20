@@ -1,284 +1,95 @@
 "use client";
-import { Link } from "@/i18n/navigation";
-import { usePathname } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import { useEffect, useState, type ReactNode } from "react";
-import ThemeToggler from "./ThemeToggler";
-import getMenuData from "./menuData";
 import { useTranslations } from "next-intl";
+import { FiMenu, FiX } from "react-icons/fi";
 import Logo from "@/components/Common/Logo";
 import { buttonClasses } from "@/components/Common/Button";
+import TopBar from "./TopBar";
+import DesktopNav from "./DesktopNav";
+import MobileMenu from "./MobileMenu";
+import { LOGIN_URL, SIGNUP_URL, getNavEntries } from "./navigation";
+
+const MOBILE_MENU_ID = "mobile-menu";
 
 // `banner` is an optional server-rendered slot (the status banner). When active
 // it renders as a full-width strip at the top of the header, growing the header
 // height so the nav stays fully visible rather than being overlapped.
-const Header = ({ banner }: { banner?: ReactNode }) => {
-  const [navbarOpen, setNavbarOpen] = useState(false);
-  const navbarToggleHandler = () => setNavbarOpen(!navbarOpen);
+const Header = ({ banner, githubStars }: { banner?: ReactNode; githubStars?: number | null }) => {
   const t = useTranslations();
+  const pathname = usePathname();
+  const entries = getNavEntries();
 
-  const [sticky, setSticky] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
-    const handleStickyNavbar = () => {
-      setSticky(window.scrollY >= 80);
-    };
-    window.addEventListener("scroll", handleStickyNavbar);
-    return () => window.removeEventListener("scroll", handleStickyNavbar);
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const [openIndex, setOpenIndex] = useState(-1);
-  const handleSubmenu = (index: number) =>
-    setOpenIndex(openIndex === index ? -1 : index);
-
-  const pathname = usePathname();
-
-  // Create localized menu data
-  const menuData = getMenuData(t);
-  const localizedMenuData = menuData.map(item => ({
-    ...item,
-    path: item.path
-  }));
+  const [mobileOpen, setMobileOpen] = useState(false);
+  useEffect(() => setMobileOpen(false), [pathname]);
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => e.key === "Escape" && setMobileOpen(false);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previous;
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [mobileOpen]);
 
   return (
     <header
-      className={`header left-0 top-0 z-40 flex w-full flex-col ${
-        sticky
-          ? "dark:bg-gray-dark dark:shadow-sticky-dark fixed z-[9999] bg-white !bg-opacity-80 shadow-sticky backdrop-blur-sm transition"
-          : "absolute dark:border-gray-700"
+      className={`header fixed inset-x-0 top-0 z-[9999] flex flex-col transition-[background-color,box-shadow] duration-300 ${
+        mobileOpen
+          ? "h-[100dvh] bg-white dark:bg-gray-dark lg:h-auto"
+          : scrolled
+            ? "bg-white/90 shadow-sticky backdrop-blur-md dark:bg-gray-dark/90 dark:shadow-sticky-dark"
+            : "bg-transparent"
       }`}
     >
       {banner}
+      <TopBar collapsed={scrolled} githubStars={githubStars} />
+
       <div className="container">
-        <div className="relative -mx-4 flex items-center justify-between">
-          {/* Logo */}
-          <div className="max-w-full px-4">
-            <Link href="/" className={`flex items-center ${sticky ? "py-2" : "py-8"}`}>
-              <Logo
-                width={220}
-                height={60}
-                className="mr-3"
-                color="currentColor"
-              />
-            </Link>
-          </div>
+        <div className="flex h-[72px] items-center gap-4 xl:gap-8">
+          <Link href="/" className="shrink-0" aria-label="AliasVault">
+            <Logo width={168} height={42} />
+          </Link>
 
-          {/* Mobile Toggle */}
-          <div className="absolute right-4 lg:hidden flex items-center space-x-2">
-            {/* Mobile Login Button - Shows on medium screens only */}
-            <Link
-              href="https://app.aliasvault.com/user/login"
-              className={buttonClasses({ variant: "outline", size: "nav", className: "hidden h-10 md:flex" })}
+          <DesktopNav entries={entries} />
+
+          <div className="ml-auto flex items-center gap-2">
+            <a
+              href={LOGIN_URL}
+              className="hidden rounded-full px-3 py-2 text-[15px] font-medium text-black/80 transition-colors hover:text-primary dark:text-white/75 dark:hover:text-primary md:inline-flex"
             >
-              {t('header.loginButton')}
-            </Link>
-
-            {/* Mobile Menu Button */}
+              {t("navigation.logIn")}
+            </a>
+            <a href={SIGNUP_URL} className={buttonClasses({ size: "sm", className: "hidden whitespace-nowrap sm:inline-flex" })}>
+              {t("navigation.createAccount")}
+            </a>
             <button
-              onClick={navbarToggleHandler}
-              aria-label={t('header.mobileMenuAriaLabel')}
-              className="rounded-lg px-3 py-1 ring-primary focus:ring-2"
+              type="button"
+              onClick={() => setMobileOpen((o) => !o)}
+              aria-label={mobileOpen ? t("navigation.closeMenu") : t("navigation.openMenu")}
+              aria-expanded={mobileOpen}
+              aria-controls={MOBILE_MENU_ID}
+              className="-mr-2 ml-1 flex h-10 w-10 items-center justify-center rounded-lg text-black ring-primary focus-visible:ring-2 dark:text-white lg:hidden"
             >
-              <span
-                className={`block h-0.5 w-[30px] bg-black dark:bg-white transition-all duration-300 my-1.5 ${
-                  navbarOpen ? "top-[7px] rotate-45 relative" : ""
-                }`}
-              />
-              <span
-                className={`block h-0.5 w-[30px] bg-black dark:bg-white transition-all duration-300 my-1.5 ${
-                  navbarOpen ? "opacity-0" : ""
-                }`}
-              />
-              <span
-                className={`block h-0.5 w-[30px] bg-black dark:bg-white transition-all duration-300 my-1.5 ${
-                  navbarOpen ? "top-[-8px] -rotate-45 relative" : ""
-                }`}
-              />
+              {mobileOpen ? <FiX className="h-6 w-6" /> : <FiMenu className="h-6 w-6" />}
             </button>
-          </div>
-
-
-          {/* Mobile Menu */}
-          <nav
-            className={`absolute right-0 z-30 w-[250px] rounded border border-body-color/50 bg-white px-6 py-4 duration-300 dark:border-body-color/20 dark:bg-dark ${
-              navbarOpen ? "visible top-full opacity-100" : "invisible top-[120%] opacity-0"
-            } lg:hidden`}
-          >
-            <ul className="divide-y divide-body-color/20 dark:divide-body-color/40">
-              {localizedMenuData.map((menuItem, index) => (
-                <li key={index} className="py-3">
-                  {menuItem.path ? (
-                    <Link
-                      href={menuItem.path}
-                      className={`block text-base transition-colors ${
-                        pathname === menuItem.path
-                          ? "text-primary dark:text-white"
-                          : "text-dark hover:text-primary dark:text-white/70 dark:hover:text-white"
-                      }`}
-                      onClick={() => setNavbarOpen(false)}
-                    >
-                      {menuItem.title}
-                      {menuItem.newTab && (
-                        <svg
-                          className="ml-2 inline-block h-4 w-4"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                          xmlns="http://www.w3.org/2000/svg"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                          />
-                        </svg>
-                      )}
-                    </Link>
-                  ) : (
-                    <>
-                      <button
-                        onClick={() => handleSubmenu(index)}
-                        className="flex w-full items-center justify-between text-base text-dark dark:text-white/70 hover:text-primary dark:hover:text-white"
-                      >
-                        {menuItem.title}
-                        <svg width="20" height="20" className="ml-1" fill="currentColor">
-                          <path
-                            fillRule="evenodd"
-                            clipRule="evenodd"
-                            d="M6.29289 8.8427C6.68342 8.45217 7.31658 8.45217 7.70711 8.8427L12 13.1356L16.2929 8.8427C16.6834 8.45217 17.3166 8.45217 17.7071 8.8427C18.0976 9.23322 18.0976 9.86639 17.7071 10.2569L12 15.964L6.29289 10.2569C5.90237 9.86639 5.90237 9.23322 6.29289 8.8427Z"
-                          />
-                        </svg>
-                      </button>
-                      <div
-                        className={`mt-2 rounded bg-white p-2 shadow-lg dark:bg-dark ${
-                          openIndex === index ? "block" : "hidden"
-                        }`}
-                      >
-                        {menuItem.submenu?.map((submenuItem, i) => (
-                          <Link
-                            key={i}
-                            href={submenuItem.path as string}
-                            className="block px-4 py-2 text-dark dark:text-white/70 hover:text-primary dark:hover:text-white"
-                            onClick={() => setNavbarOpen(false)}
-                          >
-                            {submenuItem.title}
-                          </Link>
-                        ))}
-                      </div>
-                    </>
-                  )}
-                </li>
-              ))}
-              <li className="py-3">
-                <Link
-                  href="https://app.aliasvault.com/user/login"
-                  className="block text-base font-medium text-primary hover:text-primary-dark dark:text-primary dark:hover:text-primary-light transition-colors"
-                  onClick={() => setNavbarOpen(false)}
-                >
-                  {t('header.loginButton')}
-                  <svg
-                    className="ml-1 inline-block h-4 w-4"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                    />
-                  </svg>
-                </Link>
-              </li>
-            </ul>
-          </nav>
-
-
-
-          {/* Right Side Content */}
-          <div className="flex items-center gap-4 px-4">
-            <nav className="hidden lg:flex items-center space-x-6">
-              {localizedMenuData.map((menuItem, index) => (
-                <div key={index} className="relative group">
-                  {menuItem.path ? (
-                    <Link
-                      href={menuItem.path}
-                      className={`px-2 py-2 ${
-                        pathname === menuItem.path
-                          ? "text-primary dark:text-white"
-                          : "text-dark hover:text-primary dark:text-white/70 dark:hover:text-white"
-                      }`}
-                    >
-                      {menuItem.title}
-                      {menuItem.newTab && (
-                        <svg
-                          className="ml-3 inline-block h-4 w-4"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                          xmlns="http://www.w3.org/2000/svg"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                          />
-                        </svg>
-                      )}
-                    </Link>
-                  ) : (
-                    <>
-                      <button
-                        onClick={() => handleSubmenu(index)}
-                        className="flex items-center px-2 py-2 text-dark dark:text-white/70 hover:text-primary dark:hover:text-white"
-                      >
-                        {menuItem.title}
-                        <svg width="20" height="20" className="ml-1" fill="currentColor">
-                          <path
-                            fillRule="evenodd"
-                            clipRule="evenodd"
-                            d="M6.29289 8.8427C6.68342 8.45217 7.31658 8.45217 7.70711 8.8427L12 13.1356L16.2929 8.8427C16.6834 8.45217 17.3166 8.45217 17.7071 8.8427C18.0976 9.23322 18.0976 9.86639 17.7071 10.2569L12 15.964L6.29289 10.2569C5.90237 9.86639 5.90237 9.23322 6.29289 8.8427Z"
-                          />
-                        </svg>
-                      </button>
-                      <div
-                        className={`absolute z-20 mt-2 w-48 rounded bg-white p-2 shadow-lg dark:bg-dark ${
-                          openIndex === index ? "block" : "hidden"
-                        }`}
-                      >
-                        {menuItem.submenu?.map((submenuItem, i) => (
-                          <Link
-                            key={i}
-                            href={submenuItem.path as string}
-                            className="block px-4 py-2 text-dark dark:text-white/70 hover:text-primary dark:hover:text-white"
-                          >
-                            {submenuItem.title}
-                          </Link>
-                        ))}
-                      </div>
-                    </>
-                  )}
-                </div>
-              ))}
-            </nav>
-
-            {/* Icons & Buttons */}
-            <div className="items-center gap-3 lg:ml-4 hidden lg:flex">
-              <ThemeToggler />
-              {/* Desktop Login Button - Shows on medium screens and up */}
-              <Link
-                href="https://app.aliasvault.com/user/login"
-                className={buttonClasses({ variant: "outline", size: "nav", className: "hidden h-10 md:flex" })}
-              >
-                <span className="2xl:hidden">{t('header.loginButton')}</span>
-                <span className="hidden 2xl:inline">{t('header.loginButtonFull')}</span>
-              </Link>
-            </div>
           </div>
         </div>
       </div>
+
+      {mobileOpen && (
+        <MobileMenu id={MOBILE_MENU_ID} entries={entries} onNavigate={() => setMobileOpen(false)} />
+      )}
     </header>
   );
 };

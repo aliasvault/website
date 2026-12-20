@@ -4,6 +4,7 @@ import { Metadata } from 'next'
 import SingleBlog from '@/components/Blog/SingleBlog'
 import SingleNews from '@/components/Blog/SingleNews'
 import Breadcrumb from '@/components/Common/Breadcrumb'
+import Page from '@/components/Common/Page'
 import { getTranslations } from 'next-intl/server'
 import { generatePageSEOMetadata } from '@/lib/seo-utils'
 
@@ -50,13 +51,13 @@ export default async function TagPage({ params }: TagPageProps) {
   }
 
   return (
-    <>
+    <Page>
       <Breadcrumb
         pageName={t('tagPage.breadcrumb.titleTemplate', { tag })}
         description={t('tagPage.breadcrumb.descriptionTemplate', { tag })}
       />
 
-      <section className="pb-[120px] pt-[120px]">
+      <section className="pt-9">
         <div className="container">
           <div className="-mx-4 flex flex-wrap">
             {posts.map((post) => (
@@ -74,6 +75,6 @@ export default async function TagPage({ params }: TagPageProps) {
           </div>
         </div>
       </section>
-    </>
+    </Page>
   )
 }
