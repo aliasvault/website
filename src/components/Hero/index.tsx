@@ -7,6 +7,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useLayoutEffect, useMemo, useState } from "react";
 import AnimatedBackground, { HeroWaves } from "./AnimatedBackground";
 import { buttonClasses } from "@/components/Common/Button";
+import { SIGNUP_URL } from "@/components/Header/navigation";
 import Badge from "@/components/Common/Badge";
 import Stars from "@/components/Common/Stars";
 import { formatStarCount } from "@/lib/github-stars";
@@ -205,7 +206,7 @@ const Hero = ({ rating, githubStars }: HeroProps) => {
                   {t.rich('title', { br: () => <br /> })}
                 </motion.h1>
                 <motion.p
-                  className="mb-4 text-pretty text-base !leading-relaxed text-body-color dark:text-body-color-dark sm:text-lg md:text-xl"
+                  className="body-text mb-4 text-pretty !leading-relaxed sm:text-lg md:text-xl"
                   variants={itemVariants}
                 >
                   {t.rich('description', {
@@ -243,7 +244,7 @@ const Hero = ({ rating, githubStars }: HeroProps) => {
                   variants={itemVariants}
                 >
                   <Link
-                    href="https://app.aliasvault.com"
+                    href={SIGNUP_URL}
                     target="_blank"
                     className={buttonClasses({ size: "lg", className: "group relative overflow-hidden hover:scale-105" })}
                   >

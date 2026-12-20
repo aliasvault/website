@@ -11,7 +11,7 @@ const ResponsibleDisclosureContent = () => {
       <div className="container">
         <div className="mx-auto">
           <div className="mb-12">
-            <p className="mb-8 text-base text-body-color dark:text-body-color-dark">
+            <p className="body-text mb-8">
               {t('responsibleDisclosure.content.intro')}
             </p>
 
@@ -28,7 +28,7 @@ const ResponsibleDisclosureContent = () => {
             </Card>
 
             <div className="mb-8">
-              <p className="text-base text-body-color dark:text-body-color-dark">
+              <p className="body-text">
                 {t('responsibleDisclosure.content.fullPolicy.description')}
                 <Link
                   href="https://github.com/aliasvault/aliasvault/blob/main/SECURITY.md"
@@ -57,7 +57,7 @@ const ResponsibleDisclosureContent = () => {
             <h3 className="mb-6 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
               {t('responsibleDisclosure.content.commitment.title')}
             </h3>
-            <p className="mb-4 text-base text-body-color dark:text-body-color-dark">
+            <p className="body-text mb-4">
               {t('responsibleDisclosure.content.commitment.description')}
             </p>
             <ul className="mb-8 list-disc pl-6 text-body-color dark:text-body-color-dark">
@@ -74,7 +74,7 @@ const ResponsibleDisclosureContent = () => {
             <h3 className="mb-6 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
               {t('responsibleDisclosure.content.guidelines.title')}
             </h3>
-            <p className="mb-4 text-base text-body-color dark:text-body-color-dark">
+            <p className="body-text mb-4">
               {t('responsibleDisclosure.content.guidelines.description')}
             </p>
             <ul className="mb-8 list-disc pl-6 text-body-color dark:text-body-color-dark">
@@ -90,7 +90,7 @@ const ResponsibleDisclosureContent = () => {
             <h3 className="mb-6 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
               {t('responsibleDisclosure.content.scope.title')}
             </h3>
-            <p className="text-base text-body-color dark:text-body-color-dark">
+            <p className="body-text">
               {t('responsibleDisclosure.content.scope.description')}
             </p>
           </div>

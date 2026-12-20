@@ -51,10 +51,10 @@ export default function TopBar({ collapsed, githubStars }: { collapsed: boolean;
                   ) : null}
                 </a>
               </li>
-              <li className="flex items-center gap-1.5" title={t("topbar.basedIn")}>
+              <li className="flex items-center gap-1.5">
                 <NlFlag />
                 <span aria-hidden>
-                  {t("topbar.country")}
+                  {t("topbar.madeIn")}
                   <span className="mx-1.5 opacity-50">·</span>
                   {t("topbar.since")}
                 </span>

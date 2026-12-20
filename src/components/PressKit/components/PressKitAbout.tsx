@@ -11,7 +11,7 @@ const PressKitAbout = () => {
         <h2 className="mb-4 text-3xl text-center font-bold !leading-tight text-black dark:text-white sm:text-4xl md:text-[45px]">
           {t("title")}
         </h2>
-        <p className="mb-8 text-base text-center leading-relaxed text-body-color dark:text-body-color-dark">
+        <p className="body-text mb-8 text-center">
           {t("description")}
         </p>
         <div className="mx-auto max-w-6xl">
@@ -21,7 +21,7 @@ const PressKitAbout = () => {
               <h3 className="mb-4 text-xl font-semibold text-black dark:text-white">
                 {t("shortVersion.title")}
               </h3>
-              <p className="mb-4 text-base leading-relaxed text-body-color dark:text-body-color-dark">
+              <p className="body-text mb-4">
                 {t("shortVersion.content")}
               </p>
               <div className="text-sm text-gray-600 dark:text-gray-400">
@@ -34,7 +34,7 @@ const PressKitAbout = () => {
               <h3 className="mb-4 text-xl font-semibold text-black dark:text-white">
                 {t("longVersion.title")}
               </h3>
-              <div className="space-y-4 text-base leading-relaxed text-body-color dark:text-body-color-dark">
+              <div className="body-text space-y-4">
                 {t("longVersion.content").split('\n\n').map((paragraph, index) => (
                   <p key={index}>{paragraph}</p>
                 ))}

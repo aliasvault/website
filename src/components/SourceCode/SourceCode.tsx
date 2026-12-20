@@ -17,10 +17,10 @@ export default function SourceCode() {
             {t("sourceCode.sections.foss.title")}
           </AnchorHeading>
 
-          <p className="text-base leading-relaxed text-body-color dark:text-body-color-dark">
+          <p className="body-text">
             {t("sourceCode.sections.foss.paragraph1")}
           </p>
-          <p className="text-base leading-relaxed text-body-color dark:text-body-color-dark">
+          <p className="body-text">
             {t("sourceCode.sections.foss.paragraph2")}
           </p>
 
@@ -63,7 +63,7 @@ export default function SourceCode() {
             <AnchorHeading as="h2" id="self-hosting" className="mb-2 text-2xl font-bold text-black dark:text-white sm:text-3xl">
               {t("sourceCode.sections.selfHosting.title")}
             </AnchorHeading>
-            <p className="mb-4 text-base leading-relaxed text-body-color dark:text-body-color-dark">
+            <p className="body-text mb-4">
               {t("sourceCode.sections.selfHosting.paragraph")}
             </p>
             <a
@@ -81,7 +81,7 @@ export default function SourceCode() {
             <AnchorHeading as="h2" id="support" className="mb-2 text-2xl font-bold text-black dark:text-white sm:text-3xl">
               {t("sourceCode.sections.support.title")}
             </AnchorHeading>
-            <p className="mb-4 text-base leading-relaxed text-body-color dark:text-body-color-dark">
+            <p className="body-text mb-4">
               {t("sourceCode.sections.support.paragraph")}
             </p>
             <Link href="/support-us" className="group inline-flex items-center gap-2 text-base font-medium text-primary">
@@ -94,7 +94,7 @@ export default function SourceCode() {
             <AnchorHeading as="h2" id="roadmap" className="mb-2 text-2xl font-bold text-black dark:text-white sm:text-3xl">
               {t("platforms.roadmap.title")}
             </AnchorHeading>
-            <p className="mb-4 text-base leading-relaxed text-body-color dark:text-body-color-dark">
+            <p className="body-text mb-4">
               {t("platforms.roadmap.description")}
             </p>
 
@@ -102,7 +102,7 @@ export default function SourceCode() {
               <h3 className="mb-3 text-lg font-semibold text-black dark:text-white">
                 {t("platforms.roadmap.statusTitle")}
               </h3>
-              <ul className="list-disc space-y-2 pl-6 text-base text-body-color dark:text-body-color-dark">
+              <ul className="body-text list-disc space-y-2 pl-6">
                 <li>{t("platforms.roadmap.statusItems.releases")}</li>
                 <li>{t("platforms.roadmap.statusItems.production")}</li>
                 <li>{t("platforms.roadmap.statusItems.migration")}</li>
@@ -110,7 +110,7 @@ export default function SourceCode() {
               </ul>
             </Card>
 
-            <p className="mt-4 text-base leading-relaxed text-body-color dark:text-body-color-dark">
+            <p className="body-text mt-4">
               {t("platforms.roadmap.roadmapLink")}{" "}
               <Link href="/roadmap" className="text-primary hover:underline">
                 {t("platforms.roadmap.roadmapLinkText")}

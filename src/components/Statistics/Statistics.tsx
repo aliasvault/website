@@ -20,7 +20,7 @@ const StatisticItem = ({ number, label, icon }: StatisticItemProps) => {
       <div className="mb-2 text-3xl font-bold text-primary sm:text-4xl">
         {number}
       </div>
-      <p className="text-base text-body-color dark:text-body-color-dark">
+      <p className="body-text">
         {label}
       </p>
     </div>
@@ -37,7 +37,7 @@ const Statistics = ({ githubStars }: { githubStars: number | null }) => {
         <h2 className="mb-4 text-3xl text-center font-bold !leading-tight text-black dark:text-white sm:text-4xl md:text-[45px]">
           {t("title")}
         </h2>
-        <p className="mb-12 text-base text-center leading-relaxed text-body-color dark:text-body-color-dark">
+        <p className="body-text mb-12 text-center">
           {t("description")}
         </p>
 

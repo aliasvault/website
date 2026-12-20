@@ -33,7 +33,7 @@ const Platforms = () => {
                 {t("platforms.webApp.title")}
               </AnchorHeading>
             </div>
-            <p className="mb-6 text-base leading-relaxed text-body-color dark:text-body-color-dark">
+            <p className="body-text mb-6">
               {t("platforms.webApp.description")} {t("platforms.webApp.noInstallNote")}
             </p>
 
@@ -77,14 +77,14 @@ const Platforms = () => {
                     {t("platforms.browserExtensions.title")}
                   </AnchorHeading>
                 </div>
-                <p className="mb-6 text-base leading-relaxed text-body-color dark:text-body-color-dark">
+                <p className="body-text mb-6">
                   {t("platforms.browserExtensions.description")}
                 </p>
 
-                <p className="text-base leading-relaxed text-body-color dark:text-body-color-dark">
+                <p className="body-text">
                   {t("platforms.browserExtensions.featuresTitle")}
                 </p>
-                <ul className="mt-2 list-disc space-y-2 pl-6 text-base text-body-color dark:text-body-color-dark">
+                <ul className="body-text mt-2 list-disc space-y-2 pl-6">
                   <li>{t("platforms.browserExtensions.features.autofill")}</li>
                   <li>{t("platforms.browserExtensions.features.aliases")}</li>
                   <li>{t("platforms.browserExtensions.features.offline")}</li>
@@ -156,14 +156,14 @@ const Platforms = () => {
                     {t("platforms.mobileApps.title")}
                   </AnchorHeading>
                 </div>
-                <p className="mb-6 text-base leading-relaxed text-body-color dark:text-body-color-dark">
+                <p className="body-text mb-6">
                   {t("platforms.mobileApps.description")}
                 </p>
 
-                <p className="text-base leading-relaxed text-body-color dark:text-body-color-dark">
+                <p className="body-text">
                   {t("platforms.mobileApps.featuresTitle")}
                 </p>
-                <ul className="mt-2 list-disc space-y-2 pl-6 text-base text-body-color dark:text-body-color-dark">
+                <ul className="body-text mt-2 list-disc space-y-2 pl-6">
                   <li>{t("platforms.mobileApps.features.passwordsPasskeys")}</li>
                   <li>{t("platforms.mobileApps.features.biometric")}</li>
                   <li>{t("platforms.mobileApps.features.offline")}</li>
@@ -232,7 +232,7 @@ const Platforms = () => {
                 {t("platforms.downloads.title")}
               </AnchorHeading>
             </div>
-            <p className="mb-6 text-base leading-relaxed text-body-color dark:text-body-color-dark">
+            <p className="body-text mb-6">
               {t("platforms.downloads.description")}
             </p>
             <a

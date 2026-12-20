@@ -178,7 +178,7 @@ const HallOfFame = () => {
         <CopyLinkIcon sectionId="hall-of-fame" label="Copy link to Hall of Fame" />
       </h3>
 
-      <p className="mb-8 text-base text-body-color dark:text-body-color-dark">
+      <p className="body-text mb-8">
         This Hall of Fame consists of security researchers who have helped make AliasVault more secure by responsibly disclosing vulnerabilities in the past. We recognize and thank these researchers for their valuable contributions:
       </p>
 

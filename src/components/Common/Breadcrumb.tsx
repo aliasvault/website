@@ -21,7 +21,7 @@ const Breadcrumb = ({
                   {pageName}
                 </h1>
                 {description && (
-                  <p className="text-base leading-relaxed text-body-color">
+                  <p className="body-text">
                     {description}
                   </p>
                 )}

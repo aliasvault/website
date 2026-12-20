@@ -51,7 +51,7 @@ export default async function HelpSectionView({ section, locale }: HelpSectionVi
               <h1 className="mb-2 text-3xl font-bold leading-tight text-black dark:text-white sm:text-4xl">
                 {title}
               </h1>
-              <p className="text-base text-body-color dark:text-body-color-dark">{description}</p>
+              <p className="body-text">{description}</p>
             </div>
           </div>
 

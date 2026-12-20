@@ -13,7 +13,7 @@ const PressKitScreenshots = () => {
         <h2 className="mb-4 text-3xl text-center font-bold !leading-tight text-black dark:text-white sm:text-4xl md:text-[45px]">
           {t("title")}
         </h2>
-        <p className="mb-12 text-base text-center leading-relaxed text-body-color dark:text-body-color-dark">
+        <p className="body-text mb-12 text-center">
           {t("description")}
         </p>
         <div className="mx-auto max-w-6xl">

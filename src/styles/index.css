@@ -21,6 +21,11 @@
 }
 
 @layer components {
+  /* Running text (paragraphs, lists, descriptions); add spacing/size utilities alongside. */
+  .body-text {
+    @apply text-base font-normal leading-relaxed text-body-color dark:text-body-color-dark;
+  }
+
   input[type="checkbox"]:checked ~ label span svg {
     @apply inline-flex;
   }
@@ -56,7 +61,7 @@
     @apply mb-4 mt-8 text-lg font-bold leading-tight text-black dark:text-white sm:text-xl;
   }
   .rich-text :where(p) {
-    @apply mb-6 text-base leading-7 text-body-color dark:text-body-color-dark sm:text-lg sm:leading-8;
+    @apply body-text mb-6 leading-7 sm:text-lg sm:leading-8;
   }
   .rich-text :where(ul) {
     @apply mb-6 list-disc pl-6;
@@ -65,7 +70,7 @@
     @apply mb-6 list-decimal pl-6;
   }
   .rich-text :where(li) {
-    @apply mb-2 text-base leading-7 text-body-color dark:text-body-color-dark sm:text-lg sm:leading-8;
+    @apply body-text mb-2 leading-7 sm:text-lg sm:leading-8;
   }
   .rich-text :where(a) {
     @apply text-primary transition-all duration-300 hover:underline;
@@ -100,7 +105,7 @@
 
   /* Compact rich text for FAQ answers (RichText className="faq-answer"). */
   .faq-answer {
-    @apply text-base leading-7 text-body-color dark:text-body-color-dark;
+    @apply body-text leading-7;
   }
   .faq-answer :where(p, ul, ol) {
     @apply mb-4 last:mb-0;

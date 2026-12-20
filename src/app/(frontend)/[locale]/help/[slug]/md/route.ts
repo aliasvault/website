@@ -32,6 +32,7 @@ export async function GET(
   if (article.summary) parts.push(`> ${article.summary}`, '')
   parts.push(`*Section: ${sectionTitle}*`)
   if (article.group) parts.push(`*Topic: ${article.group}*`)
+  if (article.published) parts.push(`*Published: ${article.published}*`)
   if (article.updated) parts.push(`*Last updated: ${article.updated}*`)
   parts.push('', '---', '', lexicalToMarkdown(article.content))
 

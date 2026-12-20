@@ -21,14 +21,14 @@ const PressKitContact = () => {
                 {t("contactInfo.title")}
               </h3>
               <div className="space-y-3">
-                <p className="text-base text-body-color dark:text-body-color-dark">
+                <p className="body-text">
                   <strong>{t("contactInfo.name")}</strong><br />
                   {t("contactInfo.founderTitle")}
                 </p>
-                <p className="text-base text-body-color dark:text-body-color-dark">
+                <p className="body-text">
                   <strong>{t("contactInfo.email")}</strong> <a href="mailto:press@aliasvault.com" className="text-primary hover:underline">press@aliasvault.com</a>
                 </p>
-                <p className="text-base text-body-color dark:text-body-color-dark">
+                <p className="body-text">
                   <strong>{t("contactInfo.linkedin")}</strong> <a href="https://www.linkedin.com/in/leendert-de-borst-02a60844/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">https://www.linkedin.com/in/leendert-de-borst-02a60844/</a>
                 </p>
               </div>

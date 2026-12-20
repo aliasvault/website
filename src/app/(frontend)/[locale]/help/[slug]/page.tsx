@@ -41,7 +41,8 @@ export async function generateMetadata({ params }: HelpSlugPageProps): Promise<M
     path: `/help/${slug}`,
     locale,
     type: 'article',
-    modifiedTime: article.updated,
+    publishedTime: article.published,
+    modifiedTime: article.updated || article.published,
     tags: article.tags,
     ogBadge: t2('help.title'),
   })

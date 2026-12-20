@@ -100,7 +100,7 @@ const FeatureSection = ({
                           </Link>
                         )}
                       </h3>
-                      <p className="text-base text-body-color dark:text-body-color-dark">
+                      <p className="body-text">
                         {feature.description}
                       </p>
                     </div>

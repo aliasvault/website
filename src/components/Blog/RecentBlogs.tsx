@@ -23,7 +23,7 @@ const RecentBlogAndNews = async ({ locale }: RecentBlogAndNewsProps) => {
             <h2 className="text-3xl font-bold text-black dark:text-white">{t('blogComponent.blogTitle')}</h2>
             <RssIcon />
           </div>
-          <p className="text-base text-body-color dark:text-body-color-dark">
+          <p className="body-text">
             {t('blogComponent.blogDescription')}
           </p>
         </div>

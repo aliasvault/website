@@ -40,7 +40,7 @@ const CtaBlock = ({
         {Icon && <Icon className="h-8 w-8 shrink-0 text-black dark:text-white" aria-hidden="true" />}
         <div>
           <Heading className="text-lg font-semibold text-black dark:text-white">{title}</Heading>
-          <p className="text-base text-body-color dark:text-body-color-dark">{description}</p>
+          <p className="body-text">{description}</p>
         </div>
       </div>
       {external ? (

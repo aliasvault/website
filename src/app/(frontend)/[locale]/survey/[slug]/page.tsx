@@ -68,7 +68,7 @@ export default async function SurveyPage({ params }: SurveyPageProps) {
             {survey.title}
           </h1>
           {survey.intro && (
-            <p className="mb-5 whitespace-pre-line text-base !leading-relaxed text-body-color dark:text-body-color-dark sm:text-lg">
+            <p className="body-text mb-5 whitespace-pre-line !leading-relaxed sm:text-lg">
               {survey.intro}
             </p>
           )}

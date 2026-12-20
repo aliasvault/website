@@ -54,7 +54,7 @@ export default async function HelpIndexPage({ params }: HelpIndexPageProps) {
           <h1 className="mb-4 text-3xl font-bold leading-tight text-black dark:text-white sm:text-4xl md:text-[42px]">
             {t('help.heroTitle')}
           </h1>
-          <p className="mb-9 text-base !leading-relaxed text-body-color dark:text-body-color-dark sm:text-lg">
+          <p className="body-text mb-9 !leading-relaxed sm:text-lg">
             {t('help.description')}
           </p>
           <HelpSearch />

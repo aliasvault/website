@@ -9,7 +9,7 @@ import { buttonClasses } from "@/components/Common/Button";
 const BUY_ME_A_COFFEE_URL = "https://www.buymeacoffee.com/lanedirt";
 const OPEN_COLLECTIVE_URL = "https://opencollective.com/aliasvault";
 
-const paragraphClassName = "text-base leading-relaxed text-body-color dark:text-body-color-dark";
+const paragraphClassName = "body-text";
 const headingClassName = "mb-4 text-xl font-bold text-black dark:text-white sm:text-2xl";
 const linkClassName = "text-primary hover:underline";
 

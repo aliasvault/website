@@ -57,7 +57,7 @@ export const components = {
   ),
   p: (props: ComponentProps<'p'>) => (
     <p
-      className="mb-6 text-base leading-relaxed text-body-color dark:text-body-color-dark md:text-lg md:leading-relaxed"
+      className="body-text mb-6 md:text-lg md:leading-relaxed"
       {...props}
     />
   ),
@@ -75,7 +75,7 @@ export const components = {
   ),
   li: (props: ComponentProps<'li'>) => (
     <li
-      className="mb-2 text-base leading-relaxed text-body-color dark:text-body-color-dark md:text-lg md:leading-relaxed"
+      className="body-text mb-2 md:text-lg md:leading-relaxed"
       {...props}
     />
   ),

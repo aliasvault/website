@@ -100,7 +100,7 @@ export default function FaqDirectory({ categories }: { categories: DirectoryCate
                 <h2 id={`${faqCategoryAnchor(c.key)}-title`} className="text-xl font-bold text-black dark:text-white sm:text-2xl">
                   {c.title}
                 </h2>
-                <p className="text-base text-body-color dark:text-body-color-dark">{c.description}</p>
+                <p className="body-text">{c.description}</p>
               </div>
             </div>
             <FAQAccordion

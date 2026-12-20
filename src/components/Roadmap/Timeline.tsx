@@ -118,7 +118,7 @@ export default async function Timeline() {
                     {t(`roadmap.timeline.sections.${bucket}.title`)}
                   </h3>
                 </div>
-                <p className="mb-5 text-base text-body-color dark:text-body-color-dark">
+                <p className="body-text mb-5">
                   {t(`roadmap.timeline.sections.${bucket}.subtitle`)}
                 </p>
 
@@ -142,7 +142,7 @@ export default async function Timeline() {
                           {item.text}
                         </p>
                         {!compact && item.detail && (
-                          <p className="mt-3 text-base !leading-relaxed text-body-color dark:text-body-color-dark">
+                          <p className="body-text mt-3 !leading-relaxed">
                             {item.detail}
                           </p>
                         )}
@@ -177,7 +177,7 @@ export default async function Timeline() {
                 {t("roadmap.timeline.sections.shipped.title")}
               </h3>
             </div>
-            <p className="mb-8 text-base text-body-color dark:text-body-color-dark">
+            <p className="body-text mb-8">
               {t("roadmap.timeline.sections.shipped.subtitle")}
             </p>
 

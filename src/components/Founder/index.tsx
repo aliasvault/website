@@ -14,7 +14,7 @@ const Founder = () => {
           <h2 className="text-3xl font-bold text-dark dark:text-white sm:text-4xl md:text-[45px] mb-4">
             {t('founder.title')}
           </h2>
-          <p className="text-base text-body-color md:text-lg">
+          <p className="body-text md:text-lg">
             {t('founder.subtitle')}
           </p>
         </div>
@@ -26,7 +26,7 @@ const Founder = () => {
             <span className="absolute -left-4 -top-4 text-7xl text-primary/30 select-none">&quot;</span>
 
             {/* Quote text */}
-            <div className="space-y-6 text-base leading-relaxed text-body-color sm:text-lg sm:leading-relaxed pl-6">
+            <div className="body-text space-y-6 sm:text-lg sm:leading-relaxed pl-6">
               <p>
                 {t('founder.story.paragraph1')}
               </p>

@@ -25,7 +25,7 @@ const ContactContent = () => {
                 </IconTile>
                 <h2 className="text-2xl font-bold text-black dark:text-white">{t('contact.content.email.title')}</h2>
               </div>
-              <p className="mb-6 max-w-2xl text-base leading-relaxed text-body-color dark:text-body-color-dark">
+              <p className="body-text mb-6 max-w-2xl">
                 {t('contact.content.email.description')}
               </p>
               <div className="mb-6">
@@ -88,7 +88,7 @@ const ContactContent = () => {
             >
               {t('contact.content.status.title')}
             </AnchorHeading>
-            <p className="text-base text-body-color dark:text-body-color-dark">
+            <p className="body-text">
               {t('contact.content.status.description')}
             </p>
             <div className="mt-4">
@@ -112,7 +112,7 @@ const ContactContent = () => {
             >
               {t('contact.content.faq.title')}
             </AnchorHeading>
-            <p className="text-base text-body-color dark:text-body-color-dark">
+            <p className="body-text">
               {t('contact.content.faq.description')}
             </p>
             <div className="mt-4">
@@ -141,7 +141,7 @@ const ContactContent = () => {
             >
               {t('contact.content.support.title')}
             </AnchorHeading>
-            <p className="text-base text-body-color dark:text-body-color-dark">
+            <p className="body-text">
               {t('contact.content.support.description')}
             </p>
             <ul className="mt-4 list-disc pl-6 text-body-color dark:text-body-color-dark">
@@ -177,7 +177,7 @@ const ContactContent = () => {
             >
               {t('contact.content.features.title')}
             </AnchorHeading>
-            <p className="text-base text-body-color dark:text-body-color-dark">
+            <p className="body-text">
               {t('contact.content.features.description')}
             </p>
             <div className="mt-4">
@@ -210,7 +210,7 @@ const ContactContent = () => {
             >
               {t('contact.content.security.title')}
             </AnchorHeading>
-            <p className="text-base text-body-color dark:text-body-color-dark">
+            <p className="body-text">
               {t('contact.content.security.description')}
             </p>
             <div className="mt-4">
@@ -239,7 +239,7 @@ const ContactContent = () => {
             >
               {t('contact.content.donations.title')}
             </AnchorHeading>
-            <p className="text-base text-body-color dark:text-body-color-dark">
+            <p className="body-text">
               {t('contact.content.donations.description')}
             </p>
             <div className="mt-4">
@@ -253,7 +253,7 @@ const ContactContent = () => {
           </div>
 
           <div className="mt-12 border-t border-body-color/20 pt-8 dark:border-body-color-dark/20">
-            <p className="text-base text-body-color dark:text-body-color-dark">
+            <p className="body-text">
               {t('contact.content.closing.text')}{" "}
               <a
                 href="mailto:support@aliasvault.com"

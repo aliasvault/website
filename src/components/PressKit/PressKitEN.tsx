@@ -23,7 +23,7 @@ const PressKitEN = ({ githubStars }: { githubStars: number | null }) => {
       <div className="py-16 md:py-20 lg:py-24">
         <div className="container">
           <h2 className="mb-4 text-3xl text-center font-bold !leading-tight text-black dark:text-white sm:text-4xl md:text-[45px]">What Makes AliasVault Unique</h2>
-          <p className="mb-8 text-base text-center leading-relaxed text-body-color dark:text-body-color-dark">
+          <p className="body-text mb-8 text-center">
             AliasVault goes beyond traditional password managers by offering a complete privacy-first identity management toolkit. Built for users who care about control, security, and anonymity, AliasVault combines password storage, email aliasing, and identity generation in one open-source solution. See an overview of all unique features below.
           </p>
           <div className="mx-auto max-w-6xl mt-20">
@@ -137,7 +137,7 @@ const PressKitEN = ({ githubStars }: { githubStars: number | null }) => {
               <p className="text-lg text-body-color dark:text-body-color-dark mb-6">Founder and creator of AliasVault</p>
             </div>
 
-            <div className="space-y-4 text-base leading-relaxed text-body-color dark:text-body-color-dark">
+            <div className="body-text space-y-4">
               <p>
                 Leendert de Borst is a Dutch software developer and privacy advocate with over a decade of experience creating tools to protect digital identity. In 2013, he launched asdasd.nl, later evolving into SpamOK.com, a multilingual platform used by tens of thousands to guard against spam and data collection.
               </p>
@@ -161,7 +161,7 @@ const PressKitEN = ({ githubStars }: { githubStars: number | null }) => {
           <h2 className="mb-4 text-3xl text-center font-bold !leading-tight text-black dark:text-white sm:text-4xl md:text-[45px]">
             User Testimonials
           </h2>
-          <p className="mb-8 text-base text-center leading-relaxed text-body-color dark:text-body-color-dark">
+          <p className="body-text mb-8 text-center">
             What users are saying about AliasVault
           </p>
           <div className="mx-auto max-w-5xl">
@@ -230,7 +230,7 @@ const PressKitEN = ({ githubStars }: { githubStars: number | null }) => {
           <h2 className="mb-4 text-3xl text-center font-bold !leading-tight text-black dark:text-white sm:text-4xl md:text-[45px]">
             Media Coverage
           </h2>
-          <p className="mb-12 text-base text-center leading-relaxed text-body-color dark:text-body-color-dark">
+          <p className="body-text mb-12 text-center">
             AliasVault in the press and media
           </p>
 

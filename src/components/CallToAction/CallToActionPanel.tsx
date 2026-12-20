@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { buttonClasses } from "@/components/Common/Button";
+import { SIGNUP_URL } from "@/components/Header/navigation";
 import { GlowOrb, Waves } from "@/components/Common/Decor";
 
 interface CallToActionPanelProps {
@@ -22,7 +23,7 @@ const CallToActionPanel = ({
   title,
   description,
   buttonText,
-  href = "https://app.aliasvault.com",
+  href = SIGNUP_URL,
   logoAlt = "AliasVault logo",
   className = "",
 }: CallToActionPanelProps) => (

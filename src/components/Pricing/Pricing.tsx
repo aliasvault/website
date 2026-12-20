@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { buttonClasses } from "@/components/Common/Button";
+import { SIGNUP_URL } from "@/components/Header/navigation";
 import { cardClasses } from "@/components/Common/Card";
 
 /** FAQ entry (CMS slug) that the "coming soon" plan buttons link to. */
@@ -82,13 +83,10 @@ function LimitIcon({ className = "" }: { className?: string }) {
 
 function FeatureRow({ variant, label }: { variant: FeatureVariant; label: string }) {
   const Icon = variant === "excluded" ? MinusIcon : variant === "limited" ? LimitIcon : CheckIcon;
-  const textClass =
-    variant === "excluded"
-      ? "text-body-color/80 dark:text-body-color-dark/80"
-      : "text-body-color dark:text-body-color-dark";
+  const textClass = variant === "excluded" ? "text-body-color/80 dark:text-body-color-dark/80" : "";
 
   return (
-    <li className={`flex gap-2.5 text-base leading-relaxed ${textClass}`}>
+    <li className={`body-text flex gap-2.5 ${textClass}`}>
       <Icon className="mt-1 shrink-0" />
       <span>{label}</span>
     </li>
@@ -138,7 +136,7 @@ function PlanCard({
           </p>
         </div>
 
-        <p className="mt-4 text-base leading-relaxed text-body-color dark:text-body-color-dark">
+        <p className="body-text mt-4">
           {t(`plans.${planKey}.description`)}
         </p>
 
@@ -189,7 +187,7 @@ function ApproachItem({ title, body }: { title: string; body: string }) {
   return (
     <div className="space-y-2">
       <h3 className="text-xl font-bold text-black dark:text-white sm:text-2xl">{title}</h3>
-      <p className="whitespace-pre-line text-base leading-relaxed text-body-color dark:text-body-color-dark">{body}</p>
+      <p className="body-text whitespace-pre-line">{body}</p>
     </div>
   );
 }
@@ -212,7 +210,7 @@ export default function Pricing({ faq }: { faq?: ReactNode }) {
         { key: "fairUseAliases", variant: "limited" },
         { key: "fairUseEmailStorage", variant: "limited" },
       ],
-      cta: { label: t("plans.free.cta"), href: "https://app.aliasvault.com", external: true },
+      cta: { label: t("plans.free.cta"), href: SIGNUP_URL, external: true },
     },
     {
       id: "premium",
@@ -252,7 +250,7 @@ export default function Pricing({ faq }: { faq?: ReactNode }) {
               ))}
             </div>
 
-            <p className="text-base leading-relaxed text-body-color dark:text-body-color-dark">
+            <p className="body-text">
               <span className="font-semibold text-black dark:text-white">{t("selfHost.title")}</span>{" "}
               {t("selfHost.body")}{" "}
               <Link href="/open-source" className="text-primary hover:underline">
@@ -269,7 +267,7 @@ export default function Pricing({ faq }: { faq?: ReactNode }) {
           <h2 className="text-center text-2xl font-bold text-black dark:text-white sm:text-3xl md:text-4xl">
             {t("approach.title")}
           </h2>
-          <p className="whitespace-pre-line text-base leading-relaxed text-body-color dark:text-body-color-dark">
+          <p className="body-text whitespace-pre-line">
             {t("approach.intro")}
           </p>
           {approachKeys.map((key) => (
@@ -296,7 +294,7 @@ export default function Pricing({ faq }: { faq?: ReactNode }) {
           >
             <div className="space-y-3">
               <h2 className="text-2xl font-bold text-black dark:text-white sm:text-3xl md:text-4xl">{t("support.title")}</h2>
-              <p className="text-base leading-relaxed text-body-color dark:text-body-color-dark md:text-lg">
+              <p className="body-text md:text-lg">
                 {t("support.body")}
               </p>
             </div>
@@ -323,7 +321,7 @@ export default function Pricing({ faq }: { faq?: ReactNode }) {
                 {t("support.donateOpenCollective")}
               </a>
             </div>
-            <p className="text-base leading-relaxed text-body-color dark:text-body-color-dark">
+            <p className="body-text">
               <Link href="/support-us" className="text-primary hover:underline">
                 {t("support.supportUsLink")}
               </Link>

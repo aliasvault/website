@@ -78,7 +78,7 @@ export default async function FaqPage({ params }: FaqPageProps) {
           <h1 className="mb-4 text-3xl font-bold leading-tight text-black dark:text-white sm:text-4xl md:text-[42px]">
             {t('faq.page.title')}
           </h1>
-          <p className="text-base !leading-relaxed text-body-color dark:text-body-color-dark sm:text-lg">
+          <p className="body-text !leading-relaxed sm:text-lg">
             {t('faq.page.description')}
           </p>
         </div>

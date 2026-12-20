@@ -35,10 +35,10 @@ const linkableHeadings = {
 const LegalDocument = ({ doc, linkableHeadings: linkable = false }: { doc: LegalDocumentType; linkableHeadings?: boolean }) => (
   <section className="pt-9 pb-16 md:pb-20 lg:pb-28">
     <div className="container">
-      <p className="mb-8 text-base leading-relaxed text-body-color dark:text-body-color-dark">
+      <p className="body-text mb-8">
         Last updated: {doc.lastUpdated}
       </p>
-      <div className="text-base leading-7 text-body-color dark:text-body-color-dark [&_h2]:mb-4 [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-black [&_h2]:dark:text-white [&_h2]:sm:text-2xl [&_h2]:lg:text-xl [&_h2]:xl:text-2xl [&_h3]:mb-2 [&_h3]:mt-6 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-black [&_h3]:dark:text-white [&_li]:ml-6 [&_li]:list-disc [&_p+p]:mt-4 [&_p+ul]:mt-4 [&_strong]:font-semibold [&_strong]:text-black [&_strong]:dark:text-white [&_ul+p]:mt-4 [&_ul]:space-y-2 [&>h2:first-child]:mt-0">
+      <div className="body-text leading-7 [&_h2]:mb-4 [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-black [&_h2]:dark:text-white [&_h2]:sm:text-2xl [&_h2]:lg:text-xl [&_h2]:xl:text-2xl [&_h3]:mb-2 [&_h3]:mt-6 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-black [&_h3]:dark:text-white [&_li]:ml-6 [&_li]:list-disc [&_p+p]:mt-4 [&_p+ul]:mt-4 [&_strong]:font-semibold [&_strong]:text-black [&_strong]:dark:text-white [&_ul+p]:mt-4 [&_ul]:space-y-2 [&>h2:first-child]:mt-0">
         <MDXRemote
           source={getLegalMarkdown(doc)}
           options={{ mdxOptions: { format: "md" } }}

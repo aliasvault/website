@@ -37,6 +37,9 @@ export interface HelpArticle extends HelpArticleRef {
   author?: string
   order: number
   featured: boolean
+  /** Publication day (YYYY-MM-DD). */
+  published?: string
+  /** Last meaningful update (YYYY-MM-DD); only set when later than `published`. */
   updated?: string
   status: HelpStatus
   snippetId?: string
@@ -48,6 +51,14 @@ type Locale = 'en' | 'nl'
 const asLocale = (locale: string): Locale => (locale === 'nl' ? 'nl' : 'en')
 
 /** Shortens text to at most `max` characters, cut at a word boundary. */
+/** Calendar day (YYYY-MM-DD) of a Payload date in Dutch time; day-only dates are stored as local midnight in UTC. */
+function toDay(value: unknown): string | undefined {
+  if (!value) return undefined
+  const date = new Date(String(value))
+  if (Number.isNaN(date.getTime())) return undefined
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Amsterdam' }).format(date)
+}
+
 function excerpt(text: string, max = 160): string {
   const clean = text.replace(/\s+/g, ' ').trim()
   if (clean.length <= max) return clean
@@ -70,6 +81,8 @@ function mapRef(doc: any): HelpArticleRef {
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function mapArticle(doc: any): HelpArticle {
+  const published = toDay(doc.publishedAt)
+  const updated = toDay(doc.updated)
   return {
     id: doc.id,
     ...mapRef(doc),
@@ -94,7 +107,8 @@ function mapArticle(doc: any): HelpArticle {
     author: doc.author || undefined,
     order: typeof doc.order === 'number' ? doc.order : 0,
     featured: Boolean(doc.featured),
-    updated: doc.updated ? String(doc.updated).slice(0, 10) : undefined,
+    published,
+    updated: updated && (!published || updated > published) ? updated : undefined,
     status: doc._status === 'published' ? 'published' : 'draft',
     snippetId: doc.snippetId ?? undefined,
     content: doc.content,

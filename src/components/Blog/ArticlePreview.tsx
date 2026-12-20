@@ -22,7 +22,7 @@ export default function ArticlePreview({ post }: { post: ContentPost }) {
             <h1 className="mb-6 text-3xl font-bold leading-tight text-black dark:text-white sm:text-4xl sm:leading-tight">
               {post.title}
             </h1>
-            <p className="mb-10 border-b border-body-color border-opacity-10 pb-4 text-base text-body-color dark:border-white dark:border-opacity-10">
+            <p className="body-text mb-10 border-b border-body-color border-opacity-10 pb-4 dark:border-white dark:border-opacity-10">
               {[post.author?.name, post.date].filter(Boolean).join(' · ')}
             </p>
             <RichText data={post.content} />

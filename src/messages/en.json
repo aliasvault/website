@@ -59,7 +59,7 @@
       },
       "blog": {
         "title": "Blog",
-        "description": "News, releases and stories"
+        "description": "Product news and releases"
       },
       "status": {
         "title": "Service status",
@@ -94,9 +94,9 @@
     },
     "topbar": {
       "openSource": "Open source",
-      "country": "Netherlands",
+      "madeIn": "Made in The Netherlands",
       "since": "Est. 2024",
-      "basedIn": "Based in the Netherlands since 2024",
+      "basedIn": "Based in The Netherlands since 2024",
       "githubStars": "{count} stars on GitHub",
       "status": "Status"
     }
@@ -113,6 +113,7 @@
     "articlesCount": "{count, plural, =0 {No articles yet} one {# article} other {# articles}}",
     "sectionEmpty": "No articles in this category yet.",
     "onThisPage": "On this page",
+    "published": "Published",
     "lastUpdated": "Last updated",
     "readMinutes": "{minutes} min read",
     "related": "Related articles",
@@ -141,7 +142,7 @@
     "title": "The People's Password Manager.",
     "description": "Built around your <em>personal</em> privacy. Secure your passwords and keep your personal email private with built-in email aliases.",
     "tagline": "Independent. Open source. End-to-end encrypted. Use our managed service, or host it yourself.",
-    "cta": "Create your free vault",
+    "cta": "Create a free account",
     "github": "GitHub",
     "rating": "<strong>{average}</strong> from {count} ratings",
     "alt": {
@@ -594,7 +595,7 @@
     "eyebrow": "Free to use",
     "title": "Try AliasVault today.",
     "description": "Import your passwords from your existing password manager in minutes. Independent, open source and end-to-end encrypted.",
-    "buttonText": "Create your free vault",
+    "buttonText": "Create a free account",
     "logoAlt": "AliasVault logo"
   },
   "founder": {
@@ -1293,7 +1294,7 @@
   "roadmap": {
     "metadata": {
       "title": "Roadmap",
-      "description": "See where AliasVault stands today and what is planned next on the road to the v1.0 release, including the independent security audit."
+      "description": "See what AliasVault has shipped so far, what we're working on now and what is planned next."
     },
     "breadcrumb": {
       "title": "Roadmap",
@@ -1459,7 +1460,7 @@
         "name": "Free",
         "price": "€0,00",
         "description": "All AliasVault features, with fair-use limits.",
-        "cta": "Create your free vault",
+        "cta": "Create a free account",
         "features": {
           "allFeatures": "All product features",
           "passwordManagement": "Password management",
