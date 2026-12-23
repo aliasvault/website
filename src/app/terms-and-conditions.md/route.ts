@@ -1,7 +1,9 @@
-import { legalMarkdownResponse } from '@/lib/legal'
-import { termsAndConditions } from '@/lib/legal/terms-and-conditions'
+import { pageMarkdownResponse } from '@/lib/pages'
+
+// The page text lives in the Payload database (runtime-only) -> render on demand.
+export const dynamic = 'force-dynamic'
 
 /** Markdown version of the Terms and Conditions; the AliasVault web app shows it during registration. */
 export function GET() {
-  return legalMarkdownResponse(termsAndConditions)
+  return pageMarkdownResponse('terms-and-conditions')
 }

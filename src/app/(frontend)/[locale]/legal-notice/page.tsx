@@ -1,9 +1,15 @@
-import LegalNotice from "@/components/LegalNotice";
+import LegalDocument from "@/components/LegalDocument";
+import { getPageBySlug } from "@/lib/pages";
+import AdminEditButton from "@/components/Common/AdminEditButton";
+import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import Breadcrumb from "@/components/Common/Breadcrumb";
 import { generatePageSEOMetadata } from "@/lib/seo-utils";
 import { getTranslations } from "next-intl/server";
 import Page from "@/components/Common/Page";
+
+// The page text lives in the Payload database (runtime-only) -> render on demand.
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -17,13 +23,19 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   });
 }
 
-const LegalNoticePage = () => {
+const LegalNoticePage = async ({ params }: { params: Promise<{ locale: string }> }) => {
+  const { locale } = await params;
+  const t = await getTranslations({ locale });
+  const page = await getPageBySlug("legal-notice", locale);
+  if (!page) notFound();
+
   return (
     <Page>
       <Breadcrumb
-        pageName="Legal Notice"
+        pageName={t('legalNotice.title')}
       />
-      <LegalNotice />
+      <LegalDocument page={page} locale={locale} linkableHeadings />
+      <AdminEditButton collection="pages" id={page.id} locale={locale} />
     </Page>
   );
 };

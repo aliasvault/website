@@ -6,6 +6,8 @@ import * as migration_20261214_130829_payload_3_96_upgrade from './20261214_1308
 import * as migration_20261214_140018_surveys from './20261214_140018_surveys';
 import * as migration_20261220_130300_help_faq_rich_text from './20261220_130300_help_faq_rich_text';
 import * as migration_20261220_134553_help_published_date from './20261220_134553_help_published_date';
+import * as migration_20261223_101942_pages_schema from './20261223_101942_pages_schema';
+import * as migration_20261223_102000_pages_seed from './20261223_102000_pages_seed';
 
 export const migrations = [
   {
@@ -47,5 +49,15 @@ export const migrations = [
     up: migration_20261220_134553_help_published_date.up,
     down: migration_20261220_134553_help_published_date.down,
     name: '20261220_134553_help_published_date',
+  },
+  {
+    up: migration_20261223_101942_pages_schema.up,
+    down: migration_20261223_101942_pages_schema.down,
+    name: '20261223_101942_pages_schema',
+  },
+  {
+    up: migration_20261223_102000_pages_seed.up,
+    down: migration_20261223_102000_pages_seed.down,
+    name: '20261223_102000_pages_seed',
   },
 ];

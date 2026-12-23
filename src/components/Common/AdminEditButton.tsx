@@ -3,7 +3,7 @@ import { getCurrentUser } from '@/payload/auth'
 import { buttonClasses } from '@/components/Common/Button'
 
 interface AdminEditButtonProps {
-  collection: 'posts' | 'news' | 'help-articles'
+  collection: 'posts' | 'news' | 'help-articles' | 'pages'
   id: string | number
   locale: string
 }

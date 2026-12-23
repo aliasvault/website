@@ -1,10 +1,28 @@
-import type { LegalDocument } from "@/lib/legal";
+import type { MigrateDownArgs, MigrateUpArgs } from '@payloadcms/db-sqlite'
+import { EXPERIMENTAL_TableFeature, convertMarkdownToLexical, editorConfigFactory } from '@payloadcms/richtext-lexical'
 
-export const termsAndConditions: LegalDocument = {
-  slug: "terms-and-conditions",
-  title: "Terms and Conditions",
-  lastUpdated: "October 2, 2026",
-  body: `## Introduction
+/**
+ * One-time content migration: moves the Terms and Conditions, Privacy Policy, Legal Notice and Account Deletion pages
+ * from code and the message files into the Payload `pages` collection. The terms also get an unpublished draft with
+ * the bulk signup rules, to publish from the admin once they have been announced.
+ */
+
+interface PageText {
+  title: string
+  body: string
+}
+
+interface SeedPage {
+  slug: string
+  lastUpdated?: string
+  en: PageText
+  nl?: PageText
+}
+
+const TERMS: SeedPage = {
+  slug: 'terms-and-conditions',
+  lastUpdated: '2026-10-02T12:00:00.000Z',
+  en: { title: 'Terms and Conditions', body: `## Introduction
 
 By using AliasVault, you agree to the following terms.
 
@@ -241,7 +259,7 @@ AliasVault reserves a weekly maintenance window for its cloud infrastructure eve
 
 Most maintenance is performed without downtime, but temporary interruptions or reduced service availability may occur.
 
-When maintenance is expected to have a noticeable impact on the availability of the Services, we will make reasonable efforts to announce it in advance through the official AliasVault [status page]({{statusUrl}}) and, where appropriate, a notice on the AliasVault website.
+When maintenance is expected to have a noticeable impact on the availability of the Services, we will make reasonable efforts to announce it in advance through the official AliasVault [status page](https://status.aliasvault.com) and, where appropriate, a notice on the AliasVault website.
 
 Application updates are deployed continuously and are designed to minimize disruption. Emergency maintenance may be performed at any time without prior notice when necessary to protect the security, stability, or availability of the Services.
 
@@ -270,5 +288,344 @@ These Terms, the [Privacy Policy](/privacy-policy), and any other policies or do
 ## Contact Us
 
 If you have any questions or concerns about these Terms, please contact us at: [support@aliasvault.com](mailto:support@aliasvault.com) or visit our [Contact page](/contact).
-`,
-};
+` },
+}
+
+const PRIVACY: SeedPage = {
+  slug: 'privacy-policy',
+  lastUpdated: '2025-02-26T12:00:00.000Z',
+  en: { title: 'Privacy Policy', body: `## Introduction
+
+Welcome to AliasVault, an open-source password and email alias manager designed to help you securely manage your online accounts and email aliases. Your privacy and security are our top priorities.
+
+## Data Collection
+
+We only require your username for authentication purposes. Your username can be a self-chosen name or your email address. We do not collect or store any additional personal data.
+
+## End-to-End Encryption
+
+All data stored within your vault, including all received emails, is end-to-end encrypted using your own master password. This ensures that only you can access and decrypt your data. Please note that if you lose your master password, we cannot help you retrieve your vault contents.
+
+## Email Aliases
+
+When you create email aliases on our official cloud service located at app.aliasvault.com, only the alias name is stored on our servers for handling purposes. All incoming emails are encrypted before being saved, ensuring that no one but you can read their contents.
+
+## Service Options
+
+AliasVault is available as both a cloud service and a self-hosted solution. Our cloud offering is hosted on our own servers in Germany, Finland, the Netherlands, and France, within the EU. Geographically separated to cover single points of failure, and fully compliant with GDPR. If you prefer complete control over your data, you can choose to self-host AliasVault on your own server.
+
+## Cookies and Tracking
+
+We may use cookies to enhance your user experience, but no personally identifiable information is collected. We do not use any third-party services to track your usage or collect data. For analytics purposes, we use a self-hosted instance of Plausible.io, which is a privacy-friendly analytics tool that does not track users across websites. All data collected by Plausible is anonymized and cannot be used to identify individual users, additionally all data is stored on our own servers.
+
+## Data Deletion
+
+You have full control over your data and can delete your account at any time through the official AliasVault hosted client at app.aliasvault.com. Upon account deletion, all associated data, including stored emails, will be permanently removed from our servers. Any email aliases you have created will be anonymized and orphaned, which means they will no longer work and no one else will be able to use them in the future. If you prefer to have your data removed by our team, you can submit a deletion request via email to our support team. For detailed instructions and what happens to your data, see our [Account Deletion](/account-deletion) page.
+
+## Changes to This Privacy Policy
+
+We may update this Privacy Policy from time to time. Any changes will be posted on this page along with an updated revision date. We encourage you to review this policy periodically.
+
+## Contact Us
+
+If you have any questions or concerns about this Privacy Policy, please contact us at: [support@aliasvault.com](mailto:support@aliasvault.com) or visit our [Contact page](/contact).
+` },
+}
+
+const LEGAL_NOTICE: SeedPage = {
+  slug: 'legal-notice',
+  en: { title: 'Legal Notice', body: `## Website Operator
+
+AliasVault is a product and registered trade name of XIVISOFT, owned by [Leendert de Borst](https://github.com/lanedirt).
+
+## Business Registration
+
+| Registered trade name | AliasVault |
+| Legal form | Sole proprietorship (eenmanszaak) |
+| KVK (Chamber of Commerce) | 51592193 |
+| Based in | The Hague, the Netherlands |
+
+## Trademarks
+
+AliasVault™ and the AliasVault logo are trademarks of XIVISOFT. Trademark registration is pending.
+
+The AliasVault source code is available under its [open-source license](https://github.com/aliasvault/aliasvault/blob/main/LICENSE.md), but that license does not cover the AliasVault name or logo. You're welcome to mention and link to AliasVault, for example in articles, reviews or comparisons. Please don't use the name or logo for forks, derivative products or services in a way that suggests they are official or endorsed by us.
+
+## Hosting & Data Protection
+
+Our cloud service runs on our own dedicated servers, managed by us, exclusively within the EU. All user data is end-to-end encrypted, and we are fully compliant with the European GDPR. For details about our infrastructure, see our [Security](/security) page.
+
+## Contact
+
+Email: [support@aliasvault.com](mailto:support@aliasvault.com)
+Phone: +31 85 1249531 (no support via phone)
+
+## Responsible for Content
+
+Leendert de Borst
+The Hague, the Netherlands
+Full postal address available upon request
+
+## Dispute Resolution
+
+We believe in open communication and resolving issues directly. If you have any concerns, please reach out to us first; we're happy to help.
+
+## Content Responsibility
+
+We take responsibility for our own content on this website. As AliasVault is a platform where users store their own encrypted data, we cannot access or monitor user-stored content. If you notice any issues with our website content, please let us know.
+
+## External Links
+
+Our website includes links to external resources that we find helpful. While we review these links when adding them, we don't control their content and can't be responsible for external websites. If you find a broken or problematic link, please let us know so we can review it.
+` },
+  nl: { title: 'Colofon', body: `## Websitebeheerder
+
+AliasVault is een product en geregistreerde handelsnaam van XIVISOFT, een onderneming van [Leendert de Borst](https://github.com/lanedirt).
+
+## Bedrijfsregistratie
+
+| Geregistreerde handelsnaam | AliasVault |
+| Rechtsvorm | Eenmanszaak |
+| KvK (Kamer van Koophandel) | 51592193 |
+| Gevestigd in | Den Haag, Nederland |
+
+## Handelsmerken
+
+AliasVault™ en het AliasVault-logo zijn handelsmerken van XIVISOFT. De registratie van het handelsmerk is in behandeling.
+
+De broncode van AliasVault is beschikbaar onder een [open-sourcelicentie](https://github.com/aliasvault/aliasvault/blob/main/LICENSE.md), maar die licentie geldt niet voor de naam en het logo van AliasVault. Je mag AliasVault gerust noemen en ernaar linken, bijvoorbeeld in artikelen, reviews of vergelijkingen. Gebruik de naam of het logo niet voor forks, afgeleide producten of diensten op een manier die suggereert dat ze officieel zijn of door ons worden onderschreven.
+
+## Hosting en gegevensbescherming
+
+Onze clouddienst draait op onze eigen dedicated servers onder ons eigen beheer, uitsluitend binnen de EU. Alle gebruikersdata is end-to-end versleuteld en we voldoen volledig aan de Europese AVG (GDPR). Zie onze pagina [Beveiliging](/security) voor meer informatie over onze infrastructuur.
+
+## Contact
+
+E-mail: [support@aliasvault.com](mailto:support@aliasvault.com)
+Telefoon: +31 85 1249531 (geen telefonische ondersteuning)
+
+## Verantwoordelijk voor de inhoud
+
+Leendert de Borst
+Den Haag, Nederland
+Volledig postadres op aanvraag beschikbaar
+
+## Geschillen
+
+We geloven in open communicatie en lossen problemen het liefst rechtstreeks op. Heb je een klacht of zorg, neem dan eerst contact met ons op; we helpen je graag.
+
+## Aansprakelijkheid voor inhoud
+
+We zijn verantwoordelijk voor onze eigen inhoud op deze website. Omdat gebruikers op AliasVault hun eigen versleutelde gegevens opslaan, kunnen we die gegevens niet inzien of controleren. Zie je een fout of probleem in de inhoud van onze website? Laat het ons weten.
+
+## Externe links
+
+Onze website bevat links naar externe bronnen die we nuttig vinden. We controleren deze links wanneer we ze toevoegen, maar we hebben geen invloed op de inhoud ervan en zijn niet verantwoordelijk voor externe websites. Kom je een kapotte of problematische link tegen? Laat het ons weten, dan bekijken we hem.
+` },
+}
+
+const ACCOUNT_DELETION: SeedPage = {
+  slug: 'account-deletion',
+  en: { title: 'Account Deletion Request', body: `## How to request deletion
+
+You can delete your account by:
+
+- **Option 1: Using the in-app setting:** In the AliasVault web app or mobile app, go to Settings → Security → Delete Account.
+- **Option 2: Emailing us:** Send an email to [support@aliasvault.com](mailto:support@aliasvault.com) with your username and a request for account deletion. To confirm that you own the account, we may need to ask you several verification questions.
+
+Any account deleted is permanent and cannot be recovered. All your encrypted data, including backups, is deleted.
+
+## What data is deleted
+
+- Account profile info
+- Stored content
+- User-generated data
+- Identifiers linked to the account
+- All encrypted data including backups
+
+## What data may be retained
+
+- Fraud prevention logs
+- Offsite backup data (for up to 30 days; see retention period below)
+
+## Retention period
+
+Offsite backup data is automatically erased within 30 days.
+
+## Processing time
+
+Requests are processed within 7 days.
+
+## Developer info
+
+This page applies to the app AliasVault by AliasVault.
+
+## Why we provide this page
+
+Certain app stores (such as Google Play) require apps to clearly explain how users can delete their account and what happens to their data. This page helps you understand your options and our data practices.
+
+For more information about how we handle your data, see our [Privacy Policy](/privacy-policy).
+` },
+  nl: { title: 'Verzoek tot accountverwijdering', body: `## Hoe vraag je verwijdering aan
+
+Je kunt je account verwijderen door:
+
+- **Optie 1: via de instellingen in de app:** Ga in de AliasVault webapp of mobiele app naar Instellingen → Beveiliging → Account verwijderen.
+- **Optie 2: per e-mail:** Stuur een e-mail naar [support@aliasvault.com](mailto:support@aliasvault.com) met je gebruikersnaam en een verzoek tot accountverwijdering. Om te bevestigen dat het account van jou is, moeten we je mogelijk enkele verificatievragen stellen.
+
+Een verwijderd account is permanent en kan niet worden hersteld. Al je versleutelde gegevens, inclusief back-ups, worden verwijderd.
+
+## Welke gegevens worden verwijderd
+
+- Accountprofielgegevens
+- Opgeslagen inhoud
+- Door gebruikers gegenereerde gegevens
+- Aan het account gekoppelde identificatoren
+- Alle versleutelde gegevens inclusief back-ups
+
+## Welke gegevens kunnen worden bewaard
+
+- Logs voor fraudepreventie
+- Offsite back-upgegevens (tot 30 dagen; zie bewaartermijn hieronder)
+
+## Bewaartermijn
+
+Offsite back-upgegevens worden automatisch binnen 30 dagen gewist.
+
+## Verwerkingstijd
+
+Verzoeken worden binnen 7 dagen verwerkt.
+
+## Ontwikkelaarsinformatie
+
+Deze pagina is van toepassing op de app AliasVault van AliasVault.
+
+## Waarom we deze pagina bieden
+
+Bepaalde app stores (zoals Google Play) vereisen dat apps duidelijk uitleggen hoe gebruikers hun account kunnen verwijderen en wat er met hun gegevens gebeurt. Deze pagina helpt je je opties en ons gegevensbeleid te begrijpen.
+
+Voor meer informatie over hoe we met je gegevens omgaan, zie ons [Privacybeleid](/privacy-policy).
+` },
+}
+
+const PAGES = [TERMS, PRIVACY, LEGAL_NOTICE, ACCOUNT_DELETION]
+
+/** Changes to the published terms that make up the draft, as [old text, new text]. */
+const TERMS_DRAFT_EDITS: [string, string][] = [
+  [
+    '- Create or use Email Aliases for illegal, abusive, or malicious purposes.\n',
+    '- Create or use Email Aliases for illegal, abusive, or malicious purposes.\n- Use Email Aliases to create accounts on other websites or platforms in bulk, whether manually or by automated means, such as to run bot or fake accounts, to abuse referral, voting, or promotional programs, to return to a website or platform after being banned from it, or to get around its free usage limits where its terms do not allow this.\n',
+  ],
+  [
+    '- Use automated tools, bots, scripts, or scraping techniques to create Accounts,',
+    '- Create Accounts in bulk, or use automated tools, bots, scripts, or scraping techniques to create Accounts,',
+  ],
+  [
+    '- Abuse or intentionally overload AliasVault\'s support channels or personnel.\n\n',
+    '- Abuse or intentionally overload AliasVault\'s support channels or personnel.\n\nUsing Email Aliases to create more than one account on the same website or platform is allowed, as long as that website or platform permits it.\n\n',
+  ],
+]
+
+const TERMS_DRAFT_LAST_UPDATED = '2026-12-23T12:00:00.000Z'
+
+/** Stands in for a newline inside a paragraph, which the Markdown import would otherwise turn into a space. */
+const LINE_BREAK = '\u2028'
+
+/** Marks the single newlines inside paragraphs (not lists, tables or headings), so they can become line breaks. */
+function markLineBreaks(markdown: string): string {
+  return markdown
+    .split('\n\n')
+    .map((block) => (/^(#|- |\d+\. |\|)/m.test(block) ? block : block.replace(/(?<=\S)\n(?=\S)/g, LINE_BREAK)))
+    .join('\n\n')
+}
+
+/** Splits text nodes at the marker into text and linebreak nodes. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function applyLineBreaks(node: any): void {
+  if (!Array.isArray(node?.children)) return
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  node.children = node.children.flatMap((child: any) => {
+    if (child.type !== 'text' || !child.text.includes(LINE_BREAK)) {
+      applyLineBreaks(child)
+      return [child]
+    }
+    return child.text.split(LINE_BREAK).flatMap((text: string, i: number) => [...(i ? [{ type: 'linebreak', version: 1 }] : []), { ...child, text }])
+  })
+}
+
+/** Trims the spaces the Markdown import keeps around table cell text (`| text |`). */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function trimTableCells(node: any): void {
+  if (node?.type === 'tablecell') {
+    for (const paragraph of node.children ?? []) {
+      const texts = (paragraph.children ?? []).filter((c: { type: string }) => c.type === 'text')
+      if (texts.length) {
+        texts[0].text = texts[0].text.trimStart()
+        texts[texts.length - 1].text = texts[texts.length - 1].text.trimEnd()
+      }
+    }
+    return
+  }
+  for (const child of node?.children ?? []) trimTableCells(child)
+}
+
+export async function up({ payload, req }: MigrateUpArgs): Promise<void> {
+  // Same features as the Pages content field.
+  const editorConfig = await editorConfigFactory.fromFeatures({
+    config: payload.config,
+    features: ({ defaultFeatures }) => [...defaultFeatures, EXPERIMENTAL_TableFeature()],
+  })
+  const toLexical = (markdown: string) => {
+    const state = convertMarkdownToLexical({ editorConfig, markdown: markLineBreaks(markdown) })
+    applyLineBreaks(state.root)
+    trimTableCells(state.root)
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    return state as any
+  }
+
+  for (const page of PAGES) {
+    const existing = await payload.count({ collection: 'pages', where: { slug: { equals: page.slug } }, req })
+    if (existing.totalDocs > 0) {
+      payload.logger.info(`pages_seed: ${page.slug} already exists, skipping`)
+      continue
+    }
+
+    const doc = await payload.create({
+      collection: 'pages',
+      locale: 'en',
+      data: { title: page.en.title, slug: page.slug, lastUpdated: page.lastUpdated, content: toLexical(page.en.body), _status: 'published' },
+      req,
+    })
+
+    if (page.nl) {
+      await payload.update({
+        collection: 'pages',
+        id: doc.id,
+        locale: 'nl',
+        data: { title: page.nl.title, content: toLexical(page.nl.body), _status: 'published' },
+        req,
+      })
+    }
+
+    if (page === TERMS) {
+      let draft = TERMS.en.body
+      for (const [from, to] of TERMS_DRAFT_EDITS) {
+        if (!draft.includes(from)) throw new Error(`pages_seed: terms draft edit not found: ${from}`)
+        draft = draft.replace(from, to)
+      }
+      await payload.update({
+        collection: 'pages',
+        id: doc.id,
+        locale: 'en',
+        draft: true,
+        data: { lastUpdated: TERMS_DRAFT_LAST_UPDATED, content: toLexical(draft), _status: 'draft' },
+        req,
+      })
+    }
+  }
+  payload.logger.info('pages_seed: done')
+}
+
+export async function down({ payload, req }: MigrateDownArgs): Promise<void> {
+  await payload.delete({ collection: 'pages', where: { slug: { in: PAGES.map((p) => p.slug) } }, req })
+}

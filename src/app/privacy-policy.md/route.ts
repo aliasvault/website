@@ -1,7 +1,9 @@
-import { legalMarkdownResponse } from '@/lib/legal'
-import { privacyPolicy } from '@/lib/legal/privacy-policy'
+import { pageMarkdownResponse } from '@/lib/pages'
+
+// The page text lives in the Payload database (runtime-only) -> render on demand.
+export const dynamic = 'force-dynamic'
 
 /** Markdown version of the Privacy Policy. */
 export function GET() {
-  return legalMarkdownResponse(privacyPolicy)
+  return pageMarkdownResponse('privacy-policy')
 }

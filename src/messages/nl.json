@@ -576,7 +576,8 @@
     "home": "Home",
     "rssFeed": "RSS feed",
     "scrollToTop": "scroll naar boven",
-    "languageSelector": "Taalkiezer"
+    "languageSelector": "Taalkiezer",
+    "lastUpdated": "Laatst bijgewerkt"
   },
   "faq": {
     "title": "Veelgestelde vragen",
@@ -1683,53 +1684,7 @@
   },
   "accountDeletion": {
     "title": "Verzoek tot accountverwijdering",
-    "description": "Hoe je je AliasVault-account permanent verwijdert en wat er daarna gebeurt met je versleutelde gegevens en e-mailaliassen.",
-    "lastUpdated": "Laatst bijgewerkt: 9 februari 2026",
-    "howToRequest": {
-      "title": "Hoe vraag je verwijdering aan",
-      "intro": "Je kunt je account verwijderen door:",
-      "option1": {
-        "title": "Optie 1: via de instellingen in de app:",
-        "description": "Ga in de AliasVault webapp of mobiele app naar Instellingen → Beveiliging → Account verwijderen."
-      },
-      "option2": {
-        "title": "Optie 2: per e-mail:",
-        "description": "Stuur een e-mail naar",
-        "suffix": " met je gebruikersnaam en een verzoek tot accountverwijdering."
-      },
-      "permanent": "Een verwijderd account is permanent en kan niet worden hersteld. Al je versleutelde gegevens, inclusief back-ups, worden verwijderd."
-    },
-    "whatIsDeleted": {
-      "title": "Welke gegevens worden verwijderd",
-      "profile": "Accountprofielgegevens",
-      "content": "Opgeslagen inhoud",
-      "userData": "Door gebruikers gegenereerde gegevens",
-      "identifiers": "Aan het account gekoppelde identificatoren",
-      "backups": "Alle versleutelde gegevens inclusief back-ups"
-    },
-    "whatMayBeRetained": {
-      "title": "Welke gegevens kunnen worden bewaard",
-      "fraudPrevention": "Logs voor fraudepreventie",
-      "offsiteBackups": "Offsite back-upgegevens (tot 30 dagen; zie bewaartermijn hieronder)"
-    },
-    "retentionPeriod": {
-      "title": "Bewaartermijn",
-      "description": "Offsite back-upgegevens worden automatisch binnen 30 dagen gewist."
-    },
-    "processingTime": {
-      "title": "Verwerkingstijd",
-      "description": "Verzoeken worden binnen 7 dagen verwerkt."
-    },
-    "developerInfo": {
-      "title": "Ontwikkelaarsinformatie",
-      "description": "Deze pagina is van toepassing op de app AliasVault van AliasVault."
-    },
-    "whyGoogle": {
-      "title": "Waarom we deze pagina bieden",
-      "description": "Bepaalde app stores (zoals Google Play) vereisen dat apps duidelijk uitleggen hoe gebruikers hun account kunnen verwijderen en wat er met hun gegevens gebeurt. Deze pagina helpt je je opties en ons gegevensbeleid te begrijpen."
-    },
-    "moreInfo": "Voor meer informatie over hoe we met je gegevens omgaan, zie ons",
-    "privacyPolicyLink": "Privacybeleid"
+    "description": "Hoe je je AliasVault-account permanent verwijdert en wat er daarna gebeurt met je versleutelde gegevens en e-mailaliassen."
   },
   "termsAndConditions": {
     "title": "Algemene voorwaarden",

@@ -11,6 +11,7 @@ import { Posts } from './src/payload/collections/Posts'
 import { News } from './src/payload/collections/News'
 import { HelpArticles } from './src/payload/collections/HelpArticles'
 import { Faqs } from './src/payload/collections/Faqs'
+import { Pages } from './src/payload/collections/Pages'
 import { GitHubReleaseBlock } from './src/payload/blocks/GitHubReleaseBlock'
 import { CallToActionBlock } from './src/payload/blocks/CallToActionBlock'
 import { surveysPlugin } from './src/payload/surveys'
@@ -28,7 +29,7 @@ export default buildConfig({
     importMap: { baseDir: path.resolve(dirname) },
   },
   // Content first in the sidebar, admin collections last.
-  collections: [HelpArticles, Faqs, Posts, News, Media, Users],
+  collections: [HelpArticles, Faqs, Posts, News, Pages, Media, Users],
   // Adds the Surveys (`forms`) and Survey responses (`form-submissions`) collections.
   plugins: [surveysPlugin],
   // Enable inline uploads (with a caption field) and the GitHubRelease block so

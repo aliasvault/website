@@ -208,6 +208,14 @@ export function lexicalToMarkdown(data: any): string {
         if (src) blocks.push(`![${alt}](${src})`)
         break
       }
+      case 'table': {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const rows = (node.children ?? []).map((row: any) => `| ${(row.children ?? []).map((cell: any) => inlineToMarkdown(cell.children).trim()).join(' | ')} |`)
+        // Markdown tables need a header row, so the first row always becomes one.
+        if (rows.length) rows.splice(1, 0, `|${' --- |'.repeat(node.children[0]?.children?.length ?? 0)}`)
+        blocks.push(rows.join('\n'))
+        break
+      }
       case 'horizontalrule':
         blocks.push('---')
         break

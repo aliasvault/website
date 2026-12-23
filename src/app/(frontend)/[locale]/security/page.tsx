@@ -30,7 +30,7 @@ const TrustAndSecurityPage = () => {
     <Page>
       <Breadcrumb pageName={t("title")} description={t("pageDescription")} />
 
-      <section className="pt-9 pb-16 md:pb-20 lg:pb-28">
+      <section className="pt-9">
         <div className="container">
           <div className="space-y-8">
             <div>
