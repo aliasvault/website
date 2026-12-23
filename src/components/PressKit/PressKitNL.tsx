@@ -22,7 +22,7 @@ const PressKitNL = ({ githubStars }: { githubStars: number | null }) => {
       {/* Wat Maakt AliasVault Anders */}
       <div className="py-16 md:py-20 lg:py-24">
         <div className="container">
-          <h2 className="mb-4 text-3xl text-center font-bold !leading-tight text-black dark:text-white sm:text-4xl md:text-[45px]">Wat maakt AliasVault uniek</h2>
+          <h2 className="mb-4 text-[26px] text-center font-bold !leading-tight text-black dark:text-white sm:text-3xl md:text-4xl">Wat maakt AliasVault uniek</h2>
           <p className="body-text mb-8 text-center">
             AliasVault gaat verder dan traditionele wachtwoordmanagers door een complete privacy-first identiteitsbeheertoolkit aan te bieden. Gebouwd voor gebruikers die geven om controle, beveiliging en anonimiteit, combineert AliasVault wachtwoordopslag, e-mailaliasing en pseudoniemgeneratie in één open-source oplossing. Bekijk hieronder een overzicht van alle unieke functies.
           </p>
@@ -117,7 +117,7 @@ const PressKitNL = ({ githubStars }: { githubStars: number | null }) => {
       {/* Over de Oprichter */}
       <div className="py-16 md:py-20 lg:py-24">
         <div className="container">
-          <h2 className="mb-4 text-3xl text-center font-bold !leading-tight text-black dark:text-white sm:text-4xl md:text-[45px]">Over de oprichter</h2>
+          <h2 className="mb-4 text-[26px] text-center font-bold !leading-tight text-black dark:text-white sm:text-3xl md:text-4xl">Over de oprichter</h2>
           <div className="mx-auto max-w-4xl">
             <div className="text-center mb-8">
               <div className="mb-6 flex justify-center">
@@ -158,7 +158,7 @@ const PressKitNL = ({ githubStars }: { githubStars: number | null }) => {
       {/* Gebruikersreviews */}
       <div className="py-12 md:py-16 lg:py-20">
         <div className="container">
-          <h2 className="mb-4 text-3xl text-center font-bold !leading-tight text-black dark:text-white sm:text-4xl md:text-[45px]">
+          <h2 className="mb-4 text-[26px] text-center font-bold !leading-tight text-black dark:text-white sm:text-3xl md:text-4xl">
             Gebruikersreviews
           </h2>
           <p className="body-text mb-8 text-center">
@@ -227,7 +227,7 @@ const PressKitNL = ({ githubStars }: { githubStars: number | null }) => {
       {/* Mediaberichtgeving */}
       <div className="py-16 md:py-20 lg:py-24">
         <div className="container">
-          <h2 className="mb-4 text-3xl text-center font-bold !leading-tight text-black dark:text-white sm:text-4xl md:text-[45px]">
+          <h2 className="mb-4 text-[26px] text-center font-bold !leading-tight text-black dark:text-white sm:text-3xl md:text-4xl">
             Mediaberichtgeving
           </h2>
           <p className="body-text mb-12 text-center">

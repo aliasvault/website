@@ -20,7 +20,7 @@ const AboutTeam = () => {
     <section id="team" className="pt-16 md:pt-20 lg:pt-28">
       <div className="container">
         <div className="mx-auto mb-12 max-w-[640px] text-center">
-          <h2 className="mb-4 text-3xl font-bold !leading-tight text-black dark:text-white sm:text-4xl md:text-[45px]">{t("title")}</h2>
+          <h2 className="mb-4 text-[26px] font-bold !leading-tight text-black dark:text-white sm:text-3xl md:text-4xl">{t("title")}</h2>
           <p className="text-base !leading-relaxed text-body-color dark:text-body-color-dark md:text-lg">{t("subtitle")}</p>
         </div>
 

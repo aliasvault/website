@@ -11,7 +11,7 @@ const Founder = () => {
       <div className="container">
         {/* Added header section */}
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-dark dark:text-white sm:text-4xl md:text-[45px] mb-4">
+          <h2 className="text-[26px] font-bold text-dark dark:text-white sm:text-3xl md:text-4xl mb-4">
             {t('founder.title')}
           </h2>
           <p className="body-text md:text-lg">

@@ -34,7 +34,7 @@ const Statistics = ({ githubStars }: { githubStars: number | null }) => {
   return (
     <div className="py-16 md:py-20 lg:py-24 bg-gray-light dark:bg-gray-900">
       <div className="container">
-        <h2 className="mb-4 text-3xl text-center font-bold !leading-tight text-black dark:text-white sm:text-4xl md:text-[45px]">
+        <h2 className="mb-4 text-[26px] text-center font-bold !leading-tight text-black dark:text-white sm:text-3xl md:text-4xl">
           {t("title")}
         </h2>
         <p className="body-text mb-12 text-center">

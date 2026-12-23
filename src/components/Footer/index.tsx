@@ -5,6 +5,7 @@ import { useTranslations, useLocale } from "next-intl";
 import { SiGithub, SiCodeberg, SiGitlab, SiDiscord, SiMastodon, SiX, SiYoutube, SiFacebook } from "react-icons/si";
 import { FaEnvelope, FaRedditAlien } from "react-icons/fa";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
+import ThemeToggler from "@/components/Header/ThemeToggler";
 import { getStatusPageUrl } from "@/lib/status-banner";
 import { routing } from "@/i18n/routing";
 import { Grain, Waves } from "@/components/Common/Decor";
@@ -427,7 +428,7 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Language Switcher */}
+          {/* Language and theme */}
           {/* No divider line: the wave band behind this row separates it from the links. */}
           <div className="pt-8 pb-8 md:pt-12 md:pb-10">
             <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
@@ -438,7 +439,10 @@ const Footer = () => {
                 <span className="text-sm text-body-color dark:text-body-color-dark">
                   {t('footer.language')}
                 </span>
-                <LanguageSwitcher />
+                <div className="flex items-stretch gap-2">
+                  <LanguageSwitcher />
+                  <ThemeToggler />
+                </div>
               </div>
             </div>
           </div>

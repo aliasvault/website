@@ -9,7 +9,7 @@ const MissionSection = async () => {
         <div className="-mx-4 flex flex-wrap items-center">
           <div className="w-full px-4 lg:w-3/4 space-y-16">
             <div className="w-full" style={{ maxWidth: "700px" }}>
-              <h2 className="mb-4 text-3xl font-bold !leading-tight text-black dark:text-white sm:text-4xl md:text-[45px]">
+              <h2 className="mb-4 text-[26px] font-bold !leading-tight text-black dark:text-white sm:text-3xl md:text-4xl">
                 {t('mission.sections.whyAliasVault.title')}
               </h2>
               <p className="body-text !leading-relaxed md:text-lg">
@@ -24,7 +24,7 @@ const MissionSection = async () => {
             </div>
 
             <div className="w-full" style={{ maxWidth: "700px" }}>
-              <h2 className="mb-4 text-3xl font-bold !leading-tight text-black dark:text-white sm:text-4xl md:text-[45px]">
+              <h2 className="mb-4 text-[26px] font-bold !leading-tight text-black dark:text-white sm:text-3xl md:text-4xl">
                 {t('mission.sections.internetPrivacy.title')}
               </h2>
               <p className="body-text !leading-relaxed md:text-lg">
@@ -47,7 +47,7 @@ const MissionSection = async () => {
         <div className="-mx-4 flex flex-wrap items-center">
           <div className="w-full px-4 lg:w-3/4 space-y-11">
             <div className="w-full" style={{ maxWidth: "700px" }}>
-              <h2 className="mb-4 text-3xl font-bold !leading-tight text-black dark:text-white sm:text-4xl md:text-[45px]">
+              <h2 className="mb-4 text-[26px] font-bold !leading-tight text-black dark:text-white sm:text-3xl md:text-4xl">
                 {t('mission.sections.takingBackControl.title')}
               </h2>
               <p className="body-text mb-4 !leading-relaxed md:text-lg">
@@ -62,7 +62,7 @@ const MissionSection = async () => {
             </div>
 
             <div className="w-full" style={{ maxWidth: "700px" }}>
-              <h2 className="mb-4 text-3xl font-bold !leading-tight text-black dark:text-white sm:text-4xl md:text-[45px]">
+              <h2 className="mb-4 text-[26px] font-bold !leading-tight text-black dark:text-white sm:text-3xl md:text-4xl">
                 {t('mission.sections.ourVision.title')}
               </h2>
               <p className="body-text mb-4 !leading-relaxed md:text-lg">

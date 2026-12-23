@@ -2,10 +2,9 @@
 
 import { useTranslations } from "next-intl";
 import { FiGithub, FiStar } from "react-icons/fi";
+import { Link } from "@/i18n/navigation";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
-import { getStatusPageUrl } from "@/lib/status-banner";
 import { formatStarCount } from "@/lib/github-stars";
-import ThemeToggler from "./ThemeToggler";
 import { GITHUB_URL } from "./navigation";
 
 const NlFlag = () => (
@@ -16,11 +15,12 @@ const NlFlag = () => (
   </svg>
 );
 
-const linkClass = "transition-colors hover:text-primary";
+const itemClass = "flex items-center gap-1.5 px-4 leading-4 first:pl-0 last:pr-0";
+const linkClass = "flex items-center gap-1.5 transition-colors hover:text-primary";
 
 /**
  * Slim utility bar above the main navigation (desktop only): trust signals on
- * the left, status link and language/theme on the right. Collapses on scroll.
+ * the left, language switcher on the right. Collapses on scroll.
  */
 export default function TopBar({
   collapsed,
@@ -35,49 +35,37 @@ export default function TopBar({
 
   return (
     <div
-      className={`hidden lg:grid ${animate ? "transition-[grid-template-rows,opacity] duration-300 ease-out" : ""}`}
+      className={`hidden lg:grid ${animate ? "transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none" : ""}`}
       style={{ gridTemplateRows: collapsed ? "0fr" : "1fr", opacity: collapsed ? 0 : 1 }}
       inert={collapsed}
     >
       {/* Clip only while collapsed, so the language dropdown can open below the bar. */}
       <div className={`min-h-0 ${collapsed ? "overflow-hidden" : "overflow-visible"}`}>
-        <div className="border-b border-black/[0.06] dark:border-white/[0.08]">
-          <div className="container flex h-9 items-center justify-between gap-6 text-[13px] text-body-color dark:text-body-color-dark">
-            <ul className="flex items-center gap-5">
-              <li>
-                <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className={`flex items-center gap-1.5 ${linkClass}`}>
-                  <FiGithub className="h-3.5 w-3.5 text-primary" aria-hidden />
+        <div className="border-b border-black/[0.08] bg-white/90 dark:border-white/[0.08] dark:bg-gray-dark/90">
+          <div className="container flex h-9 items-center justify-between gap-6 text-xs text-gray-600 dark:text-body-color-dark">
+            <ul className="flex items-center divide-x divide-black/10 dark:divide-white/15">
+              <li className={itemClass}>
+                <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                  <FiGithub className="h-3.5 w-3.5" aria-hidden />
                   {t("topbar.openSource")}
                   {githubStars ? (
-                    <span
-                      className="ml-0.5 inline-flex items-center gap-1 rounded-full bg-black/[0.05] px-1.5 py-px text-[12px] font-medium dark:bg-white/[0.08]"
-                      title={t("topbar.githubStars", { count: githubStars })}
-                    >
+                    <span className="ml-1 inline-flex items-center gap-1" title={t("topbar.githubStars", { count: githubStars })}>
                       <FiStar className="h-3 w-3" aria-hidden />
                       {formatStarCount(githubStars)}
                     </span>
                   ) : null}
                 </a>
               </li>
-              <li className="flex items-center gap-1.5">
-                <NlFlag />
-                <span aria-hidden>
+              <li className={itemClass}>
+                <Link href="/about" className={linkClass}>
+                  <NlFlag />
                   {t("topbar.madeIn")}
-                  <span className="mx-1.5 opacity-50">·</span>
-                  {t("topbar.since")}
-                </span>
-                <span className="sr-only">{t("topbar.basedIn")}</span>
+                </Link>
               </li>
+              <li className={itemClass}>{t("topbar.since")}</li>
             </ul>
-
-            <div className="ml-auto flex items-center gap-5">
-              <a href={getStatusPageUrl()} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                {t("topbar.status")}
-              </a>
-              <span className="h-3.5 w-px bg-black/10 dark:bg-white/15" aria-hidden />
-              <LanguageSwitcher variant="compact" />
-              <ThemeToggler compact />
-            </div>
+    
+            <LanguageSwitcher variant="compact" />
           </div>
         </div>
       </div>

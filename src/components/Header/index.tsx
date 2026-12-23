@@ -60,8 +60,8 @@ const Header = ({ banner, githubStars }: { banner?: ReactNode; githubStars?: num
         mobileOpen
           ? "h-[100dvh] bg-white dark:bg-gray-dark lg:h-auto"
           : scrolled
-            ? "bg-white/90 shadow-sticky backdrop-blur-md dark:bg-gray-dark/90 dark:shadow-sticky-dark"
-            : "bg-transparent"
+            ? "bg-white/90 shadow-header-floating backdrop-blur-md dark:bg-gray-dark/90 dark:shadow-header-floating-dark"
+            : "bg-white/0 shadow-header-clear dark:bg-gray-dark/0"
       }`}
     >
       {banner}
@@ -69,7 +69,8 @@ const Header = ({ banner, githubStars }: { banner?: ReactNode; githubStars?: num
 
       <div className="container">
         <div className="flex h-[72px] items-center gap-4 xl:gap-8">
-          <Link href="/" className="shrink-0" aria-label="AliasVault">
+          {/* Offset the blank left edge of the logo artwork. */}
+          <Link href="/" className="-ml-[3px] shrink-0" aria-label="AliasVault">
             <Logo width={168} height={42} />
           </Link>
 

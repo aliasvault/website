@@ -177,7 +177,7 @@ const Hero = ({ rating, githubStars }: HeroProps) => {
     <>
       <section
         id="home"
-        className="relative z-10 overflow-hidden bg-white pb-8 pt-[120px] dark:bg-gray-dark md:pb-[140px] md:pt-[150px] xl:pt-[180px]"
+        className="relative z-10 overflow-hidden bg-white pb-8 pt-[120px] dark:bg-gray-dark md:pb-[140px] md:pt-[150px] xl:pt-[160px]"
       >
         {/* Animated gradient background */}
         <AnimatedBackground />

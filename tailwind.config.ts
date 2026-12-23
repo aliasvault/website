@@ -75,8 +75,10 @@ const config: Config = {
         one: "0px 2px 3px rgba(7, 7, 77, 0.05)",
         two: "0px 5px 10px rgba(6, 8, 15, 0.1)",
         three: "0px 5px 15px rgba(6, 8, 15, 0.05)",
-        sticky: "inset 0 -1px 0 0 rgba(0, 0, 0, 0.1)",
-        "sticky-dark": "inset 0 -1px 0 0 rgba(255, 255, 255, 0.1)",
+        // Same layers in every header state so the shadow fades in smoothly.
+        "header-clear": "inset 0 -1px 0 0 rgba(0, 0, 0, 0), 0 8px 24px 0 rgba(0, 0, 0, 0)",
+        "header-floating": "inset 0 -1px 0 0 rgba(0, 0, 0, 0.1), 0 8px 24px 0 rgba(4, 10, 34, 0.08)",
+        "header-floating-dark": "inset 0 -1px 0 0 rgba(255, 255, 255, 0.1), 0 8px 24px 0 rgba(0, 0, 0, 0.35)",
         "feature-2": "0px 10px 40px rgba(48, 86, 211, 0.12)",
         submit: "0px 5px 20px rgba(4, 10, 34, 0.1)",
         "submit-dark": "0px 5px 20px rgba(4, 10, 34, 0.1)",

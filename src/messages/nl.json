@@ -97,9 +97,7 @@
       "openSource": "Open source",
       "madeIn": "Gemaakt in Nederland",
       "since": "Sinds 2024",
-      "basedIn": "Sinds 2024 gevestigd in Nederland",
-      "githubStars": "{count} sterren op GitHub",
-      "status": "Status"
+      "githubStars": "{count} sterren op GitHub"
     }
   },
   "help": {
@@ -577,6 +575,7 @@
     "rssFeed": "RSS feed",
     "scrollToTop": "scroll naar boven",
     "languageSelector": "Taalkiezer",
+    "toggleTheme": "Wisselen tussen lichte en donkere modus",
     "lastUpdated": "Laatst bijgewerkt"
   },
   "faq": {

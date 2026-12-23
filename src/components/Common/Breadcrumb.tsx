@@ -16,12 +16,12 @@ const Breadcrumb = ({
         <div className="container">
           <div className="-mx-4 flex flex-wrap items-center">
             <div className={`w-full px-4 md:w-8/12 lg:w-7/12 ${!description ? 'mb-0' : ''}`}>
-              <div className={`max-w-[570px] ${description ? 'mb-8 md:mb-0 lg:mb-12' : 'mb-0'}`}>
-                <h1 className={`${!description ? 'mb-0' : 'mb-5'} text-2xl font-bold text-black dark:text-white sm:text-3xl`}>
+              <div className={`max-w-[680px] ${description ? 'mb-8 md:mb-0 lg:mb-12' : 'mb-3 md:mb-0'}`}>
+                <h1 className={`${!description ? 'mb-0' : 'mb-4'} text-3xl font-bold leading-tight tracking-tight text-black dark:text-white sm:text-4xl sm:leading-tight md:text-5xl md:leading-tight`}>
                   {pageName}
                 </h1>
                 {description && (
-                  <p className="body-text">
+                  <p className="body-text max-w-[600px] sm:text-lg">
                     {description}
                   </p>
                 )}
