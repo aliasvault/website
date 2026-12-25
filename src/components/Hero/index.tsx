@@ -195,11 +195,12 @@ const Hero = ({ rating, githubStars }: HeroProps) => {
                 initial="hidden"
                 animate="visible"
               >
+                {/* Phone sizes scale with the container width (viewport minus padding), so the title fills two lines. */}
                 <motion.h1
                   className={`mb-5 text-balance font-bold leading-tight text-black dark:text-white ${
                     hasLongTitleWord
-                      ? "text-[1.625rem] sm:text-4xl md:text-5xl lg:text-[2.25rem] xl:text-[2.75rem] 2xl:text-5xl"
-                      : "text-3xl sm:text-[2.5rem] md:text-5xl lg:text-[2.5rem] xl:text-[3.25rem] 2xl:text-[3.5rem]"
+                      ? "text-[min(calc((100vw-2rem)/12.1),2.125rem)] sm:text-4xl md:text-5xl lg:text-[2.25rem] xl:text-[2.75rem] 2xl:text-5xl"
+                      : "text-[min(calc((100vw-2rem)/9.75),2.5rem)] sm:text-[2.5rem] md:text-5xl lg:text-[2.5rem] xl:text-[3.25rem] 2xl:text-[3.5rem]"
                   }`}
                   variants={itemVariants}
                 >

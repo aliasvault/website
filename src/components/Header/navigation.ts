@@ -45,7 +45,7 @@ export interface NavMenu {
 
 /** A main menu link, labelled by `navigation.<key>`, with an optional hover dropdown. */
 export interface NavEntry {
-  key: "product" | "pricing" | "download" | "resources" | "contact";
+  key: "product" | "pricing" | "download" | "support" | "company";
   href: string;
   menu?: NavMenu;
 }
@@ -76,31 +76,31 @@ export const getNavEntries = (): NavEntry[] => [
   { key: "pricing", href: "/pricing" },
   { key: "download", href: "/download" },
   {
-    key: "resources",
-    href: "/blog",
+    key: "support",
+    href: "/faq",
     menu: {
       align: "center",
       links: [
-        { key: "blog", href: "/blog", icon: FiEdit3 },
         { key: "faq", href: "/faq", icon: FiHelpCircle },
         { key: "help", href: "/help", icon: FiLifeBuoy },
+        { key: "docs", href: DOCS_URL, icon: FiBookOpen, external: true },
         {
           key: "status",
           href: getStatusPageUrl(),
           icon: FiActivity,
           external: true,
         },
-        { key: "docs", href: DOCS_URL, icon: FiBookOpen, external: true },
+        { key: "contact", href: "/contact", icon: FiMail },
       ],
     },
   },
   {
-    key: "contact",
-    href: "/contact",
+    key: "company",
+    href: "/blog",
     menu: {
       align: "end",
       links: [
-        { key: "contact", href: "/contact", icon: FiMail },
+        { key: "blog", href: "/blog", icon: FiEdit3 },
         { key: "about", href: "/about", icon: FiUsers },
         { key: "mission", href: "/mission", icon: FiCompass },
         { key: "supportUs", href: "/support-us", icon: FiHeart },

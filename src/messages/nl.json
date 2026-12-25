@@ -20,8 +20,8 @@
     "product": "Product",
     "pricing": "Prijzen",
     "download": "Download",
-    "resources": "Informatie",
-    "contact": "Contact",
+    "support": "Support",
+    "company": "Bedrijf",
     "compare": "Vergelijk",
     "logIn": "Inloggen",
     "createAccount": "Gratis account aanmaken",
@@ -161,53 +161,26 @@
   "footer": {
     "description": "De wachtwoordmanager uit Nederland, voor jou. Open source, end-to-end versleuteld en onafhankelijk, met ingebouwde e-mailaliassen om je persoonlijke e-mailadres privé te houden.",
     "sections": {
-      "aliasvault": "AliasVault",
-      "alternatives": "Alternatief",
-      "support": "Ondersteuning"
+      "legal": "Juridisch"
     },
     "links": {
-      "about": "Over",
-      "mission": "Onze missie",
-      "roadmap": "Roadmap",
-      "features": "Functies",
-      "pricing": "Prijzen",
-      "download": "Download",
-      "documentation": "Documentatie",
-      "source": "Open source",
-      "support_us": "Steun ons",
-      "press_kit": "Perskit",
-      "alt_simplelogin": "Alternatief voor SimpleLogin",
-      "alt_bitwarden": "Alternatief voor Bitwarden",
-      "alt_proton": "Alternatief voor Proton Pass",
-      "alt_1password": "Alternatief voor 1Password",
-      "help": "Help",
-      "faq": "FAQ",
-      "contact": "Contact",
-      "status": "Servicestatus",
       "report_abuse": "Misbruik melden",
       "responsible_disclosure": "Responsible disclosure",
       "privacy": "Privacybeleid",
       "account_deletion": "Accountverwijdering",
       "terms_and_conditions": "Algemene voorwaarden",
-      "legal_notice": "Colofon",
-      "trust_security": "Beveiliging"
+      "legal_notice": "Colofon"
     },
     "social": {
       "github": "GitHub",
       "discord": "Discord",
-      "facebook": "Facebook",
       "twitter": "X/Twitter",
       "youtube": "YouTube"
     },
-    "alt": {
-      "logo": "logo"
-    },
     "location": "Den Haag, Nederland",
-    "language": "Taal",
+    "navLabel": "Voettekst",
     "copyright": "AliasVault™. Alle rechten voorbehouden.",
-    "socialAriaLabel": "social-link",
-    "codebergMirror": "Codeberg (GitHub mirror)",
-    "gitlabMirror": "GitLab (GitHub mirror)"
+    "socialAriaLabel": "social-link"
   },
   "features": {
     "metadata": {
@@ -576,6 +549,8 @@
     "scrollToTop": "scroll naar boven",
     "languageSelector": "Taalkiezer",
     "toggleTheme": "Wisselen tussen lichte en donkere modus",
+    "darkMode": "Donker thema",
+    "lightMode": "Licht thema",
     "lastUpdated": "Laatst bijgewerkt"
   },
   "faq": {

@@ -20,8 +20,8 @@
     "product": "Product",
     "pricing": "Pricing",
     "download": "Download",
-    "resources": "Resources",
-    "contact": "Contact",
+    "support": "Support",
+    "company": "Company",
     "compare": "Compare",
     "logIn": "Log in",
     "createAccount": "Create a free account",
@@ -161,53 +161,26 @@
   "footer": {
     "description": "The people's password manager. Open source, end-to-end encrypted and independent, with built-in email aliases to keep your personal email private.",
     "sections": {
-      "aliasvault": "AliasVault",
-      "alternatives": "Alternative",
-      "support": "Support"
+      "legal": "Legal"
     },
     "links": {
-      "about": "About",
-      "mission": "Our Mission",
-      "roadmap": "Roadmap",
-      "features": "Features",
-      "pricing": "Pricing",
-      "download": "Download",
-      "documentation": "Documentation",
-      "source": "Open source",
-      "support_us": "Support us",
-      "press_kit": "Press Kit",
-      "alt_simplelogin": "Alternative to SimpleLogin",
-      "alt_bitwarden": "Alternative to Bitwarden",
-      "alt_proton": "Alternative to Proton Pass",
-      "alt_1password": "Alternative to 1Password",
-      "help": "Help",
-      "faq": "FAQ",
-      "contact": "Contact",
-      "status": "Service Status",
-      "report_abuse": "Report Abuse",
-      "responsible_disclosure": "Responsible Disclosure",
-      "privacy": "Privacy Policy",
-      "account_deletion": "Account Deletion",
-      "terms_and_conditions": "Terms and Conditions",
-      "legal_notice": "Legal Notice",
-      "trust_security": "Security"
+      "report_abuse": "Report abuse",
+      "responsible_disclosure": "Responsible disclosure",
+      "privacy": "Privacy policy",
+      "account_deletion": "Account deletion",
+      "terms_and_conditions": "Terms and conditions",
+      "legal_notice": "Legal notice"
     },
     "social": {
       "github": "GitHub",
       "discord": "Discord",
-      "facebook": "Facebook",
       "twitter": "X/Twitter",
       "youtube": "YouTube"
     },
-    "alt": {
-      "logo": "logo"
-    },
     "location": "The Hague, The Netherlands",
-    "language": "Language",
+    "navLabel": "Footer",
     "copyright": "AliasVault™. All rights reserved.",
-    "socialAriaLabel": "social-link",
-    "codebergMirror": "Codeberg (GitHub mirror)",
-    "gitlabMirror": "GitLab (GitHub mirror)"
+    "socialAriaLabel": "social-link"
   },
   "features": {
     "metadata": {
@@ -576,6 +549,8 @@
     "scrollToTop": "scroll to top",
     "languageSelector": "Language selector",
     "toggleTheme": "Switch between light and dark mode",
+    "darkMode": "Dark mode",
+    "lightMode": "Light mode",
     "lastUpdated": "Last updated"
   },
   "faq": {

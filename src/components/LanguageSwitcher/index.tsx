@@ -6,7 +6,7 @@ import { usePathname, useRouter } from '@/i18n/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { FiGlobe } from 'react-icons/fi';
 
-/** `compact`: small text trigger that opens downward (header); default opens upward (footer). */
+/** `compact`: small text trigger that opens downward (header); default opens upward, plain text on small screens and a bordered button on desktop (footer). */
 export default function LanguageSwitcher({ variant = 'default' }: { variant?: 'default' | 'compact' }) {
   const locale = useLocale();
   const pathname = usePathname();
@@ -51,7 +51,7 @@ export default function LanguageSwitcher({ variant = 'default' }: { variant?: 'd
         className={
           compact
             ? 'flex items-center gap-1.5 transition-colors hover:text-primary'
-            : 'flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors'
+            : 'flex items-center gap-2 rounded-lg py-1.5 text-base text-black/80 transition-colors hover:text-primary dark:text-white/85 dark:hover:text-primary lg:border lg:border-gray-300 lg:bg-white lg:px-3 lg:py-2 lg:text-sm lg:font-medium lg:text-gray-700 lg:hover:bg-gray-50 lg:hover:text-gray-700 lg:dark:border-gray-600 lg:dark:bg-gray-800 lg:dark:text-gray-200 lg:dark:hover:bg-gray-700 lg:dark:hover:text-gray-200'
         }
         aria-label={t('common.languageSelector')}
         aria-expanded={isOpen}
@@ -59,11 +59,12 @@ export default function LanguageSwitcher({ variant = 'default' }: { variant?: 'd
         {compact ? (
           <FiGlobe className="h-3.5 w-3.5" aria-hidden />
         ) : (
-          <span className="text-lg">{localeFlags[locale as keyof typeof localeFlags]}</span>
+          <>
+            <FiGlobe className="h-4 w-4 lg:hidden" aria-hidden />
+            <span className="hidden text-lg lg:inline">{localeFlags[locale as keyof typeof localeFlags]}</span>
+          </>
         )}
-        <span className={compact ? '' : 'hidden sm:inline text-sm font-medium'}>
-          {localeLabels[locale as keyof typeof localeLabels]}
-        </span>
+        <span>{localeLabels[locale as keyof typeof localeLabels]}</span>
         <svg
           className={`${compact ? 'w-3.5 h-3.5' : 'w-4 h-4'} transition-transform ${isOpen ? 'rotate-180' : ''}`}
           fill="none"
@@ -75,7 +76,7 @@ export default function LanguageSwitcher({ variant = 'default' }: { variant?: 'd
       </button>
 
       {isOpen && (
-        <div className={`absolute right-0 ${compact ? 'top-full mt-2' : 'bottom-full mb-2'} w-48 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg shadow-lg z-50`}>
+        <div className={`absolute ${compact ? 'right-0 top-full mt-2 w-48' : 'bottom-full left-0 mb-2 w-48 lg:left-auto lg:right-0'} bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg shadow-lg z-50`}>
           {locales.map((lang) => (
             <button
               key={lang}
