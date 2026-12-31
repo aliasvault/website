@@ -10,7 +10,7 @@ import { extractHeadings, readingTimeMinutes } from '@/lib/lexical'
 import { resolveAuthor } from '@/lib/authors'
 import { articleJsonLd, jsonLdScript } from '@/lib/jsonLd'
 import Card from '@/components/Common/Card'
-import TableOfContents from './TableOfContents'
+import TableOfContents from '@/components/Common/TableOfContents'
 import BreadcrumbTrail from '@/components/Common/BreadcrumbTrail'
 import HelpSectionIcon from './HelpSectionIcon'
 

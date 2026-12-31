@@ -1,8 +1,9 @@
 import { Metadata } from "next";
-import { Link } from "@/i18n/navigation";
 import { getTranslations } from "next-intl/server";
 import { generatePageSEOMetadata } from "@/lib/seo-utils";
+import Breadcrumb from "@/components/Common/Breadcrumb";
 import Page from "@/components/Common/Page";
+import TextPage from "@/components/Common/TextPage";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -20,33 +21,19 @@ const ReportAbusePage = async () => {
   const t = await getTranslations();
   return (
     <Page>
-      <section className="pt-[150px]">
-        <div className="container">
-          <div className="flex flex-wrap justify-center -mx-4">
-            <div className="w-full px-4 lg:w-8/12">
-              <div className="text-center mb-12">
-                <h1 className="mb-5 text-3xl font-bold text-dark dark:text-white sm:text-4xl">
-                  {t('reportAbuse.title')}
-                </h1>
-              </div>
-
-              <div className="prose dark:prose-invert max-w-none">
-                <p>
-                  {t('reportAbuse.description')}
-                </p>
-
-                <p className="my-6">
-                  {t('reportAbuse.contactText')}{" "}
-                  <Link href="mailto:abuse@aliasvault.com" className="text-link">
-                    {t('reportAbuse.emailAddress')}
-                  </Link>{" "}
-                  {t('reportAbuse.responseTime')}
-                </p>
-              </div>
-            </div>
-          </div>
+      <Breadcrumb pageName={t('reportAbuse.title')} />
+      <TextPage>
+        <div className="body-text space-y-6">
+          <p>{t('reportAbuse.description')}</p>
+          <p>
+            {t('reportAbuse.contactText')}{" "}
+            <a href="mailto:abuse@aliasvault.com" className="text-link">
+              {t('reportAbuse.emailAddress')}
+            </a>{" "}
+            {t('reportAbuse.responseTime')}
+          </p>
         </div>
-      </section>
+      </TextPage>
     </Page>
   );
 };

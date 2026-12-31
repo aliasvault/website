@@ -34,7 +34,7 @@ const TermsAndConditionsPage = async ({ params }: { params: Promise<{ locale: st
       <Breadcrumb
         pageName={t('termsAndConditions.title')}
       />
-      <LegalDocument page={page} locale={locale} linkableHeadings />
+      <LegalDocument page={page} locale={locale} linkableHeadings showToc />
       <AdminEditButton collection="pages" id={page.id} locale={locale} />
     </Page>
   );

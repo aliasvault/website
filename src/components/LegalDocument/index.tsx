@@ -2,8 +2,9 @@ import { RichText, type JSXConvertersFunction } from "@payloadcms/richtext-lexic
 import { getTranslations } from "next-intl/server";
 import type { ComponentProps } from "react";
 import AnchorHeading from "@/components/Common/AnchorHeading";
+import TextPage from "@/components/Common/TextPage";
 import { Link } from "@/i18n/navigation";
-import { headingId } from "@/lib/lexical";
+import { extractHeadings, headingId } from "@/lib/lexical";
 import type { ContentPage } from "@/lib/pages";
 
 const contentClassName = "body-text leading-7 [&_h2]:mb-4 [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-black [&_h2]:dark:text-white [&_h2]:sm:text-2xl [&_h2]:lg:text-xl [&_h2]:xl:text-2xl [&_h3]:mb-2 [&_h3]:mt-6 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-black [&_h3]:dark:text-white [&_li]:ml-6 [&_li]:list-disc [&_p+p]:mt-4 [&_p+ul]:mt-4 [&_strong]:font-semibold [&_strong]:text-black [&_strong]:dark:text-white [&_ul+p]:mt-4 [&_ul]:space-y-2 [&>h2:first-child]:mt-0";
@@ -59,25 +60,34 @@ const converters =
     },
   });
 
-/**
- * Renders a legal page from the CMS (see src/lib/pages) as a styled page section. With `linkableHeadings`, section
- * headings get an anchor id and a copy-link button.
- */
-const LegalDocument = async ({ page, locale, linkableHeadings: linkable = false }: { page: ContentPage; locale: string; linkableHeadings?: boolean }) => {
+interface LegalDocumentProps {
+  page: ContentPage;
+  locale: string;
+  /** Give section headings an anchor id and a copy-link button. */
+  linkableHeadings?: boolean;
+  /** Show the "On this page" menu; needs `linkableHeadings`. */
+  showToc?: boolean;
+}
+
+/** Renders a legal page from the CMS (see src/lib/pages) as a styled page section. */
+const LegalDocument = async ({ page, locale, linkableHeadings: linkable = false, showToc = false }: LegalDocumentProps) => {
   const t = await getTranslations({ locale });
+  const headings = showToc
+    ? extractHeadings(page.content)
+        .filter(({ level }) => level === 2)
+        .map((heading) => ({ ...heading, id: sectionId(heading.text) }))
+    : undefined;
 
   return (
-    <section>
-      <div className="container">
-        {page.lastUpdated ? (
-          <p className="body-text mb-8">
-            {t("common.lastUpdated")}: {page.lastUpdated}
-          </p>
-        ) : null}
-        {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
-        <RichText data={page.content as any} converters={converters(linkable)} className={contentClassName} />
-      </div>
-    </section>
+    <TextPage headings={headings}>
+      {page.lastUpdated ? (
+        <p className="body-text mb-8">
+          {t("common.lastUpdated")}: {page.lastUpdated}
+        </p>
+      ) : null}
+      {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+      <RichText data={page.content as any} converters={converters(linkable)} className={contentClassName} />
+    </TextPage>
   );
 };
 

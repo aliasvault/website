@@ -34,7 +34,7 @@ const PrivacyPolicyPage = async ({ params }: { params: Promise<{ locale: string 
       <Breadcrumb
         pageName={t('privacyPolicy.title')}
       />
-      <LegalDocument page={page} locale={locale} linkableHeadings />
+      <LegalDocument page={page} locale={locale} linkableHeadings showToc />
       <AdminEditButton collection="pages" id={page.id} locale={locale} />
     </Page>
   );

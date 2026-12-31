@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import CtaBlock from "@/components/Common/CtaBlock";
 
 /**
- * Small full-width CTA on the mission page pointing to the separate roadmap page.
+ * Small CTA on the mission page pointing to the separate roadmap page.
  * Keeps `/mission#roadmap` working for older links that pointed at the
  * timeline when it still lived on this page.
  */
@@ -18,6 +18,7 @@ export default async function RoadmapLink() {
           description={t('mission.roadmapLink.description')}
           buttonLabel={t('mission.roadmapLink.viewRoadmap')}
           href="/roadmap"
+          className="max-w-4xl"
         />
       </div>
     </section>
