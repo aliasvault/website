@@ -1,5 +1,6 @@
 import RichText from '@/components/Lexical/RichText'
 import RefreshOnSave from '@/components/Lexical/RefreshOnSave'
+import ArticleHeader from '@/components/Blog/ArticleHeader'
 import ArticleFaq from '@/components/Blog/ArticleFaq'
 import type { ContentPost } from '@/lib/blog'
 import SingleBlog from '@/components/Blog/SingleBlog'
@@ -7,7 +8,7 @@ import SingleNews from '@/components/Blog/SingleNews'
 
 /**
  * In-theme preview of a blog/news article (drafts included), used by the Payload
- * Live Preview iframe. Intentionally simpler than the public article layout.
+ * Live Preview iframe. Same content column as the public article, without the sidebar.
  */
 export default function ArticlePreview({ post, locale }: { post: ContentPost; locale: string }) {
   const serverURL = process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3100'
@@ -20,12 +21,7 @@ export default function ArticlePreview({ post, locale }: { post: ContentPost; lo
             <div className="mb-8 rounded-sm border border-primary bg-primary/10 px-4 py-3 text-sm font-medium text-primary">
               Preview — {post.type} draft rendered in the live theme.
             </div>
-            <h1 className="mb-6 text-3xl font-bold leading-tight text-black dark:text-white sm:text-4xl sm:leading-tight">
-              {post.title}
-            </h1>
-            <p className="body-text mb-10 border-b border-body-color border-opacity-10 pb-4 dark:border-white dark:border-opacity-10">
-              {[post.author?.name, post.date].filter(Boolean).join(' · ')}
-            </p>
+            <ArticleHeader post={post} locale={locale} />
             <RichText data={post.content} />
             <ArticleFaq faq={post.faq} locale={locale} />
           </div>
