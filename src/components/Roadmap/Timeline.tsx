@@ -131,7 +131,7 @@ export default async function Timeline() {
                     {list.map((item) => (
                       <Card
                         as="li"
-                        key={`${item.year}-${item.label}`}
+                        key={`${item.year}-${item.label}-${item.text}`}
                         padding="sm"
                         className={style.card}
                       >
@@ -187,7 +187,7 @@ export default async function Timeline() {
                   <h4 className="mb-4 text-lg font-bold text-black dark:text-white">{year}</h4>
                   <ul className="space-y-4">
                     {shippedByYear[year].map((item) => (
-                      <li key={`${item.year}-${item.label}`} className="flex items-start gap-3">
+                      <li key={`${item.year}-${item.label}-${item.text}`} className="flex items-start gap-3">
                         <CheckIcon className="mt-1 shrink-0 text-green-500" />
                         <div>
                           <p className="text-base font-medium text-body-color dark:text-body-color-dark">

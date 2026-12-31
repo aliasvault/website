@@ -440,6 +440,7 @@
     "share": {
       "copyLink": "Kopieer link naar {section}"
     },
+    "install": "Installeren",
     "webApp": {
       "title": "Webapp",
       "description": "Gebruik AliasVault in je browser om je vault, wachtwoorden, passkeys en e-mailaliassen te beheren.",
@@ -468,7 +469,6 @@
     "browserExtensions": {
       "title": "Browserextensies",
       "description": "AliasVault biedt browserextensies die naadloos integreren met je browserervaring, waardoor het eenvoudig is om je wachtwoorden en aliassen rechtstreeks vanuit je browser te beheren.",
-      "install": "Installeren",
       "featuresTitle": "Onze browserextensies stellen je in staat om:",
       "features": {
         "autofill": "Autofillen van wachtwoorden & passkeys",
@@ -631,7 +631,7 @@
       "paragraph4End": "om te leren wat dit project drijft."
     },
     "founderName": "Leendert de Borst",
-    "founderTitle": "Oprichter & maker van AliasVault",
+    "founderTitle": "Founder & maker van AliasVault",
     "alt": {
       "founderImage": "oprichter"
     },
@@ -1413,21 +1413,26 @@
             {
               "month": "12",
               "label": "Q4",
-              "status": "now",
-              "text": "Wachtwoorden/Vaults delen, FIDO-auth",
-              "detail": "Voortbouwend op het nieuwe datamodel voegen we het veilig delen van vaults tussen accounts toe. Dit legt ook de basis voor toekomstige nieuwe functies."
-            },
-            {
-              "month": "12",
-              "label": "Q4",
-              "status": "now",
-              "text": "Security audit",
-              "detail": "Een onafhankelijke partij voert een security audit uit op AliasVault, ter voorbereiding op de v1.0-release. Na afronding van de audit publiceren we het volledige rapport openbaar op onze website."
+              "status": "shipped",
+              "text": "Onafhankelijke security audit, identiteiten, wifi-codes"
             }
           ]
         },
         "2027": {
           "milestones": [
+            {
+              "month": "3",
+              "label": "Q4 2026 / Q1",
+              "status": "now",
+              "text": "Vaults delen",
+              "detail": "Voortbouwend op het nieuwe datamodel voegen we het veilig delen van vaults tussen accounts toe. Dit legt ook de basis voor toekomstige nieuwe functies."
+            },
+            {
+              "month": "3",
+              "label": "Q1",
+              "status": "next",
+              "text": "FIDO-auth"
+            },
             {
               "month": "3",
               "label": "Q1",
@@ -1439,8 +1444,8 @@
               "month": "9",
               "label": "Q3",
               "status": "later",
-              "text": "Gezinsfuncties",
-              "detail": "De self-service kant van delen: nodig gezinsleden uit en beheer gedeelde vaults zelf vanuit de apps. Waar het werk in 2026 de technische basis legt, maakt dit het bruikbaar voor iedereen."
+              "text": "Meer gezinsfuncties",
+              "detail": "Een uitbreiding op het delen van vaults, dat dan al beschikbaar is: meer mogelijkheden om gezinsleden uit te nodigen en gedeelde vaults zelf te beheren vanuit de apps."
             },
             {
               "month": "12",

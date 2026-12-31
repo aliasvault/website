@@ -440,6 +440,7 @@
     "share": {
       "copyLink": "Copy link to {section}"
     },
+    "install": "Install",
     "webApp": {
       "title": "Web App",
       "description": "Use AliasVault in your browser to manage your vault, passwords, passkeys, and email aliases.",
@@ -468,7 +469,6 @@
     "browserExtensions": {
       "title": "Browser Extensions",
       "description": "AliasVault offers browser extensions that integrate seamlessly with your browsing experience, making it easy to manage your passwords and aliases directly from your browser.",
-      "install": "Install",
       "featuresTitle": "Our browser extensions allow you to:",
       "features": {
         "autofill": "Autofill passwords & passkeys",
@@ -1413,21 +1413,26 @@
             {
               "month": "12",
               "label": "Q4",
-              "status": "now",
-              "text": "Password/Vault Sharing, FIDO Login",
-              "detail": "Building on the new data model, we are adding secure sharing of vaults between accounts. This also lays the groundwork for features we want to build later."
-            },
-            {
-              "month": "12",
-              "label": "Q4",
-              "status": "now",
-              "text": "Security Audit",
-              "detail": "An independent third party is auditing AliasVault ahead of the v1.0 release. Once the audit is complete, the full report will be published publicly on our website."
+              "status": "shipped",
+              "text": "Independent Security Audit, Identities, Wi-Fi Codes"
             }
           ]
         },
         "2027": {
           "milestones": [
+            {
+              "month": "3",
+              "label": "Q4 2026 / Q1",
+              "status": "now",
+              "text": "Vault Sharing",
+              "detail": "Building on the new data model, we are adding secure sharing of vaults between accounts. This also lays the groundwork for features we want to build later."
+            },
+            {
+              "month": "3",
+              "label": "Q1",
+              "status": "next",
+              "text": "FIDO Login"
+            },
             {
               "month": "3",
               "label": "Q1",
@@ -1439,8 +1444,8 @@
               "month": "9",
               "label": "Q3",
               "status": "later",
-              "text": "Family Features",
-              "detail": "The self-service side of sharing: invite family members and manage shared vaults yourself from the apps. Where the 2026 work builds the technical foundation, this makes it usable for everyone."
+              "text": "More Family Features",
+              "detail": "Building on vault sharing, which will already be available by then: more options to invite family members and manage shared vaults yourself from the apps."
             },
             {
               "month": "12",

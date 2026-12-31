@@ -94,6 +94,7 @@ const Platforms = () => {
 
               <LinkList
                 nested
+                actionLabel={t("platforms.install")}
                 items={[
                   {
                     title: "Chrome",
@@ -174,6 +175,7 @@ const Platforms = () => {
 
               <LinkList
                 nested
+                actionLabel={t("platforms.install")}
                 items={[
                   {
                     id: "ios",

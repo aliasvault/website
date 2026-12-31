@@ -1,13 +1,21 @@
+import { networkInterfaces } from 'node:os';
 import createMDX from '@next/mdx'
 import createNextIntlPlugin from 'next-intl/plugin';
 import { withPayload } from '@payloadcms/next/withPayload';
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
+const lanAddresses = () =>
+  Object.values(networkInterfaces())
+    .flat()
+    .filter((address) => address?.family === 'IPv4' && !address.internal)
+    .map((address) => address.address);
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'standalone',
   agentRules: false,
+  ...(process.env.NODE_ENV === 'development' && { allowedDevOrigins: lanAddresses() }),
   experimental: {
     agentUpgrade: false,
   },

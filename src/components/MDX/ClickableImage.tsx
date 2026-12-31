@@ -22,10 +22,6 @@ const ClickableImage = ({ src, alt, caption }: ClickableImageProps) => {
     }
   }, [])
 
-  if (!isMounted) {
-    return null
-  }
-
   return (
     <>
       <div 
@@ -50,56 +46,58 @@ const ClickableImage = ({ src, alt, caption }: ClickableImageProps) => {
         )}
       </div>
 
-      <Modal
-        isOpen={isOpen}
-        onRequestClose={() => setIsOpen(false)}
-        className="image-lightbox"
-        overlayClassName="image-lightbox-overlay"
-        contentLabel={alt}
-        ariaHideApp={true}
-      >
-        <div className="relative h-full w-full" onClick={() => setIsOpen(false)}>
-          <button
-            className="absolute right-4 top-4 z-50 rounded-full bg-white p-2 text-gray-800 shadow-lg hover:bg-gray-100 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
-            onClick={(e) => {
-              e.stopPropagation();
-              setIsOpen(false);
-            }}
-          >
-            <svg
-              className="h-6 w-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+      {isMounted && (
+        <Modal
+          isOpen={isOpen}
+          onRequestClose={() => setIsOpen(false)}
+          className="image-lightbox"
+          overlayClassName="image-lightbox-overlay"
+          contentLabel={alt}
+          ariaHideApp={true}
+        >
+          <div className="relative h-full w-full" onClick={() => setIsOpen(false)}>
+            <button
+              className="absolute right-4 top-4 z-50 rounded-full bg-white p-2 text-gray-800 shadow-lg hover:bg-gray-100 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
+              onClick={(e) => {
+                e.stopPropagation();
+                setIsOpen(false);
+              }}
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M6 18L18 6M6 6l12 12"
-              />
-            </svg>
-          </button>
-          <div className="flex h-full items-center justify-center">
-            <div className="relative h-[90vh] w-full max-w-4xl">
-              <Image
-                src={src}
-                alt={alt}
-                fill
-                sizes="(max-width: 896px) 100vw, 896px"
-                className="object-contain"
-              />
-              {caption && (
-                <div className="absolute bottom-4 left-0 right-0 px-4 text-center">
-                  <p className="inline-block rounded-lg bg-white/80 px-4 py-2 text-sm font-medium text-gray-800 shadow-lg backdrop-blur-sm dark:bg-gray-800/80 dark:text-gray-200">
-                    {caption}
-                  </p>
-                </div>
-              )}
+              <svg
+                className="h-6 w-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
+            <div className="flex h-full items-center justify-center">
+              <div className="relative h-[90vh] w-full max-w-4xl">
+                <Image
+                  src={src}
+                  alt={alt}
+                  fill
+                  sizes="(max-width: 896px) 100vw, 896px"
+                  className="object-contain"
+                />
+                {caption && (
+                  <div className="absolute bottom-4 left-0 right-0 px-4 text-center">
+                    <p className="inline-block rounded-lg bg-white/80 px-4 py-2 text-sm font-medium text-gray-800 shadow-lg backdrop-blur-sm dark:bg-gray-800/80 dark:text-gray-200">
+                      {caption}
+                    </p>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
-        </div>
-      </Modal>
+        </Modal>
+      )}
     </>
   )
 }

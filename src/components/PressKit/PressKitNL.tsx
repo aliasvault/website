@@ -124,7 +124,7 @@ const PressKitNL = ({ githubStars }: { githubStars: number | null }) => {
                 <div className="h-24 w-24 overflow-hidden rounded-full ring-2 ring-primary/20">
                   <Image
                     src="/images/founder/founder.jpg"
-                    alt="Leendert de Borst, Oprichter van AliasVault"
+                    alt="Leendert de Borst, Founder van AliasVault"
                     width={96}
                     height={96}
                     className="object-cover"

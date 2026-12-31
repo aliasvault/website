@@ -29,7 +29,7 @@ export const AUTHORS: Record<AuthorKey, AuthorDef> = {
   leendert: {
     name: 'Leendert de Borst',
     image: '/images/founder/founder.jpg',
-    designation: { en: 'Founder', nl: 'Oprichter' },
+    designation: { en: 'Founder', nl: 'Founder' },
   },
 }
 

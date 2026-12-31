@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { FiArrowRight } from "react-icons/fi";
 import { Link } from "@/i18n/navigation";
+import { buttonClasses } from "@/components/Common/Button";
 import Card from "@/components/Common/Card";
 
 export interface LinkListItem {
@@ -17,15 +18,17 @@ export interface LinkListItem {
   id?: string;
 }
 
-/** Card with a divided list of link rows, each ending in an arrow. */
+/** Card with a divided list of link rows, each ending in an arrow or a button. */
 interface LinkListProps {
   items: LinkListItem[];
   /** Set when the list sits inside another card. */
   nested?: boolean;
+  /** Show a primary button with this text on each row instead of the arrow. */
+  actionLabel?: string;
   className?: string;
 }
 
-const LinkList = ({ items, nested = false, className = "" }: LinkListProps) => (
+const LinkList = ({ items, nested = false, actionLabel, className = "" }: LinkListProps) => (
   <Card
     as="ul"
     padding="none"
@@ -54,10 +57,16 @@ const LinkList = ({ items, nested = false, className = "" }: LinkListProps) => (
               )}
             </span>
           </span>
-          <FiArrowRight
-            className="h-4 w-4 shrink-0 text-primary opacity-40 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100"
-            aria-hidden="true"
-          />
+          {actionLabel ? (
+            <span className={buttonClasses({ size: "sm", className: "shrink-0 group-hover:bg-primary/90" })}>
+              {actionLabel}
+            </span>
+          ) : (
+            <FiArrowRight
+              className="h-4 w-4 shrink-0 text-primary opacity-40 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100"
+              aria-hidden="true"
+            />
+          )}
         </>
       );
 
