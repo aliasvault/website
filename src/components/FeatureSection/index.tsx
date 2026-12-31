@@ -30,9 +30,9 @@ const FeatureSection = ({
 }: FeatureSectionProps) => {
   const t = useTranslations();
   return (
-    <section className="py-16 md:py-20" data-aos="fade-up" data-aos-delay="0">
+    <section className="group py-16 first:pt-0 md:py-20 md:first:pt-0" data-aos="fade-up" data-aos-delay="0">
       <div className="container">
-        <div className="flex flex-wrap items-center">
+        <div className="flex flex-wrap items-center group-first:items-start">
           {/* Image Column */}
           <div
             className={`w-full px-4 lg:w-1/2 ${

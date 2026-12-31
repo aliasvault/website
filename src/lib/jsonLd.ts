@@ -3,6 +3,7 @@
  */
 import type { ContentPost } from '@/lib/blog'
 import type { HelpArticle } from '@/lib/help'
+import { routing } from '@/i18n/routing'
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.aliasvault.com'
 
@@ -43,19 +44,17 @@ export function siteJsonLd(locale: string) {
   }
 }
 
-export interface BreadcrumbCrumb {
-  name: string
-  url: string
-}
-
-function breadcrumbList(crumbs: BreadcrumbCrumb[]) {
+/** JSON-LD for a breadcrumb trail. Without an href, Google uses the URL of the page itself. */
+export function breadcrumbJsonLd(crumbs: { label: string; href?: string }[], locale: string) {
+  const prefix = locale === routing.defaultLocale ? '' : `/${locale}`
   return {
+    '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: crumbs.map((c, i) => ({
+    itemListElement: crumbs.map(({ label, href }, i) => ({
       '@type': 'ListItem',
       position: i + 1,
-      name: c.name,
-      item: c.url,
+      name: label,
+      ...(href ? { item: `${BASE_URL}${prefix}${href === '/' ? '' : href}` } : {}),
     })),
   }
 }
@@ -89,12 +88,10 @@ export function articleJsonLd({
   article,
   url,
   locale,
-  crumbs,
 }: {
   article: HelpArticle
   url: string
   locale: string
-  crumbs: BreadcrumbCrumb[]
 }) {
   const graph: Record<string, unknown>[] = [
     {
@@ -109,7 +106,6 @@ export function articleJsonLd({
       author: { '@type': 'Organization', name: 'AliasVault' },
       publisher: ORG,
     },
-    breadcrumbList(crumbs),
   ]
   if (article.faq.length) {
     graph.push(faqPage(article.faq.map((f) => ({ question: f.question, answer: f.answerText }))))
@@ -139,20 +135,17 @@ export function blogPostJsonLd({ post, url, locale }: { post: ContentPost; url: 
   return { '@context': 'https://schema.org', '@graph': graph }
 }
 
-/** JSON-LD for a section landing page: BreadcrumbList + ItemList of articles. */
+/** JSON-LD for a section landing page: ItemList of articles. */
 export function sectionJsonLd({
-  crumbs,
   articles,
   baseUrlForArticle,
 }: {
-  crumbs: BreadcrumbCrumb[]
   articles: { slug: string; title: string }[]
   baseUrlForArticle: (slug: string) => string
 }) {
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      breadcrumbList(crumbs),
       {
         '@type': 'ItemList',
         itemListElement: articles.map((a, i) => ({

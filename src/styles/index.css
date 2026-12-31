@@ -15,6 +15,11 @@
     --body-color: 159 166 185;
   }
 
+  /* Keeps deep-linked sections clear of the fixed header (4.5rem high). */
+  html {
+    scroll-padding-top: 6rem;
+  }
+
   body {
     font-family: "Inter", sans-serif;
   }

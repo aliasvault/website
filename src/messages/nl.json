@@ -392,6 +392,7 @@
     "title": "Steun AliasVault",
     "pageDescription": "AliasVault is onafhankelijk en zelf-gefinancierd. Help mee om dat zo te houden.",
     "intro": {
+      "title": "Doe een donatie",
       "paragraph1": "AliasVault is open source en volledig zelf-gefinancierd. Er zijn geen investeerders en geen advertenties, en we verkopen nooit je gegevens. AliasVault wordt gebouwd door een klein, onafhankelijk team uit Nederland.",
       "paragraph2": "Vind je AliasVault nuttig? Overweeg dan om de ontwikkeling te steunen met een donatie. Elke bijdrage, groot of klein, wordt enorm gewaardeerd."
     },
@@ -534,6 +535,7 @@
     }
   },
   "common": {
+    "home": "Home",
     "close": "Sluiten",
     "loading": "Laden...",
     "error": "Fout",
@@ -544,7 +546,6 @@
     "backToHome": "Terug naar home",
     "notFound": "Pagina niet gevonden",
     "comingSoon": "Binnenkort beschikbaar",
-    "home": "Home",
     "rssFeed": "RSS feed",
     "scrollToTop": "scroll naar boven",
     "languageSelector": "Taalkiezer",
@@ -1815,6 +1816,7 @@
     "title": "Responsible disclosure",
     "description": "AliasVault neemt beveiliging serieus en moedigt responsible disclosure van beveiligingskwetsbaarheden aan.",
     "content": {
+      "introTitle": "Meld een kwetsbaarheid",
       "intro": "We waarderen het werk van beveiligingsonderzoekers en ethische hackers die helpen AliasVault en onze gebruikers veilig te houden. Als je denkt dat je een beveiligingskwetsbaarheid hebt ontdekt in AliasVault, moedigen we je aan om dit op een verantwoordelijke manier te melden.",
       "email": "Meld beveiligingskwetsbaarheden aan:",
       "emailAddress": "security@aliasvault.com",

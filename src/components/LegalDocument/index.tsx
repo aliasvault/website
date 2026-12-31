@@ -69,7 +69,7 @@ const LegalDocument = async ({ page, locale, linkableHeadings: linkable = false 
   const t = await getTranslations({ locale });
 
   return (
-    <section className="pt-9">
+    <section>
       <div className="container">
         {page.lastUpdated ? (
           <p className="body-text mb-8">

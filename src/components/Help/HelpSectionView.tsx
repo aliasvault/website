@@ -6,7 +6,7 @@ import { getHelpSectionContent } from '@/lib/help'
 import type { HelpSection } from '@/lib/help-sections'
 import { sectionJsonLd, jsonLdScript } from '@/lib/jsonLd'
 import HelpSectionIcon from './HelpSectionIcon'
-import HelpBreadcrumb from './HelpBreadcrumb'
+import BreadcrumbTrail from '@/components/Common/BreadcrumbTrail'
 import IconTile from '@/components/Common/IconTile'
 import LinkList from '@/components/Common/LinkList'
 
@@ -28,10 +28,6 @@ export default async function HelpSectionView({ section, locale }: HelpSectionVi
   const description = t(`help.sections.${section.key}.description`)
 
   const jsonLd = sectionJsonLd({
-    crumbs: [
-      { name: t('help.title'), url: `${baseUrl}${prefix}/help` },
-      { name: title, url: `${baseUrl}${prefix}/help/${section.key}` },
-    ],
     articles,
     baseUrlForArticle: articleUrl,
   })
@@ -41,7 +37,7 @@ export default async function HelpSectionView({ section, locale }: HelpSectionVi
       <div className="container">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(jsonLd) }} />
         <div className="mx-auto max-w-4xl">
-          <HelpBreadcrumb items={[{ label: t('help.title'), href: '/help' }, { label: title }]} />
+          <BreadcrumbTrail items={[{ label: t('help.title'), href: '/help' }, { label: title }]} />
 
           <div className="mb-12 flex items-start gap-5">
             <IconTile size="lg">

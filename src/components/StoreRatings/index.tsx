@@ -21,7 +21,7 @@ const StoreRatings = async ({ locale, ratings }: { locale: string; ratings: Stor
   const asOf = format.dateTime(new Date(`${USAGE_STATS_AS_OF}-15T12:00:00Z`), { month: "long", year: "numeric" });
 
   return (
-    <section id="ratings" className="scroll-mt-24 pb-8 pt-24 md:pb-12 md:pt-28 lg:pb-16 lg:pt-36">
+    <section id="ratings" className="pb-8 pt-24 md:pb-12 md:pt-28 lg:pb-16 lg:pt-36">
       <div className="container">
         <SectionTitle title={t("title")} paragraph={t("description")} width="680px" center mb="48px" />
 

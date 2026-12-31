@@ -172,11 +172,11 @@ const severityColors: Record<Vulnerability["severity"], string> = {
 
 const HallOfFame = () => {
   return (
-    <div className="mt-16 scroll-mt-24" id="hall-of-fame">
-      <h3 className="mb-8 flex items-center gap-2 text-2xl font-bold text-black dark:text-white sm:text-3xl lg:text-2xl xl:text-3xl">
+    <div className="mt-16" id="hall-of-fame">
+      <h2 className="mb-8 flex items-center gap-2 text-2xl font-bold text-black dark:text-white sm:text-3xl lg:text-2xl xl:text-3xl">
         Hall of Fame
         <CopyLinkIcon sectionId="hall-of-fame" label="Copy link to Hall of Fame" />
-      </h3>
+      </h2>
 
       <p className="body-text mb-8">
         This Hall of Fame consists of security researchers who have helped make AliasVault more secure by responsibly disclosing vulnerabilities in the past. We recognize and thank these researchers for their valuable contributions:

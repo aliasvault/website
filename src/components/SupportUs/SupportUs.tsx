@@ -42,13 +42,16 @@ const SupportUs = () => {
   const t = useTranslations("supportUs");
 
   return (
-    <section className="pb-4 pt-9">
+    <section className="pb-4">
       <div className="container">
         <div className="max-w-3xl space-y-12">
-          <div className="space-y-4">
-            <p className={paragraphClassName}>{t("intro.paragraph1")}</p>
-            <p className={paragraphClassName}>{t("intro.paragraph2")}</p>
-            <div id="donate" className="flex scroll-mt-28 flex-col items-start gap-4 pt-4 sm:flex-row sm:items-center">
+          <div>
+            <h2 className={headingClassName}>{t("intro.title")}</h2>
+            <div className="space-y-4">
+              <p className={paragraphClassName}>{t("intro.paragraph1")}</p>
+              <p className={paragraphClassName}>{t("intro.paragraph2")}</p>
+            </div>
+            <div id="donate" className="flex flex-col items-start gap-4 pt-8 sm:flex-row sm:items-center">
               <a
                 href={BUY_ME_A_COFFEE_URL}
                 target="_blank"

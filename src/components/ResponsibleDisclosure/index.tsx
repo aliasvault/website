@@ -7,10 +7,13 @@ const ResponsibleDisclosureContent = () => {
   const t = useTranslations();
 
   return (
-    <section className="pb-16 pt-8">
+    <section className="pb-16">
       <div className="container">
         <div className="mx-auto">
           <div className="mb-12">
+            <h2 className="mb-6 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
+              {t('responsibleDisclosure.content.introTitle')}
+            </h2>
             <p className="body-text mb-8">
               {t('responsibleDisclosure.content.intro')}
             </p>
@@ -54,9 +57,9 @@ const ResponsibleDisclosureContent = () => {
               </p>
             </div>
 
-            <h3 className="mb-6 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
+            <h2 className="mb-6 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
               {t('responsibleDisclosure.content.commitment.title')}
-            </h3>
+            </h2>
             <p className="body-text mb-4">
               {t('responsibleDisclosure.content.commitment.description')}
             </p>
@@ -71,9 +74,9 @@ const ResponsibleDisclosureContent = () => {
           </div>
 
           <div className="mb-12">
-            <h3 className="mb-6 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
+            <h2 className="mb-6 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
               {t('responsibleDisclosure.content.guidelines.title')}
-            </h3>
+            </h2>
             <p className="body-text mb-4">
               {t('responsibleDisclosure.content.guidelines.description')}
             </p>
@@ -87,9 +90,9 @@ const ResponsibleDisclosureContent = () => {
           </div>
 
           <div className="mb-12">
-            <h3 className="mb-6 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
+            <h2 className="mb-6 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
               {t('responsibleDisclosure.content.scope.title')}
-            </h3>
+            </h2>
             <p className="body-text">
               {t('responsibleDisclosure.content.scope.description')}
             </p>

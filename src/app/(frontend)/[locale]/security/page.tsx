@@ -30,13 +30,13 @@ const TrustAndSecurityPage = () => {
     <Page>
       <Breadcrumb pageName={t("title")} description={t("pageDescription")} />
 
-      <section className="pt-9">
+      <section>
         <div className="container">
           <div className="space-y-8">
             <div>
-              <h3 className="mb-4 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
+              <h2 className="mb-4 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
                 {t("encryption.title")}
-              </h3>
+              </h2>
               <p className="body-text">
                 {t("encryption.intro")}
               </p>
@@ -60,9 +60,9 @@ const TrustAndSecurityPage = () => {
             </div>
 
             <div>
-              <h3 className="mb-4 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
+              <h2 className="mb-4 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
                 {t("infrastructure.title")}
-              </h3>
+              </h2>
               <p className="body-text">
                 {t("infrastructure.intro")}
               </p>
@@ -105,9 +105,9 @@ const TrustAndSecurityPage = () => {
             </div>
 
             <div>
-              <h3 className="mb-4 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
+              <h2 className="mb-4 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
                 {t("backups.title")}
-              </h3>
+              </h2>
               <p className="body-text">
                 {t("backups.intro")}
               </p>

@@ -255,7 +255,7 @@ function Question({
     const hintId = `${id}-hint`
     const textDescribedBy = invalid ? `${hintId} ${errorId}` : hintId
     return (
-      <Card id={id} padding="lg" className="scroll-mt-32">
+      <Card id={id} padding="lg">
         <label htmlFor={`${id}-input`} className={freeText ? 'mb-1 block' : 'mb-4 block'}>
           {heading}
         </label>
@@ -313,7 +313,7 @@ function Question({
   }
 
   return (
-    <Card id={id} padding="lg" className="scroll-mt-32">
+    <Card id={id} padding="lg">
       <fieldset aria-describedby={describedBy} aria-invalid={invalid}>
         <legend className="mb-1">{heading}</legend>
         {q.type === 'multipleChoice' && (

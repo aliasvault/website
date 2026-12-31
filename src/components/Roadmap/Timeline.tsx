@@ -60,11 +60,11 @@ const bucketStyles: Record<Bucket, { dot: string; highlight: boolean; card: stri
 /** "Now" is shown in a highlighted card; the other buckets are plain sections. */
 function BucketWrapper({ id, highlight, children }: { id: string; highlight: boolean; children: ReactNode }) {
   return highlight ? (
-    <Card as="section" id={id} variant="highlight" className="scroll-mt-24">
+    <Card as="section" id={id} variant="highlight">
       {children}
     </Card>
   ) : (
-    <section id={id} className="scroll-mt-24">
+    <section id={id}>
       {children}
     </section>
   );
@@ -102,7 +102,7 @@ export default async function Timeline() {
   const columns: Bucket[] = ["now", "next", "later"];
 
   return (
-    <section className="pb-8 pt-8">
+    <section className="pb-8">
       <div className="container">
         {/* Now / Next / Later */}
         <div className="grid gap-8 md:grid-cols-3 md:gap-6">
@@ -168,7 +168,7 @@ export default async function Timeline() {
 
         {/* Shipped */}
         <div className="mt-16 border-t border-body-color/[.15] pt-16 dark:border-white/[.15]">
-          <Card as="section" id="shipped" padding="lg" className="scroll-mt-24">
+          <Card as="section" id="shipped" padding="lg">
             <div className="mb-2 flex items-center gap-3">
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-green-500 text-white">
                 <CheckIcon className="h-4 w-4" />

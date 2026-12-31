@@ -238,7 +238,7 @@ export default function Pricing({ faq }: { faq?: ReactNode }) {
   const approachKeys = ["freeVersion", "premiumAfterV1"] as const;
 
   return (
-    <section className="pt-9">
+    <section>
       <div className="container">
         <div className="mx-auto max-w-6xl space-y-16 md:space-y-20">
           <div className="space-y-6 lg:space-y-8">
@@ -290,7 +290,7 @@ export default function Pricing({ faq }: { faq?: ReactNode }) {
         <div className="mx-auto max-w-6xl">
           <section
             id="support-development"
-            className="mx-auto max-w-3xl scroll-mt-28 space-y-6 text-center"
+            className="mx-auto max-w-3xl space-y-6 text-center"
           >
             <div className="space-y-3">
               <h2 className="text-2xl font-bold text-black dark:text-white sm:text-3xl md:text-4xl">{t("support.title")}</h2>

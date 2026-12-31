@@ -392,6 +392,7 @@
     "title": "Support AliasVault",
     "pageDescription": "AliasVault is independent and self-funded. Here's how you can help keep it that way.",
     "intro": {
+      "title": "Make a donation",
       "paragraph1": "AliasVault is open source and entirely self-funded. There are no investors and no ads, and we never sell your data. It's built by a small, independent team from the Netherlands.",
       "paragraph2": "If you find AliasVault useful, consider supporting its development with a donation. Every contribution, big or small, is greatly appreciated."
     },
@@ -534,6 +535,7 @@
     }
   },
   "common": {
+    "home": "Home",
     "close": "Close",
     "loading": "Loading...",
     "error": "Error",
@@ -544,7 +546,6 @@
     "backToHome": "Back to home",
     "notFound": "Page not found",
     "comingSoon": "Coming soon",
-    "home": "Home",
     "rssFeed": "RSS Feed",
     "scrollToTop": "scroll to top",
     "languageSelector": "Language selector",
@@ -1815,6 +1816,7 @@
     "title": "Responsible Disclosure",
     "description": "AliasVault takes security seriously and encourages responsible disclosure of security vulnerabilities.",
     "content": {
+      "introTitle": "Report a vulnerability",
       "intro": "We appreciate the work of security researchers and ethical hackers who help keep AliasVault and our users secure. If you believe you have discovered a security vulnerability in AliasVault, we encourage you to report it to us responsibly.",
       "email": "Please report security vulnerabilities to:",
       "emailAddress": "security@aliasvault.com",

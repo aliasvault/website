@@ -16,7 +16,7 @@ const Platforms = () => {
   const t = useTranslations();
 
   return (
-    <section className="pt-9 pb-4">
+    <section className="pb-4">
       <div className="container">
         <div className="space-y-10 lg:space-y-12">
           <Card padding="lg">

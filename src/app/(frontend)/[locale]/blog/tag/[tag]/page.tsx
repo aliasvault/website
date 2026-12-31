@@ -55,9 +55,10 @@ export default async function TagPage({ params }: TagPageProps) {
       <Breadcrumb
         pageName={t('tagPage.breadcrumb.titleTemplate', { tag })}
         description={t('tagPage.breadcrumb.descriptionTemplate', { tag })}
+        parents={[{ label: t('blogPage.breadcrumb.title'), href: '/blog' }]}
       />
 
-      <section className="pt-9">
+      <section>
         <div className="container">
           <div className="-mx-4 flex flex-wrap">
             {posts.map((post) => (

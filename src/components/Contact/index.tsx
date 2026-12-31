@@ -34,7 +34,7 @@ const ContactContent = () => {
   ];
 
   return (
-    <section className="pb-16 pt-8">
+    <section className="pb-16">
       <div className="container">
         <div className="mx-auto">
           {/* Primary channel and company details */}

@@ -10,7 +10,7 @@ export default async function RoadmapLink() {
   const t = await getTranslations();
 
   return (
-    <section id="roadmap" className="mt-16 scroll-mt-24 md:mt-20">
+    <section id="roadmap" className="mt-16 md:mt-20">
       <div className="container">
         <CtaBlock
           headingAs="h2"

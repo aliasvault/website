@@ -30,7 +30,6 @@ export default function AnchorHeading({
   className = "",
   copyLabel = "Copy link",
   showCopyIcon = true,
-  scrollMarginClassName = "scroll-mt-24",
   ...rest
 }: {
   as: HeadingTag;
@@ -39,7 +38,6 @@ export default function AnchorHeading({
   className?: string;
   copyLabel?: string;
   showCopyIcon?: boolean;
-  scrollMarginClassName?: string;
 } & Omit<React.HTMLAttributes<HTMLHeadingElement>, "id" | "children" | "className">) {
   const derivedId = useMemo(() => {
     if (idProp) return idProp;
@@ -53,7 +51,7 @@ export default function AnchorHeading({
   return (
     <Tag
       id={derivedId}
-      className={`group flex items-center gap-2 ${scrollMarginClassName} ${className}`}
+      className={`group flex items-center gap-2 ${className}`}
       {...rest}
     >
       {derivedId ? (

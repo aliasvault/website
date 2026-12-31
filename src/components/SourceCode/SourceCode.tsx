@@ -10,7 +10,7 @@ export default function SourceCode() {
   const t = useTranslations();
 
   return (
-    <section className="pt-9 pb-4">
+    <section className="pb-4">
       <div className="container">
         <div className="space-y-6">
           <AnchorHeading as="h2" id="foss" className="mb-2 text-2xl font-bold text-black dark:text-white sm:text-3xl">

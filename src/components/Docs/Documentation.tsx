@@ -2,13 +2,13 @@ import Link from "next/link";
 
 const Documentation = () => {
   return (
-    <section className="pt-9 pb-16 md:pb-20 lg:pb-28">
+    <section className="pb-16 md:pb-20 lg:pb-28">
       <div className="container">
         <div className="space-y-8">
           <div>
-            <h3 className="mb-4 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
+            <h2 className="mb-4 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
               Technical Documentation
-            </h3>
+            </h2>
             <p className="body-text">
               For technical documentation about installing and configuring AliasVault on your own server, visit our documentation website at{" "}
               <a
@@ -23,9 +23,9 @@ const Documentation = () => {
           </div>
 
           <div>
-            <h3 className="mb-4 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
+            <h2 className="mb-4 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
               General Questions & Support
-            </h3>
+            </h2>
             <p className="body-text mb-4">
               For questions about using AliasVault or general support:
             </p>

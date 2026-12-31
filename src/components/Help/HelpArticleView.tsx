@@ -10,7 +10,7 @@ import { resolveAuthor } from '@/lib/authors'
 import { articleJsonLd, jsonLdScript } from '@/lib/jsonLd'
 import Card from '@/components/Common/Card'
 import TableOfContents from './TableOfContents'
-import HelpBreadcrumb from './HelpBreadcrumb'
+import BreadcrumbTrail from '@/components/Common/BreadcrumbTrail'
 import HelpSectionIcon from './HelpSectionIcon'
 
 interface HelpArticleViewProps {
@@ -40,11 +40,6 @@ export default async function HelpArticleView({ article, locale, isPreview }: He
     article,
     url,
     locale,
-    crumbs: [
-      { name: t('help.title'), url: `${baseUrl}${prefix}/help` },
-      { name: sectionTitle, url: `${baseUrl}${prefix}/help/${section.key}` },
-      { name: article.title, url },
-    ],
   })
 
   return (
@@ -60,7 +55,7 @@ export default async function HelpArticleView({ article, locale, isPreview }: He
               </div>
             )}
 
-            <HelpBreadcrumb
+            <BreadcrumbTrail
               items={[
                 { label: t('help.title'), href: '/help' },
                 { label: sectionTitle, href: `/help/${section.key}` },

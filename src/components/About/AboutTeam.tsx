@@ -17,7 +17,7 @@ const AboutTeam = () => {
   const t = useTranslations("about.team");
 
   return (
-    <section id="team" className="pt-16 md:pt-20 lg:pt-28">
+    <section id="team">
       <div className="container">
         <div className="mx-auto mb-12 max-w-[640px] text-center">
           <h2 className="mb-4 text-[26px] font-bold !leading-tight text-black dark:text-white sm:text-3xl md:text-4xl">{t("title")}</h2>

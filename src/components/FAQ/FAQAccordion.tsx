@@ -110,7 +110,7 @@ const FAQAccordion = ({
               key={faq.id}
               id={faq.slug}
               // Solid page-colored body, so items look the same on plain and tinted sections.
-              className="mb-4 scroll-mt-28 overflow-hidden rounded-lg border border-gray-200 bg-[#FCFCFC] dark:border-white/10 dark:bg-black"
+              className="mb-4 overflow-hidden rounded-lg border border-gray-200 bg-[#FCFCFC] dark:border-white/10 dark:bg-black"
             >
               <div
                 className={`relative flex w-full items-center gap-2 px-6 py-4 transition-colors duration-200 ${headerColors.base} ${

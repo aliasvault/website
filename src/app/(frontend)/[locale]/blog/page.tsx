@@ -57,7 +57,7 @@ export default async function Blog({ params, searchParams }: BlogPageProps) {
         description={t('blogPage.breadcrumb.description')}
       />
 
-      <section className="pt-9">
+      <section>
         <div className="container">
           <div className="mb-8 flex items-center justify-between">
             <h2 className="text-2xl font-bold text-black dark:text-white">{t('blogComponent.latestPosts')}</h2>

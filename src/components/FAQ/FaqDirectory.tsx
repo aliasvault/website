@@ -91,7 +91,7 @@ export default function FaqDirectory({ categories }: { categories: DirectoryCate
 
       <div className="space-y-14">
         {visible.map((c) => (
-          <section key={c.key} id={faqCategoryAnchor(c.key)} className="scroll-mt-28" aria-labelledby={`${faqCategoryAnchor(c.key)}-title`}>
+          <section key={c.key} id={faqCategoryAnchor(c.key)} aria-labelledby={`${faqCategoryAnchor(c.key)}-title`}>
             <div className="mb-6 flex items-center gap-4">
               <IconTile>
                 <FaqCategoryIcon icon={c.icon} className="h-6 w-6" />
