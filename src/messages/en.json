@@ -140,7 +140,7 @@
     },
     "title": "The People's Password Manager.",
     "description": "Built around your <em>personal</em> privacy. Secure your passwords and keep your personal email private with built-in email aliases.",
-    "tagline": "Independent. Open source. End-to-end encrypted. Use our managed service, or host it yourself.",
+    "tagline": "Open source, end-to-end encrypted and independently audited.\nUse our cloud, or host it yourself.",
     "cta": "Create a free account",
     "github": "GitHub",
     "rating": "<strong>{average}</strong> from {count} ratings",
@@ -169,7 +169,8 @@
       "privacy": "Privacy policy",
       "account_deletion": "Account deletion",
       "terms_and_conditions": "Terms and conditions",
-      "legal_notice": "Legal notice"
+      "legal_notice": "Legal notice",
+      "security_audits": "Security audits"
     },
     "social": {
       "github": "GitHub",
@@ -255,7 +256,7 @@
         "name": "Leendert de Borst",
         "role": "Founder",
         "tagline": "Engineer and entrepreneur, building privacy tools since 2013.",
-        "bio": "Leendert has been running online services since 2007 and building software professionally since 2011. His own products include SpamOK.com, the temporary email service he launched in 2013 and still runs.\n\nAlongside his own projects, Leendert also works as an independent software architect and consultant, including over a decade at the Dutch House of Representatives. There he built systems that support the parliamentary process and protect the personal data of citizens and members of parliament. Since 2024 he leads the architecture and engineering of AliasVault.",
+        "bio": "Leendert started AliasVault in 2024 and leads its architecture and engineering. AliasVault is his main focus, and builds on his years of experience with privacy: in 2013 he launched SpamOK.com, a temporary email service he still runs.\n\nHe has been building software professionally since 2011, with a background as an independent software architect and consultant. This includes over a decade at the Dutch House of Representatives, working on systems that support the parliamentary process and protect the personal data of citizens and members of parliament. He still does a limited amount of consulting, which helps fund the development of AliasVault.",
         "focus": "Architecture, security, apps, support",
         "photoAlt": "Leendert de Borst"
       },
@@ -274,20 +275,20 @@
       "subtitle": "A password manager holds the keys to your digital life, so you should know who runs it and how long it will be around.",
       "items": {
         "owned": {
-          "title": "Owned by its founders",
-          "text": "AliasVault is 100% owned by its founders. There are no investors, no loans and no ads, so we answer to our users only."
+          "title": "Funded by its founders",
+          "text": "AliasVault is 100% owned by its founders, and we invest our own money in it. Users can help with a <link>donation</link>, and after the 1.0 release with an optional paid plan. There are no investors, no loans and no ads, so we answer to our users only."
         },
-        "funded": {
-          "title": "Built to last",
-          "text": "We have a <link>roadmap</link> for the coming years and are actively working through it, funded from our own savings and regardless of short-term revenue. And because AliasVault is open source and self-hostable, your vault never depends on us alone."
-        },
-        "history": {
-          "title": "Built since 2024",
-          "text": "Development started in May 2024, and the first beta followed that December. Every change since then is public on GitHub."
+        "audited": {
+          "title": "Independently audited",
+          "text": "In December 2026, Radically Open Security reviewed the code that encrypts your vault and found no critical or high-risk issues. <link>Read the audit report</link>."
         },
         "security": {
           "title": "Security first",
-          "text": "Your vault is end-to-end encrypted, so only you can read it. The code is open for anyone to review, and researchers who report issues through our <link>responsible disclosure</link> program are credited publicly."
+          "text": "Your vault is end-to-end encrypted, so only you can read it. Researchers who report issues through our <link>responsible disclosure</link> program are credited publicly."
+        },
+        "roadmap": {
+          "title": "Built to last",
+          "text": "AliasVault has been in development since May 2024, and we have a <link>roadmap</link> for the coming years. And because it is open source and self-hostable, your vault never depends on us alone."
         }
       }
     },
@@ -619,6 +620,11 @@
     "buttonText": "Create a free account",
     "logoAlt": "AliasVault logo"
   },
+  "newToAliasVault": {
+    "title": "New to AliasVault?",
+    "description": "AliasVault is an open source, end-to-end encrypted password manager with built-in email aliases. Free to use, and you can also host it yourself.",
+    "button": "Discover AliasVault"
+  },
   "founder": {
     "title": "Story behind AliasVault",
     "subtitle": "Meet the founder behind AliasVault and discover what drives our mission",
@@ -735,7 +741,7 @@
   "trustAndSecurity": {
     "metadata": {
       "title": "Security",
-      "description": "How AliasVault protects your data: end-to-end encryption, EU-based infrastructure with geographic redundancy, encrypted backups and 24/7 monitoring."
+      "description": "How AliasVault protects your data: end-to-end encryption, independently audited cryptography, EU-based infrastructure with geographic redundancy, encrypted backups and 24/7 monitoring."
     },
     "title": "Security",
     "pageDescription": "How we protect your data, from end-to-end encryption to where our servers physically run.",
@@ -749,6 +755,11 @@
       },
       "docsText": "Want the full technical picture? Read our",
       "docsLinkText": "architecture documentation"
+    },
+    "audit": {
+      "title": "Independent security audits",
+      "text": "AliasVault has been audited by independent security experts. In December 2026, Radically Open Security reviewed the code that encrypts your vault and found no critical or high-risk issues.",
+      "linkText": "View all published audit reports"
     },
     "infrastructure": {
       "title": "Cloud infrastructure",
@@ -799,6 +810,147 @@
       },
       "statusText": "You can follow the health of all our systems in real time on our",
       "statusLinkText": "status page"
+    }
+  },
+  "securityAudits": {
+    "metadata": {
+      "title": "Security Audits",
+      "description": "AliasVault's cryptography is independently audited. Read the full reports, every finding with its current status, and our comments."
+    },
+    "title": "Security audits",
+    "pageDescription": "Independent security audits of AliasVault.",
+    "intro": {
+      "title": "What is a security audit?",
+      "explanation": "In a security audit, independent experts examine software for weaknesses. They study the code, look for ways to get around its protection, and describe what they find in a report: how serious each problem is, and how to fix it.",
+      "why": "For a password manager this is especially important, because you trust it with your most sensitive data. AliasVault encrypts your vault on your own device, before anything is sent to our server. With an audit, experts from outside our team check how well that protection holds up, so you don't have to rely on our word alone.",
+      "what": "Below you can find all published audit reports for AliasVault."
+    },
+    "listTitle": "Audit reports",
+    "listDescription": "summary, full report and the status of all findings.",
+    "copyLink": "Copy link",
+    "readReport": "Read the full report (PDF)",
+    "readArticle": "Read our blog post about this audit",
+    "summary": "Summary",
+    "conclusion": "Conclusion",
+    "findings": "Findings",
+    "otherRemarks": "Other remarks from the auditor",
+    "meaning": "What it means",
+    "remark": "Our remark",
+    "fixedIn": "Fixed in",
+    "commits": "{count, plural, one {Commit} other {Commits}}",
+    "issue": "GitHub issue",
+    "status": {
+      "fixed": "Fixed",
+      "planned": "Planned"
+    },
+    "severity": {
+      "moderate": "Moderate",
+      "low": "Low"
+    },
+    "items": {
+      "ros2026": {
+        "title": "Code audit by Radically Open Security",
+        "metaDescription": "Radically Open Security audited AliasVault's cryptographic code in December 2026. Read the summary, the full report and the status of all 10 findings.",
+        "summary": {
+          "scope": "Radically Open Security audited the cryptographic code of AliasVault from December 1 to 16, 2026, followed by a retest and the final report on December 19. The audit was scoped at 7 days and focused on our Rust core: the shared code that encrypts your vault on your own device, in all our apps. It also covered selected shared TypeScript code for encryption, key derivation settings and random number generation.",
+          "result": "The audit resulted in 1 Moderate and 9 Low findings. We fixed 5 findings, including the Moderate one, in version 0.33.0. The other 5 are still open (\"Unresolved\" in the report). They need larger changes, which we track on GitHub, and have no release date yet. After the retest, Radically Open Security concluded that all findings are either resolved or scheduled in line with their recommendations.",
+          "users": "Users only need to make sure their apps are updated to version 0.33.0 or later, no other action is needed.",
+          "quote": "We found only very minor issues, all of which are theoretical, impractical, or even impossible to exploit. In summary, AliasVault is a solid project based on a mature concept.",
+          "quoteSource": "Radically Open Security, from the conclusion of the report"
+        },
+        "remarks": {
+          "intro": "Besides the findings, the report contains four general remarks that we want to respond to.",
+          "email": {
+            "title": "Email aliases in a password manager",
+            "quote": "Whether it is wise to enlarge the attack surface of a password manager to incorporate this feature, instead of implementing it in isolation, remains to be seen.",
+            "why": "Combining secure passwords with aliases is our vision and what sets AliasVault apart. It is a trade-off, and one we make deliberately. We want to make it easy for everyone to have secure passwords and to protect their identity online with aliases. With one product, many more people can start doing both than when they have to choose separate products and link them together.",
+            "risk": "More features do mean more code to protect, so we limit what an email can do: emails are shown in an isolated view that cannot run scripts, and are encrypted before they are stored. The auditor's remark is a general one about this choice, not a finding: the audit focused on the most critical part, the encryption that protects your vault, and not on email.",
+            "optional": "Email aliases are fully optional: AliasVault is a complete password manager without them, and you can use your own email address for any login. You decide if and when you create an alias. Until you do, your account has no email address that anyone can send to, so there are no incoming emails to receive, store or display."
+          },
+          "cryptography": {
+            "title": "Choice of encryption",
+            "quote": "The opportunity to slightly improve on the security guarantees of the legacy designs of the competition has not been taken […]",
+            "response": "We agree with this observation: we deliberately followed the well-trodden path. When designing AliasVault, we looked at what other reputable parties use and chose proven methods, even though they are not the newest. With encryption we are cautious on purpose: we would rather wait until a new algorithm is widely used and reviewed than be among the first to rely on it for your passwords. The auditor concludes that following this path \"has been quite successful\".",
+            "commitment": "On one point the auditor notes that we chose differently: the more common AES-CBC with HMAC would have avoided findings ASV-002 and ASV-003. AES-GCM is also proven and widely used, but it is not key-committing. The auditor calls these minor points. We agree that key-committing encryption is a better fit for a password manager, and want to use it in the next vault format, for example by adding an HMAC."
+          },
+          "readability": {
+            "title": "Readability of the code",
+            "quote": "The code is difficult to read and audit.",
+            "response": "We agree that some parts of the code can be simplified, and improving readability is an ongoing part of our work. The remark is about the code that was reviewed, mainly the encryption and syncing in our Rust core. That is by nature one of the most complex parts of AliasVault, and it has grown a lot over the past two years with new features and platforms. The advice from the report helps us to make it easier to follow: automatic formatting, fewer layers and stricter types.",
+            "design": "Sharing one Rust core between all our apps is a deliberate choice. AliasVault has a web app, browser extensions and native apps for iOS and Android, with more app platforms planned after 1.0 (e.g. desktop apps). The shared core makes sure that they all behave the same in the most critical parts, such as encryption and syncing. This prevents differences between apps that could lead to security problems or data loss, and lets us test that logic thoroughly in one place. The trade-off is that the code can be harder to follow than that of a single app."
+          },
+          "futureAudits": {
+            "title": "Future audits",
+            "quote": "Based on our experience in this audit, any future audit/pentest should include login-with-mobile and legacy backward compatibility features as a minimum.",
+            "response": "We aim to undergo regular security audits, and will announce our plans on this in the future."
+          }
+        },
+        "thanks": {
+          "title": "Thank you",
+          "text": "We thank Radically Open Security for their thorough work and clear recommendations. Their findings have already made AliasVault more secure, and help us shape the next version of the vault format. Do you have a question about this audit, or did you find something yourself? Let us know via our <disclosure>responsible disclosure page</disclosure>."
+        },
+        "findings": {
+          "asv010": {
+            "title": "PIN testing is fail-open",
+            "meaning": "When a wrong PIN was entered, a counter was incremented, but an attacker who could reboot or kill the process before this happened could test an unlimited number of PINs. The impact is full compromise of the vault associated with the PIN.",
+            "remark": "PIN unlock is disabled after 4 wrong attempts, and this made it theoretically possible to get around that limit. For this to work, an attacker would have needed to: (1) have access to your unlocked device, with PIN unlock turned on in AliasVault, (2) enter a PIN and stop the app in the brief moment between the PIN being rejected and the failed attempt being saved, and (3) repeat this for every guess until the right PIN was found. We fixed this as the auditor recommended: an attempt is now counted and saved before the PIN is checked. PIN unlock is off by default and remains a convenience option: for maximum security, we recommend your master password or biometrics. Our <whitepaper>security whitepaper</whitepaper> explains how it works and what its limitations are."
+          },
+          "asv009": {
+            "title": "Unprotected key of salted_blob_hash() function",
+            "meaning": "The \"salt\" used to calculate the hash by which an encrypted blob is referenced is in fact a key, but it was not handled the same way as other sensitive material. An attacker with a leaked \"salt\" could test guesses against that hash. If the blob is small or of low entropy, its plaintext might be easily recovered.",
+            "remark": "These blobs are the attachments and logos in your vault. In line with the auditor's recommendations, we renamed \"salt\" to \"key\" in our code for readability, the hash function now handles it as a protected secret (SecretString), and it is encrypted when it is stored on your device."
+          },
+          "asv008": {
+            "title": "Import of weak or corrupt RSA keys",
+            "meaning": "The TypeScript crypto code contained a function to import keys that accepted any RSA key, even very weak ones. A maliciously injected or truncated weak key could leak information.",
+            "remark": "AliasVault uses RSA keys for things like email encryption. The Rust core already checked public keys. While fixing this, we added the same check for private keys there. The browser code now also only accepts keys with the size and settings that AliasVault itself creates."
+          },
+          "asv007": {
+            "title": "A malicious server can silently sabotage automatic upgrade of legacy Argon2 parameters",
+            "meaning": "A server could sabotage the automatic upgrade of the Argon2 parameters without the client noticing anything, leaving the user with weaker settings. The impact is weaker protection of the master password.",
+            "remark": "Argon2 turns your master password into a key. When we make its settings stronger, your app upgrades your account at login. The server could not read your password or vault this way. The app now uses the settings from your own successful login, not the ones the server reports afterwards. This prevents the server from silently sabotaging the upgrade by reporting incorrect settings. A malicious server could however still refuse an upgrade, or offer a new device older settings, down to a fixed minimum. Our <whitepaper>security whitepaper</whitepaper> describes this limitation."
+          },
+          "asv006": {
+            "title": "Reduced entropy in word lists",
+            "meaning": "The word lists used for generating passphrases contained duplicate entries: 38 in the English list and 188 in the Spanish list. This slightly reduced the entropy of these passphrases, and so the difficulty of brute-forcing them.",
+            "remark": "We replaced the duplicates with unique words, which marginally improves passphrases generated from these lists. The difference is very small: about 0.01 bit per word for English and 0.05 bit for Spanish, where each word from a list of 7,776 adds almost 13 bits. Existing passphrases are not at risk because of this, and no action is needed from users."
+          },
+          "asv005": {
+            "title": "Not all encrypted data is bound via AAD",
+            "meaning": "The security whitepaper stated that all encrypted data is bound to its place with associated data, so that a ciphertext taken from one slot does not decrypt in another. The auditor found that this is not entirely true. The impact is information leakage by substituting one ciphertext for another.",
+            "remark": "Associated data (AAD) is a label that says where encrypted data belongs, so the app notices when two pieces are swapped. We corrected the whitepaper, so it no longer says that everything is bound. The keys and vault data that your device encrypts and the server stores are bound to their place. Data that only exists on your device, or that the server encrypts itself, such as the local copy of your vault and received emails, is encrypted but does not have such a label yet. Adding it changes how this data is stored, so it is planned for a future version of the format."
+          },
+          "asv004": {
+            "title": "Lack of Rust strong typing to protect sensitive data at compile time",
+            "meaning": "Many functions take sensitive plaintext or key material that is not protected by an appropriate type like SecretString. Using such a type is a strong defense, because mistakes then already fail at compile time. The impact is that sensitive plaintext or key material can leak.",
+            "remark": "The auditor rightly points out that we do not use strong typing for sensitive data consistently: parts of the Rust core already do, but not all of it yet. We plan to extend it to the remaining places as part of a larger refactor, which will also improve the readability of the code."
+          },
+          "asv003": {
+            "title": "The authenticated encryption scheme allows invisible salamander attacks for shared vaults",
+            "meaning": "Due to the authenticated encryption scheme in use, it is possible to have shared vaults that unlock different content to different users. Different users of the same shared vault might have different data presented to them, and unique passwords could reveal the identity of one of the members of a group.",
+            "remark": "This has the same cause as ASV-002, and the same change to the encryption will solve both. Based on our own analysis, we consider the chance of this happening very small: as far as we can see, only the owner of a shared vault could do this, with a modified app that gives members different keys. It does not give anyone access to a vault they were not invited to."
+          },
+          "asv002": {
+            "title": "The authenticated encryption scheme used to unlock the key allows for a partitioning oracle attack",
+            "meaning": "The Message Authentication Code (MAC) used in AES-GCM is not key-committing: an attacker can forge a ciphertext that is valid for more than one encryption key, and use it to efficiently test many password guesses. In the current AliasVault implementation this attack is not part of the threat model, since it implies a compromised host. If the architecture changes in such a way that it does become possible, an attacker could quietly and efficiently brute-force the master password.",
+            "remark": "AES-256-GCM is secure and widely used, but as the auditor points out, it is not key-committing, which is a property a password manager would benefit from. We looked into what this means for AliasVault today, and consider the practical risk very small. An attacker would first need control over your device or the server. Someone with the data on the server can already test password guesses, and every guess requires the same slow Argon2 calculation. This attack does not avoid that calculation, so it does not make guessing a strong master password feasible. The auditor notes that these calculations can be done in advance, because the salt is public. That saves time during the attack, but every guess still has to be calculated once. We take the recommendation into account in the design of the next vault format, where we want to use key-committing encryption, for example by adding an HMAC. That solves both this finding and ASV-003."
+          },
+          "asv001": {
+            "title": "Unlock key collision",
+            "meaning": "Two distinct users who happen to have the same master password and the same salt will have the same SRP input and the same Key Encryption Key (KEK). If salts turn out not to be unique for such users, one user could impersonate another, for administrative purposes or to leak passwords.",
+            "remark": "We agree with this recommendation: including the user's id keeps the keys of two accounts different, even if their salts were ever the same. We consider the current risk very small, because the app creates a random 32-byte salt for every account, so the chance of two accounts getting the same one is negligible. We will include this extra layer of defense in the design of the next vault format, together with ASV-002 and ASV-003."
+          }
+        }
+      }
+    },
+    "more": {
+      "title": "How we keep AliasVault secure",
+      "text": "An audit is a snapshot of the code at one moment, and only one part of how we keep AliasVault secure:",
+      "items": {
+        "source": "<link>Open source</link>: all our code is public, including the server, so anyone can check it at any time.",
+        "whitepaper": "<link>Security whitepaper</link>: describes how AliasVault protects your data, including the known limitations.",
+        "disclosure": "<link>Responsible disclosure</link>: anyone can report a security problem to us, and we credit researchers publicly."
+      }
     }
   },
   "featuresData": {
@@ -1719,7 +1871,7 @@
     },
     "longVersion": {
       "title": "Long Version",
-      "content": "AliasVault is a privacy-first, open-source, end-to-end encrypted password and email alias manager. Our mission is to protect user privacy by providing secure alternatives to traditional password managers and email services. Founded in 2024, AliasVault has grown to serve thousands of users worldwide with its innovative approach to digital identity management.\n\nWhat sets AliasVault apart is its commitment to transparency and user control. As an open-source solution, anyone can inspect the code, self-host the application, or contribute to its development. The platform generates unique passwords and email aliases for every website, ensuring that if one service is compromised, the breach is isolated and doesn't affect other accounts. This approach not only enhances security but also gives users complete control over their digital footprint.",
+      "content": "AliasVault is a privacy-first, open-source, end-to-end encrypted password and email alias manager. Our mission is to protect user privacy by providing secure alternatives to traditional password managers and email services. Founded in 2024, AliasVault has grown to serve thousands of users worldwide with its innovative approach to digital identity management.\n\nWhat sets AliasVault apart is its commitment to transparency and user control. As an open-source solution, anyone can inspect the code, self-host the application, or contribute to its development. The platform generates unique passwords and email aliases for every website, ensuring that if one service is compromised, the breach is isolated and doesn't affect other accounts. This approach not only enhances security but also gives users complete control over their digital footprint. In December 2026, the independent security company Radically Open Security audited its cryptographic code, and the full report is public.",
       "perfectFor": "Feature articles, detailed coverage, press releases"
     }
   },

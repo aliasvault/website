@@ -1,3 +1,4 @@
+import { AUDITS, auditPath } from '@/lib/audits'
 import { MetadataRoute } from 'next'
 import { getAllBlogAndNewsPosts } from '@/lib/blog'
 import { getAllHelpArticles } from '@/lib/help'
@@ -40,6 +41,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         '/account-deletion',
         '/responsible-disclosure',
         '/security',
+        '/audits',
+        ...AUDITS.map(auditPath),
         '/alternative-to/bitwarden',
         '/alternative-to/simplelogin',
         '/alternative-to/proton-pass',

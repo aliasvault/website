@@ -235,7 +235,7 @@ const Hero = ({ rating, githubStars }: HeroProps) => {
                   ))}
                 </motion.ul>
                 <motion.p
-                  className="mb-10 text-pretty text-sm font-medium !leading-relaxed text-black/70 dark:text-white/70 sm:text-base"
+                  className="mb-10 text-pretty text-sm font-medium sm:whitespace-pre-line !leading-relaxed text-black/70 dark:text-white/70 sm:text-base"
                   variants={itemVariants}
                 >
                   {t('tagline')}

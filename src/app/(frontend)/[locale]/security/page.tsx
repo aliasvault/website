@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import Breadcrumb from "@/components/Common/Breadcrumb";
 import Page from "@/components/Common/Page";
 import TextPage from "@/components/Common/TextPage";
+import { Link } from "@/i18n/navigation";
 import { generatePageSEOMetadata } from "@/lib/seo-utils";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   });
 }
 
-const SECTIONS = ["encryption", "infrastructure", "backups"] as const;
+const SECTIONS = ["encryption", "audit", "infrastructure", "backups"] as const;
 
 const PROVIDERS = [
   { key: "hetzner", locations: ["primary", "backup"] },
@@ -59,6 +60,20 @@ const TrustAndSecurityPage = () => {
                 {t("encryption.docsLinkText")}
               </a>
               .
+            </p>
+          </div>
+
+          <div>
+            <h2 id="audit" className="mb-4 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
+              {t("audit.title")}
+            </h2>
+            <p className="body-text">
+              {t("audit.text")}
+            </p>
+            <p className="body-text mt-4">
+              <Link href="/audits" className="text-link">
+                {t("audit.linkText")}
+              </Link>
             </p>
           </div>
 

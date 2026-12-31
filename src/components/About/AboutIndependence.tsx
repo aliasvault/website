@@ -3,15 +3,17 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import Card from "@/components/Common/Card";
 
-const ITEMS = ["owned", "funded", "history", "security"] as const;
+const ITEMS = ["owned", "audited", "security", "roadmap"] as const;
 
 /** Target of the `<link>` tag in an item's text. */
-const LINKS: Partial<Record<(typeof ITEMS)[number], string>> = {
-  funded: "/roadmap",
+const LINKS: Record<(typeof ITEMS)[number], string> = {
+  owned: "/support-us",
+  audited: "/audits/radically-open-security-2026",
   security: "/responsible-disclosure",
+  roadmap: "/roadmap",
 };
 
-/** Ownership, funding, history and security facts. */
+/** Ownership, funding, audit, security and roadmap facts. */
 const AboutIndependence = () => {
   const t = useTranslations("about.independence");
 
@@ -23,7 +25,7 @@ const AboutIndependence = () => {
           <p className="text-base !leading-relaxed text-body-color dark:text-body-color-dark md:text-lg">{t("subtitle")}</p>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-6 sm:grid-cols-2">
           {ITEMS.map((item, index) => (
             <Card key={item} padding="md">
               <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">{index + 1}</span>
@@ -31,7 +33,7 @@ const AboutIndependence = () => {
               <p className="text-base leading-relaxed text-body-color dark:text-body-color-dark">
                 {t.rich(`items.${item}.text`, {
                   link: (chunks: ReactNode) => (
-                    <Link href={LINKS[item] ?? "#"} className="text-link">
+                    <Link href={LINKS[item]} className="text-link">
                       {chunks}
                     </Link>
                   ),

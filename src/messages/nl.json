@@ -140,7 +140,7 @@
     },
     "title": "De wachtwoordmanager uit Nederland, voor jou.",
     "description": "Gebouwd rondom jouw <em>persoonlijke</em> privacy. Beveilig je wachtwoorden en houd je persoonlijke e-mailadres privé met ingebouwde e-mailaliassen.",
-    "tagline": "Onafhankelijk. Open source. End-to-end versleuteld. Gebruik onze managed service in de EU, of host het zelf.",
+    "tagline": "Open source, end-to-end versleuteld en onafhankelijk geaudit.\nGebruik onze cloud, of host het zelf.",
     "cta": "Gratis account aanmaken",
     "github": "GitHub",
     "rating": "<strong>{average}</strong> uit {count} beoordelingen",
@@ -169,7 +169,8 @@
       "privacy": "Privacybeleid",
       "account_deletion": "Accountverwijdering",
       "terms_and_conditions": "Algemene voorwaarden",
-      "legal_notice": "Colofon"
+      "legal_notice": "Colofon",
+      "security_audits": "Security audits"
     },
     "social": {
       "github": "GitHub",
@@ -250,12 +251,12 @@
     "pageDescription": "AliasVault is de wachtwoordmanager uit Nederland, voor jou: open source, end-to-end versleuteld, zelf-gefinancierd en onafhankelijk. Beveilig je wachtwoorden en houd je persoonlijke e-mailadres privé met een uniek alias voor elke website. Gebruik onze managed service in de EU, of host het zelf.",
     "team": {
       "title": "Wie zit er achter AliasVault",
-      "subtitle": "AliasVault is een onafhankelijk Nederlands bedrijf, volledig in eigen handen. De oprichter bouwt AliasVault, gesteund door een community van vrijwilligers.",
+      "subtitle": "AliasVault is een onafhankelijk Nederlands bedrijf, volledig in eigen handen.",
       "founder": {
         "name": "Leendert de Borst",
         "role": "Founder",
         "tagline": "Engineer en ondernemer, bouwt sinds 2013 privacytools.",
-        "bio": "Leendert is al sinds 2007 actief met online diensten en bouwt sinds 2011 professioneel software. Tot zijn eigen producten behoort SpamOK.com, de tijdelijke e-maildienst die hij in 2013 lanceerde en nog altijd runt.\n\nNaast zijn eigen projecten werkt Leendert ook als onafhankelijk software-architect en consultant, onder meer ruim tien jaar bij de Tweede Kamer. Daar bouwde hij systemen die het parlementaire proces ondersteunen en de persoonsgegevens van burgers en Kamerleden beschermen. Sinds 2024 leidt hij de architectuur en ontwikkeling van AliasVault.",
+        "bio": "Leendert startte AliasVault in 2024 en leidt de architectuur en ontwikkeling. AliasVault is zijn hoofdfocus, en bouwt voort op zijn jarenlange ervaring met privacy: in 2013 lanceerde hij SpamOK.com, een tijdelijke e-maildienst die hij nog altijd runt.\n\nHij bouwt sinds 2011 professioneel software en heeft een achtergrond als onafhankelijk software-architect en consultant. Zo werkte hij ruim tien jaar voor de Tweede Kamer, aan systemen die het parlementaire proces ondersteunen en de persoonsgegevens van burgers en Kamerleden beschermen. Hij doet nog in beperkte mate consultancywerk, waarmee hij de ontwikkeling van AliasVault helpt financieren.",
         "focus": "Architectuur, beveiliging, apps, support",
         "photoAlt": "Leendert de Borst"
       },
@@ -274,20 +275,20 @@
       "subtitle": "Een wachtwoordmanager bewaart de sleutels tot je digitale leven. Je wilt dus weten wie erachter zit en of je er op de lange termijn op kunt rekenen.",
       "items": {
         "owned": {
-          "title": "In handen van de oprichters",
-          "text": "AliasVault is 100% eigendom van de oprichters. Geen investeerders, geen leningen en geen advertenties, dus we leggen alleen verantwoording af aan onze gebruikers."
+          "title": "Volledig zelf gefinancierd",
+          "text": "AliasVault is 100% in eigendom van de oprichters, en we investeren er ons eigen geld in. Gebruikers kunnen bijdragen met een <link>donatie</link>, en na de 1.0-release met een optioneel betaald abonnement. Er zijn geen investeerders, leningen of advertenties, dus we leggen alleen verantwoording af aan onze gebruikers."
         },
-        "funded": {
-          "title": "Gebouwd voor de lange termijn",
-          "text": "We hebben een <link>roadmap</link> voor de komende jaren en werken daar actief aan, gefinancierd uit eigen spaargeld en los van de omzet op korte termijn. En omdat AliasVault open source en self-hostable is, hangt je vault nooit alleen van ons af."
-        },
-        "history": {
-          "title": "In ontwikkeling sinds 2024",
-          "text": "De ontwikkeling begon in mei 2024 en in december dat jaar volgde de eerste bèta. Elke wijziging sindsdien is openbaar op GitHub."
+        "audited": {
+          "title": "Onafhankelijk geaudit",
+          "text": "In december 2026 controleerde Radically Open Security de code die je vault versleutelt, en vond geen kritieke problemen of problemen met een hoog risico. <link>Lees het auditrapport</link>."
         },
         "security": {
           "title": "Beveiliging voorop",
-          "text": "Je vault is end-to-end versleuteld, dus alleen jij kunt erin kijken. De code is openbaar en door iedereen te controleren, en onderzoekers die een probleem melden via onze <link>responsible disclosure</link> worden publiekelijk vermeld."
+          "text": "Je vault is end-to-end versleuteld, dus alleen jij kunt erin kijken. Onderzoekers die een probleem melden via onze <link>responsible disclosure</link> worden publiekelijk vermeld."
+        },
+        "roadmap": {
+          "title": "Gebouwd voor de lange termijn",
+          "text": "AliasVault is sinds mei 2024 in ontwikkeling, en we hebben een <link>roadmap</link> voor de komende jaren. En omdat het open source en self-hostable is, hangt je vault nooit alleen van ons af."
         }
       }
     },
@@ -619,6 +620,11 @@
     "buttonText": "Gratis account aanmaken",
     "logoAlt": "AliasVault logo"
   },
+  "newToAliasVault": {
+    "title": "Nieuw bij AliasVault?",
+    "description": "AliasVault is een open source, end-to-end versleutelde wachtwoordmanager met ingebouwde e-mailaliassen. Gratis te gebruiken, en je kunt het ook zelf hosten.",
+    "button": "Ontdek AliasVault"
+  },
   "founder": {
     "title": "Het verhaal achter AliasVault",
     "subtitle": "Lees het verhaal van de oprichter van AliasVault en ontdek wat onze missie drijft",
@@ -735,7 +741,7 @@
   "trustAndSecurity": {
     "metadata": {
       "title": "Beveiliging",
-      "description": "Hoe AliasVault je gegevens beschermt: end-to-end encryptie, EU-infrastructuur met geografische redundantie, versleutelde back-ups en 24/7 monitoring."
+      "description": "Hoe AliasVault je gegevens beschermt: end-to-end encryptie, onafhankelijk geaudite cryptografie, EU-infrastructuur met geografische redundantie, versleutelde back-ups en 24/7 monitoring."
     },
     "title": "Beveiliging",
     "pageDescription": "Hoe we je gegevens beschermen, van end-to-end encryptie tot waar onze servers fysiek draaien.",
@@ -749,6 +755,11 @@
       },
       "docsText": "Wil je het volledige technische verhaal? Lees onze",
       "docsLinkText": "architectuurdocumentatie"
+    },
+    "audit": {
+      "title": "Onafhankelijke security audits",
+      "text": "AliasVault is geaudit door onafhankelijke beveiligingsexperts. In december 2026 controleerde Radically Open Security de code die je vault versleutelt, en vond geen kritieke problemen of problemen met een hoog risico.",
+      "linkText": "Bekijk alle gepubliceerde auditrapporten"
     },
     "infrastructure": {
       "title": "Cloudinfrastructuur",
@@ -799,6 +810,36 @@
       },
       "statusText": "Volg de status van al onze systemen in realtime op onze",
       "statusLinkText": "statuspagina"
+    }
+  },
+  "securityAudits": {
+    "metadata": {
+      "title": "Security audits",
+      "description": "De cryptografie van AliasVault is onafhankelijk geaudit. Lees de volledige rapporten, elke bevinding met de huidige status, en onze opmerkingen."
+    },
+    "title": "Security audits",
+    "pageDescription": "Onafhankelijke security audits van AliasVault.",
+    "intro": {
+      "title": "Wat is een security audit?",
+      "explanation": "Bij een security audit onderzoeken onafhankelijke experts software op zwakke plekken. Ze bestuderen de code, zoeken naar manieren om de beveiliging te omzeilen, en beschrijven wat ze vinden in een rapport: hoe ernstig elk probleem is, en hoe het is op te lossen.",
+      "why": "Voor een wachtwoordmanager is dit extra belangrijk, omdat je er je gevoeligste gegevens aan toevertrouwt. AliasVault versleutelt je vault op je eigen apparaat, voordat er iets naar onze server gaat. Met een audit controleren experts van buiten ons team hoe goed die bescherming werkt, zodat je niet alleen op ons woord hoeft te vertrouwen.",
+      "what": "Hieronder vind je alle gepubliceerde auditrapporten over AliasVault."
+    },
+    "listTitle": "Auditrapporten",
+    "listDescription": "samenvatting, volledig rapport en de status van alle bevindingen (in het Engels).",
+    "items": {
+      "ros2026": {
+        "title": "Code audit door Radically Open Security"
+      }
+    },
+    "more": {
+      "title": "Hoe we AliasVault veilig houden",
+      "text": "Een audit is een momentopname, en slechts één onderdeel van een totaalpakket waarmee we AliasVault veilig houden:",
+      "items": {
+        "source": "<link>Open source</link>: al onze code is openbaar, ook die van de server, dus iedereen kan die op elk moment controleren.",
+        "whitepaper": "<link>Security whitepaper</link>: beschrijft hoe AliasVault je gegevens beschermt, inclusief de bekende beperkingen.",
+        "disclosure": "<link>Responsible disclosure</link>: iedereen kan een beveiligingsprobleem bij ons melden, en we vermelden onderzoekers publiekelijk."
+      }
     }
   },
   "featuresData": {
@@ -1719,7 +1760,7 @@
     },
     "longVersion": {
       "title": "Lange versie",
-      "content": "AliasVault is een Nederlandse privacy-first, open-source & versleutelde wachtwoord- en e-mailaliasmanager volledig van Nederlandse bodem. Onze missie is om gebruikersprivacy te beschermen door veilige alternatieven te bieden voor traditionele wachtwoordmanagers en e-maildiensten. Opgericht in 2024, is AliasVault inmiddels al uitgegroeid tot een platform dat duizenden gebruikers wereldwijd helpt om hun (online) privacy te beschermen.\n\nWat AliasVault onderscheidt is de focus op privacy en transparantie. Als open-source oplossing kan iedereen de code inspecteren, de applicatie zelf hosten of bijdragen aan de ontwikkeling. Het platform stelt gebruikers in staat unieke wachtwoorden en e-mailaliassen te genereren voor elke website, waardoor als één specifieke dienst slachtoffer is geworden van een datalek, de inbreuk geïsoleerd blijft en wachtwoorden en e-mailadressen van andere diensten niet worden getroffen. Deze aanpak verbetert niet alleen de beveiliging, maar geeft gebruikers ook volledige controle over hun (online) privacy.",
+      "content": "AliasVault is een Nederlandse privacy-first, open-source & versleutelde wachtwoord- en e-mailaliasmanager volledig van Nederlandse bodem. Onze missie is om gebruikersprivacy te beschermen door veilige alternatieven te bieden voor traditionele wachtwoordmanagers en e-maildiensten. Opgericht in 2024, is AliasVault inmiddels al uitgegroeid tot een platform dat duizenden gebruikers wereldwijd helpt om hun (online) privacy te beschermen.\n\nWat AliasVault onderscheidt is de focus op privacy en transparantie. Als open-source oplossing kan iedereen de code inspecteren, de applicatie zelf hosten of bijdragen aan de ontwikkeling. Het platform stelt gebruikers in staat unieke wachtwoorden en e-mailaliassen te genereren voor elke website, waardoor als één specifieke dienst slachtoffer is geworden van een datalek, de inbreuk geïsoleerd blijft en wachtwoorden en e-mailadressen van andere diensten niet worden getroffen. Deze aanpak verbetert niet alleen de beveiliging, maar geeft gebruikers ook volledige controle over hun (online) privacy. In december 2026 heeft het onafhankelijke beveiligingsbedrijf Radically Open Security de cryptografische code gecontroleerd. Het volledige rapport is openbaar.",
       "perfectFor": "Feature artikelen, gedetailleerde berichtgeving, persberichten"
     }
   },

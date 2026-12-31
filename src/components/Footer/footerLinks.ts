@@ -39,6 +39,7 @@ export const getFooterSections = (): FooterSection[] => [
       { label: "navigation.items.docs.title", href: DOCS_URL, external: true },
       { label: "navigation.items.status.title", href: getStatusPageUrl(), external: true },
       { label: "navigation.items.contact.title", href: "/contact" },
+      { label: "footer.links.security_audits", href: "/audits" },
       { label: "footer.links.responsible_disclosure", href: "/responsible-disclosure" },
       { label: "footer.links.report_abuse", href: "/report-abuse" },
     ],

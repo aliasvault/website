@@ -63,6 +63,11 @@ export async function GET() {
       '(not even AliasVault) can read your vault. There are no third-party dependencies, and you ' +
       'can self-host the entire stack on your own infrastructure for full control.',
     '',
+    "AliasVault's cryptography is independently audited. Radically Open Security reviewed it in December 2026: " +
+      '1 Moderate finding (fixed) and ' +
+      '9 Low findings (4 fixed, 5 planned), nothing rated higher. ' +
+      `Full report and the status of every finding: [Code audit by Radically Open Security](${baseUrl}/audits/radically-open-security-2026).`,
+    '',
   )
   for (const faq of securityFaqs) {
     lines.push(`**${faq.question}**`, '', faq.answerMarkdown, '')
