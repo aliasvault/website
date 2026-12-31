@@ -1,3 +1,5 @@
+import Divider from "@/components/Common/Divider";
+
 const SectionSpacing = ({
   className = '',
   withBorder = false
@@ -7,9 +9,7 @@ const SectionSpacing = ({
 }) => {
   return (
     <div className={`container ${className}`}>
-      {withBorder && (
-        <div className="border-t border-body-color/[.15] dark:border-white/[.15]" />
-      )}
+      {withBorder && <Divider />}
     </div>
   );
 };

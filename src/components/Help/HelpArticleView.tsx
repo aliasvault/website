@@ -1,5 +1,6 @@
 import { getFormatter, getTranslations } from 'next-intl/server'
 import { FiArrowRight, FiCalendar, FiClock, FiRefreshCw, FiUser } from 'react-icons/fi'
+import Divider from '@/components/Common/Divider'
 import RichText from '@/components/Lexical/RichText'
 import { Link } from '@/i18n/navigation'
 import { routing } from '@/i18n/routing'
@@ -131,7 +132,8 @@ export default async function HelpArticleView({ article, locale, isPreview }: He
             )}
 
             {related.length > 0 && (
-              <div className="mt-14 border-t border-gray-200 pt-9 dark:border-gray-800">
+              <div>
+                <Divider className="mb-9 mt-14" />
                 <h2 className="mb-6 text-xl font-semibold text-black dark:text-white">
                   {t('help.related')}
                 </h2>

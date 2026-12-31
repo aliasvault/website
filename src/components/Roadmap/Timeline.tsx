@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 import { SiGithub } from "react-icons/si";
+import Divider from "@/components/Common/Divider";
 import Card from "@/components/Common/Card";
 import CtaBlock from "@/components/Common/CtaBlock";
 
@@ -167,7 +168,8 @@ export default async function Timeline() {
         />
 
         {/* Shipped */}
-        <div className="mt-16 border-t border-body-color/[.15] pt-16 dark:border-white/[.15]">
+        <Divider className="my-16" />
+        <div>
           <Card as="section" id="shipped" padding="lg">
             <div className="mb-2 flex items-center gap-3">
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-green-500 text-white">

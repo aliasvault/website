@@ -3,6 +3,7 @@ import { useTranslations } from "next-intl";
 import { FiArrowRight, FiClock, FiGlobe, FiMail } from "react-icons/fi";
 import { Link } from "@/i18n/navigation";
 import AnchorHeading from "@/components/Common/AnchorHeading";
+import Divider from "@/components/Common/Divider";
 import { buttonClasses } from "@/components/Common/Button";
 import Card from "@/components/Common/Card";
 import IconTile from "@/components/Common/IconTile";
@@ -257,7 +258,8 @@ const ContactContent = () => {
             </div>
           </div>
 
-          <div className="mt-12 border-t border-body-color/20 pt-8 dark:border-body-color-dark/20">
+          <Divider className="mb-8 mt-12" />
+          <div>
             <p className="body-text">
               {t('contact.content.closing.text')}{" "}
               <a

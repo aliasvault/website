@@ -101,7 +101,7 @@
     @apply font-semibold text-black dark:text-white;
   }
   .rich-text :where(hr) {
-    @apply my-10 border-body-color/20;
+    @apply my-10 border-gray-200 dark:border-gray-800;
   }
   .rich-text :where(img) {
     @apply my-6 rounded-md;

@@ -7,6 +7,7 @@ import type { HelpSection } from '@/lib/help-sections'
 import { sectionJsonLd, jsonLdScript } from '@/lib/jsonLd'
 import HelpSectionIcon from './HelpSectionIcon'
 import BreadcrumbTrail from '@/components/Common/BreadcrumbTrail'
+import Divider from '@/components/Common/Divider'
 import IconTile from '@/components/Common/IconTile'
 import LinkList from '@/components/Common/LinkList'
 
@@ -78,7 +79,8 @@ export default async function HelpSectionView({ section, locale }: HelpSectionVi
           )}
 
           {/* Cross-navigation to the other help sections. */}
-          <div className="mt-16 border-t border-gray-200 pt-8 dark:border-gray-800">
+          <Divider className="mb-8 mt-16" />
+          <div>
             <Link
               href="/help"
               className="group inline-flex items-center gap-2 font-medium text-body-color transition-colors hover:text-primary dark:text-body-color-dark dark:hover:text-primary"

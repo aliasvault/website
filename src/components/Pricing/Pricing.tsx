@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
+import Divider from "@/components/Common/Divider";
 import { buttonClasses } from "@/components/Common/Button";
 import { SIGNUP_URL } from "@/components/Header/navigation";
 import { cardClasses } from "@/components/Common/Card";
@@ -263,7 +264,8 @@ export default function Pricing({ faq }: { faq?: ReactNode }) {
       </div>
 
       <div className="container mt-16 md:mt-20">
-        <section className="mx-auto max-w-3xl space-y-8 border-t border-gray-200 pt-16 dark:border-gray-800 md:pt-20">
+        <Divider className="mx-auto mb-16 max-w-3xl md:mb-20" />
+        <section className="mx-auto max-w-3xl space-y-8">
           <h2 className="text-center text-2xl font-bold text-black dark:text-white sm:text-3xl md:text-4xl">
             {t("approach.title")}
           </h2>

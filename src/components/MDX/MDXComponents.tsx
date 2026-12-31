@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import Divider from '@/components/Common/Divider'
 import { GitHubRelease } from '@/components/Common/GitHubRelease'
 import ClickableImage from './ClickableImage'
 import FeatureBlock from './FeatureBlock'
@@ -95,10 +96,5 @@ export const components = {
       {...props}
     />
   ),
-  hr: (props: ComponentProps<'hr'>) => (
-    <hr
-      className="my-8 border-0 border-t border-gray-200 dark:border-gray-700"
-      {...props}
-    />
-  ),
+  hr: () => <Divider className="my-8" />,
 }

@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { SiOpencollective } from "react-icons/si";
 import { Link } from "@/i18n/navigation";
 import AnchorHeading from "@/components/Common/AnchorHeading";
+import Divider from "@/components/Common/Divider";
 import { buttonClasses } from "@/components/Common/Button";
 
 const BUY_ME_A_COFFEE_URL = "https://www.buymeacoffee.com/lanedirt";
@@ -110,12 +111,15 @@ const SupportUs = () => {
             </ul>
           </div>
 
-          <p className={`border-t border-body-color/20 pt-8 dark:border-body-color-dark/20 ${paragraphClassName}`}>
-            {t("closing.text")}{" "}
-            <a href="mailto:support@aliasvault.com" className="text-link">
-              support@aliasvault.com
-            </a>
-          </p>
+          <div>
+            <Divider className="mb-8" />
+            <p className={paragraphClassName}>
+              {t("closing.text")}{" "}
+              <a href="mailto:support@aliasvault.com" className="text-link">
+                support@aliasvault.com
+              </a>
+            </p>
+          </div>
         </div>
       </div>
     </section>
