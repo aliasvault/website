@@ -101,7 +101,7 @@ const ContactContent = () => {
                   href={statusUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-primary hover:underline"
+                  className="text-link"
               >
                 {t('contact.content.status.link')}
               </a>
@@ -123,14 +123,14 @@ const ContactContent = () => {
             <div className="mt-4">
             <Link
                   href="/faq"
-                  className="text-primary hover:underline"
+                  className="text-link"
               >
                 {t('contact.content.faq.links.faq')}
               </Link>
               {" • "}
               <Link
                   href="/docs"
-                  className="text-primary hover:underline"
+                  className="text-link"
               >
                 {t('contact.content.faq.links.docs')}
               </Link>
@@ -155,7 +155,7 @@ const ContactContent = () => {
                     href="https://github.com/aliasvault/aliasvault/issues"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-primary hover:underline"
+                    className="text-link"
                 >
                   {t('contact.content.support.links.github')}
                 </a>
@@ -165,7 +165,7 @@ const ContactContent = () => {
                     href="https://discord.gg/DsaXMTEtpF"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-primary hover:underline"
+                    className="text-link"
                 >
                   {t('contact.content.support.links.discord')}
                 </a>
@@ -190,7 +190,7 @@ const ContactContent = () => {
                   href="https://github.com/aliasvault/aliasvault/discussions/categories/ideas"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-primary hover:underline"
+                  className="text-link"
               >
                 {t('contact.content.features.links.submit')}
               </a>
@@ -199,7 +199,7 @@ const ContactContent = () => {
                   href="https://discord.gg/DsaXMTEtpF"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-primary hover:underline"
+                  className="text-link"
               >
                {t('contact.content.features.links.discuss')}
               </a>
@@ -221,14 +221,14 @@ const ContactContent = () => {
             <div className="mt-4">
               <Link
                   href="/responsible-disclosure"
-                  className="text-primary hover:underline"
+                  className="text-link"
               >
                 {t('contact.content.security.links.disclosure')}
               </Link>
               {" • "}
               <a
                   href="mailto:security@aliasvault.com"
-                  className="text-primary hover:underline"
+                  className="text-link"
               >
                 {t('contact.content.security.links.email')}
               </a>
@@ -250,7 +250,7 @@ const ContactContent = () => {
             <div className="mt-4">
               <Link
                   href="/support-us"
-                  className="text-primary hover:underline"
+                  className="text-link"
               >
                 {t('contact.content.donations.link')}
               </Link>
@@ -262,7 +262,7 @@ const ContactContent = () => {
               {t('contact.content.closing.text')}{" "}
               <a
                 href="mailto:support@aliasvault.com"
-                className="text-primary hover:underline"
+                className="text-link"
               >
                 support@aliasvault.com
               </a>

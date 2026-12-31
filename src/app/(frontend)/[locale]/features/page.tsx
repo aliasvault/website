@@ -92,7 +92,7 @@ export default async function Features() {
           <div className="text-center mt-8">
             <p className="text-base text-gray-700 dark:text-gray-300">
               {t('features.legend.roadmapText')}{" "}
-              <Link href="/roadmap" className="text-primary-500 hover:underline">
+              <Link href="/roadmap" className="text-link">
                 {t('features.legend.roadmapLink')}
               </Link>
             </p>

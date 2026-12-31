@@ -15,7 +15,7 @@ const Documentation = () => {
                 href="https://docs.aliasvault.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-primary hover:underline"
+                className="text-link"
               >
                 docs.aliasvault.com
               </a>.
@@ -34,7 +34,7 @@ const Documentation = () => {
                 Check our{" "}
                 <Link
                   href="/contact"
-                  className="text-primary hover:underline"
+                  className="text-link"
                 >
                   Contact page
                 </Link>{" "}

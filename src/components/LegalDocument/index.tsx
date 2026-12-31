@@ -6,8 +6,6 @@ import { Link } from "@/i18n/navigation";
 import { headingId } from "@/lib/lexical";
 import type { ContentPage } from "@/lib/pages";
 
-const linkClassName = "text-primary hover:underline";
-
 const contentClassName = "body-text leading-7 [&_h2]:mb-4 [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-black [&_h2]:dark:text-white [&_h2]:sm:text-2xl [&_h2]:lg:text-xl [&_h2]:xl:text-2xl [&_h3]:mb-2 [&_h3]:mt-6 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-black [&_h3]:dark:text-white [&_li]:ml-6 [&_li]:list-disc [&_p+p]:mt-4 [&_p+ul]:mt-4 [&_strong]:font-semibold [&_strong]:text-black [&_strong]:dark:text-white [&_ul+p]:mt-4 [&_ul]:space-y-2 [&>h2:first-child]:mt-0";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -24,9 +22,9 @@ function sectionId(text: string): string {
 
 function LegalLink({ href = "", newTab = false, ...props }: ComponentProps<"a"> & { newTab?: boolean }) {
   // Site links get the locale prefix, external links open in a new tab.
-  if (href.startsWith("/")) return <Link href={href} className={linkClassName} {...(newTab ? { target: "_blank" } : {})} {...props} />;
+  if (href.startsWith("/")) return <Link href={href} className="text-link" {...(newTab ? { target: "_blank" } : {})} {...props} />;
   const external = newTab || href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {};
-  return <a href={href} className={linkClassName} {...external} {...props} />;
+  return <a href={href} className="text-link" {...external} {...props} />;
 }
 
 const converters =

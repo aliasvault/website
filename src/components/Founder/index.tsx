@@ -41,7 +41,7 @@ const Founder = () => {
               </p>
               <p>
                 {t('founder.story.paragraph4')}{" "}
-                <Link href="/mission" className="text-primary">
+                <Link href="/mission" className="text-link">
                   {t('founder.story.missionLink')}
                 </Link>{" "}
                 {t('founder.story.paragraph4End')}

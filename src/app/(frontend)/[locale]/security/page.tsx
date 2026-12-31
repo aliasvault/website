@@ -51,7 +51,7 @@ const TrustAndSecurityPage = () => {
                   href="https://docs.aliasvault.com/architecture/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-primary hover:underline"
+                  className="text-link"
                 >
                   {t("encryption.docsLinkText")}
                 </a>
@@ -87,7 +87,7 @@ const TrustAndSecurityPage = () => {
                                 href="https://status.aliasvault.com"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-primary hover:underline"
+                                className="text-link"
                               >
                                 status.aliasvault.com
                               </a>
@@ -123,7 +123,7 @@ const TrustAndSecurityPage = () => {
                   href="https://status.aliasvault.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-primary hover:underline"
+                  className="text-link"
                 >
                   {t("backups.statusLinkText")}
                 </a>

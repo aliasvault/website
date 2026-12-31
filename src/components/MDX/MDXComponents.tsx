@@ -19,7 +19,7 @@ export const components = {
   Callout,
   a: (props: ComponentProps<'a'>) => (
     <a
-      className="text-primary transition-all duration-300 hover:underline"
+      className="text-link"
       {...props}
     />
   ),

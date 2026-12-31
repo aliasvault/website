@@ -28,7 +28,7 @@ export default function PrintCoverLink({ publication, caption, children }: Print
       pdf={mention.pdf}
       publication={mention.publication}
       caption={caption}
-      className="text-left font-medium text-primary hover:underline"
+      className="text-left font-medium text-link"
     >
       {children}
     </CoverLightbox>

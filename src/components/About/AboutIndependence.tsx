@@ -31,7 +31,7 @@ const AboutIndependence = () => {
               <p className="text-base leading-relaxed text-body-color dark:text-body-color-dark">
                 {t.rich(`items.${item}.text`, {
                   link: (chunks: ReactNode) => (
-                    <Link href={LINKS[item] ?? "#"} className="text-primary hover:underline">
+                    <Link href={LINKS[item] ?? "#"} className="text-link">
                       {chunks}
                     </Link>
                   ),

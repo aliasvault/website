@@ -112,7 +112,7 @@ export default function SourceCode() {
 
             <p className="body-text mt-4">
               {t("platforms.roadmap.roadmapLink")}{" "}
-              <Link href="/roadmap" className="text-primary hover:underline">
+              <Link href="/roadmap" className="text-link">
                 {t("platforms.roadmap.roadmapLinkText")}
               </Link>
               .

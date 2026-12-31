@@ -54,9 +54,9 @@ const AboutTeam = () => {
             <h3 className="mb-3 text-2xl font-bold text-black dark:text-white">{t("community.title")}</h3>
             <p className="mb-6 text-base leading-relaxed text-body-color dark:text-body-color-dark">{t("community.text")}</p>
             <div className="mt-auto flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
-              <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">{t("community.join")} &rarr;</a>
-              <a href={CROWDIN_URL} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">{t("community.translate")} &rarr;</a>
-              <a href={CONTRIBUTORS_URL} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">{t("community.contributors")} &rarr;</a>
+              <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer" className="text-link">{t("community.join")} &rarr;</a>
+              <a href={CROWDIN_URL} target="_blank" rel="noopener noreferrer" className="text-link">{t("community.translate")} &rarr;</a>
+              <a href={CONTRIBUTORS_URL} target="_blank" rel="noopener noreferrer" className="text-link">{t("community.contributors")} &rarr;</a>
             </div>
           </Card>
         </div>

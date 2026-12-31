@@ -268,7 +268,7 @@ const HallOfFame = () => {
                       href={vuln.advisoryUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center text-sm font-medium text-primary hover:underline"
+                      className="inline-flex items-center text-sm font-medium text-link"
                     >
                       View Advisory
                       <svg

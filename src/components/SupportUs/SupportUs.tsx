@@ -11,17 +11,15 @@ const OPEN_COLLECTIVE_URL = "https://opencollective.com/aliasvault";
 
 const paragraphClassName = "body-text";
 const headingClassName = "mb-4 text-xl font-bold text-black dark:text-white sm:text-2xl";
-const linkClassName = "text-primary hover:underline";
-
 /** Inline link for `t.rich` messages: external URLs open in a new tab, paths use the locale-aware Link. */
 const richLink = (href: string) => {
   const RichLink = (chunks: ReactNode) =>
     href.startsWith("http") ? (
-      <a href={href} target="_blank" rel="noopener noreferrer" className={linkClassName}>
+      <a href={href} target="_blank" rel="noopener noreferrer" className="text-link">
         {chunks}
       </a>
     ) : (
-      <Link href={href} className={linkClassName}>
+      <Link href={href} className="text-link">
         {chunks}
       </Link>
     );
@@ -114,7 +112,7 @@ const SupportUs = () => {
 
           <p className={`border-t border-body-color/20 pt-8 dark:border-body-color-dark/20 ${paragraphClassName}`}>
             {t("closing.text")}{" "}
-            <a href="mailto:support@aliasvault.com" className={linkClassName}>
+            <a href="mailto:support@aliasvault.com" className="text-link">
               support@aliasvault.com
             </a>
           </p>

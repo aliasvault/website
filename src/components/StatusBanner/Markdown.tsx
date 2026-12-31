@@ -9,7 +9,7 @@ function safeHref(url: string): string | null {
   return /^(https?:\/\/|mailto:)/i.test(url) ? url : null;
 }
 
-const LINK_CLASS = "text-primary underline hover:no-underline";
+const LINK_CLASS = "text-link";
 
 function link(key: number, href: string, children: ReactNode, className: string) {
   const external = !href.startsWith("mailto:");

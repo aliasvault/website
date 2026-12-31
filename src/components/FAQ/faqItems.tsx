@@ -12,7 +12,7 @@ function FaqAnswer({ entry, learnMoreLabel }: { entry: FaqEntry; learnMoreLabel:
       {entry.related ? (
         <Link
           href={`/help/${entry.related.slug}`}
-          className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+          className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-link"
         >
           {learnMoreLabel}: {entry.related.title}
           <FiArrowRight className="h-4 w-4" aria-hidden />

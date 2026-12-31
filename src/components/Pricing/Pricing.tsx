@@ -253,7 +253,7 @@ export default function Pricing({ faq }: { faq?: ReactNode }) {
             <p className="body-text">
               <span className="font-semibold text-black dark:text-white">{t("selfHost.title")}</span>{" "}
               {t("selfHost.body")}{" "}
-              <Link href="/open-source" className="text-primary hover:underline">
+              <Link href="/open-source" className="text-link">
                 {t("selfHost.cta")}
               </Link>
             </p>
@@ -322,19 +322,19 @@ export default function Pricing({ faq }: { faq?: ReactNode }) {
               </a>
             </div>
             <p className="body-text">
-              <Link href="/support-us" className="text-primary hover:underline">
+              <Link href="/support-us" className="text-link">
                 {t("support.supportUsLink")}
               </Link>
               {" · "}
-              <Link href="/contact" className="text-primary hover:underline">
+              <Link href="/contact" className="text-link">
                 {t("support.contactLink")}
               </Link>
               {" · "}
-              <Link href="/mission" className="text-primary hover:underline">
+              <Link href="/mission" className="text-link">
                 {t("support.missionLink")}
               </Link>
               {" · "}
-              <Link href="/features" className="text-primary hover:underline">
+              <Link href="/features" className="text-link">
                 {t("support.featuresLink")}
               </Link>
             </p>

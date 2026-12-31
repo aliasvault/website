@@ -15,14 +15,14 @@ const AlertBanner = () => {
             href={statusUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-primary font-semibold hover:underline ml-1"
+            className="text-link font-semibold ml-1"
           >
             {t('alertBanner.statusLink')}
           </a>{" "}
           {t('alertBanner.contactPrompt')}
           <a
             href="mailto:support@aliasvault.com"
-            className="text-primary font-semibold hover:underline ml-1"
+            className="text-link font-semibold ml-1"
           >
             support@aliasvault.com
           </a>

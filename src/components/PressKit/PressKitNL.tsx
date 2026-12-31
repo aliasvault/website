@@ -252,7 +252,7 @@ const PressKitNL = ({ githubStars }: { githubStars: number | null }) => {
                           href="https://www.youtube.com/watch?v=nX_a21yufCg&t=1916s"
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-medium text-primary hover:underline"
+                          className="font-medium text-link"
                         >
                           My Self Hosting Journey Part 3! | Jellyfin, Immich, Navidrome, Aliasvault, Adguardhome, Tailscale
                         </a>
@@ -270,7 +270,7 @@ const PressKitNL = ({ githubStars }: { githubStars: number | null }) => {
                           href="https://www.youtube.com/watch?v=ebaXqxEuyuA&pp=ygUKYWxpYXN2YXVsdA%3D%3D"
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-medium text-primary hover:underline"
+                          className="font-medium text-link"
                         >
                           Email Aliases + Password Manager in ONE App | AliasVault: The Ultimate Privacy Tool
                         </a>
@@ -288,7 +288,7 @@ const PressKitNL = ({ githubStars }: { githubStars: number | null }) => {
                           href="https://www.youtube.com/watch?v=BYlDoSGieaM"
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-medium text-primary hover:underline"
+                          className="font-medium text-link"
                         >
                           AliasVault - Don&apos;t wait any longer and protect your passwords
                         </a>
@@ -306,7 +306,7 @@ const PressKitNL = ({ githubStars }: { githubStars: number | null }) => {
                           href="https://www.youtube.com/watch?v=T7IqvNj5b2M"
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-medium text-primary hover:underline"
+                          className="font-medium text-link"
                         >
                           AliasVault: The Ultimate Open Source Tool for Secure Passwords and Private Identities
                         </a>
@@ -361,7 +361,7 @@ const PressKitNL = ({ githubStars }: { githubStars: number | null }) => {
                           href="https://veiliginternetten.nl/wat-een-wachtwoordmanager/"
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-medium text-primary hover:underline"
+                          className="font-medium text-link"
                         >
                           Veiliginternetten.nl: vermeld in het overzicht van Europese wachtwoordmanagers
                         </a>
@@ -379,7 +379,7 @@ const PressKitNL = ({ githubStars }: { githubStars: number | null }) => {
                           href="https://id.nl/huis-en-entertainment/computer-en-gaming/laptops-en-ultrabooks/aliasvault-voor-elk-account-een-andere-identiteit"
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-medium text-primary hover:underline"
+                          className="font-medium text-link"
                         >
                           ID.nl: AliasVault: voor elk account een andere identiteit
                         </a>
@@ -410,7 +410,7 @@ const PressKitNL = ({ githubStars }: { githubStars: number | null }) => {
                           href="https://itsfoss.com/aliasvault/"
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-medium text-primary hover:underline"
+                          className="font-medium text-link"
                         >
                           It&apos;s FOSS: AliasVault is The Bitwarden Alternative You Didn&apos;t Know You Needed
                         </a>
@@ -428,7 +428,7 @@ const PressKitNL = ({ githubStars }: { githubStars: number | null }) => {
                           href="https://tweakers.net/downloads/76602/aliasvault-0280.html"
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-medium text-primary hover:underline"
+                          className="font-medium text-link"
                         >
                           Tweakers.nl: AliasVault 0.28.0
                         </a>
@@ -446,7 +446,7 @@ const PressKitNL = ({ githubStars }: { githubStars: number | null }) => {
                           href="https://opensourcedaily.blog/aliasvault-the-self-hosted-password-manager/"
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-medium text-primary hover:underline"
+                          className="font-medium text-link"
                         >
                           Open Source Daily: AliasVault - The Self-Hosted Password Manager
                         </a>
@@ -464,7 +464,7 @@ const PressKitNL = ({ githubStars }: { githubStars: number | null }) => {
                           href="https://noted.lol/aliasvault/"
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-medium text-primary hover:underline"
+                          className="font-medium text-link"
                         >
                           Noted.lol: Self Hosted Password Manager with Built-In Email Server
                         </a>
@@ -493,7 +493,7 @@ const PressKitNL = ({ githubStars }: { githubStars: number | null }) => {
                           href="https://www.reddit.com/r/AliasVault/"
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-medium text-primary hover:underline"
+                          className="font-medium text-link"
                         >
                           Reddit r/AliasVault
                         </a>
@@ -512,7 +512,7 @@ const PressKitNL = ({ githubStars }: { githubStars: number | null }) => {
                           href="https://discuss.privacyguides.net/t/aliasvault-open-source-e2ee-password-email-alias-manager/24436"
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-medium text-primary hover:underline"
+                          className="font-medium text-link"
                         >
                           PrivacyGuides Forum
                         </a>
@@ -531,7 +531,7 @@ const PressKitNL = ({ githubStars }: { githubStars: number | null }) => {
                           href="https://www.reddit.com/r/selfhosted/comments/1hvrat0/aliasvault_opensource_password_email_alias/"
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-medium text-primary hover:underline"
+                          className="font-medium text-link"
                         >
                           Reddit r/selfhosted
                         </a>
@@ -550,7 +550,7 @@ const PressKitNL = ({ githubStars }: { githubStars: number | null }) => {
                           href="https://www.reddit.com/r/privacy/comments/1hci4jx/i_built_an_opensource_password_and_alias_manager/"
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-medium text-primary hover:underline"
+                          className="font-medium text-link"
                         >
                           Reddit r/privacy
                         </a>
@@ -579,7 +579,7 @@ const PressKitNL = ({ githubStars }: { githubStars: number | null }) => {
                           href="https://github.com/pluja/awesome-privacy?tab=readme-ov-file#password-managers"
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-medium text-primary hover:underline"
+                          className="font-medium text-link"
                         >
                           Awesome Privacy
                         </a>
@@ -598,7 +598,7 @@ const PressKitNL = ({ githubStars }: { githubStars: number | null }) => {
                           href="https://awesome-selfhosted.net/tags/password-managers.html"
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-medium text-primary hover:underline"
+                          className="font-medium text-link"
                         >
                           Awesome Self-Hosted
                         </a>
@@ -617,7 +617,7 @@ const PressKitNL = ({ githubStars }: { githubStars: number | null }) => {
                           href="https://alternativeto.net/software/aliasvault/about"
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-medium text-primary hover:underline"
+                          className="font-medium text-link"
                         >
                           AlternativeTo
                         </a>
@@ -636,7 +636,7 @@ const PressKitNL = ({ githubStars }: { githubStars: number | null }) => {
             {/* Add more coverage note */}
             <Card className="mt-8 text-center">
               <p className="text-sm text-gray-600 dark:text-gray-400">
-                Heb je geschreven over AliasVault? <a href="mailto:press@aliasvault.com" className="text-primary hover:underline">Laat het ons weten</a> om hier te worden gepubliceerd.
+                Heb je geschreven over AliasVault? <a href="mailto:press@aliasvault.com" className="text-link">Laat het ons weten</a> om hier te worden gepubliceerd.
               </p>
             </Card>
           </div>

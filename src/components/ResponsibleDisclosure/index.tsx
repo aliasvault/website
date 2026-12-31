@@ -23,7 +23,7 @@ const ResponsibleDisclosureContent = () => {
                 {t('responsibleDisclosure.content.email')}{' '}
                 <a
                   href="mailto:security@aliasvault.com"
-                  className="font-semibold block mt-2 text-primary hover:underline"
+                  className="font-semibold block mt-2 text-link"
                 >
                   {t('responsibleDisclosure.content.emailAddress')}
                 </a>
@@ -37,7 +37,7 @@ const ResponsibleDisclosureContent = () => {
                   href="https://github.com/aliasvault/aliasvault/blob/main/SECURITY.md"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center text-base font-semibold text-primary hover:underline ml-1"
+                  className="inline-flex items-center text-base font-semibold text-link ml-1"
                 >
                   {t('responsibleDisclosure.content.fullPolicy.linkText')}
                   <svg

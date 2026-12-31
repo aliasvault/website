@@ -31,6 +31,11 @@
     @apply text-base font-normal leading-relaxed text-body-color dark:text-body-color-dark;
   }
 
+  /* Links in text; the underline fades in on hover. */
+  .text-link {
+    @apply text-primary underline decoration-transparent underline-offset-4 transition-colors duration-200 hover:decoration-current;
+  }
+
   input[type="checkbox"]:checked ~ label span svg {
     @apply inline-flex;
   }
@@ -78,7 +83,7 @@
     @apply body-text mb-2 leading-7 sm:text-lg sm:leading-8;
   }
   .rich-text :where(a) {
-    @apply text-primary transition-all duration-300 hover:underline;
+    @apply text-link;
   }
   .rich-text :where(blockquote) {
     @apply my-8 border-l-4 border-primary bg-primary/5 px-6 py-4 italic text-body-color dark:text-body-color-dark;
@@ -129,7 +134,7 @@
     @apply mb-1;
   }
   .faq-answer :where(a) {
-    @apply text-primary underline decoration-primary/30 underline-offset-2 transition-all duration-200 hover:decoration-primary;
+    @apply text-link;
   }
   .faq-answer :where(strong) {
     @apply font-semibold text-black dark:text-white;
