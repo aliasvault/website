@@ -14,6 +14,9 @@ import { Faqs } from './src/payload/collections/Faqs'
 import { Pages } from './src/payload/collections/Pages'
 import { GitHubReleaseBlock } from './src/payload/blocks/GitHubReleaseBlock'
 import { CallToActionBlock } from './src/payload/blocks/CallToActionBlock'
+import { StatsBlock } from './src/payload/blocks/StatsBlock'
+import { CalloutBlock } from './src/payload/blocks/CalloutBlock'
+import { QuoteBlock } from './src/payload/blocks/QuoteBlock'
 import { surveysPlugin } from './src/payload/surveys'
 import { migrations } from './src/migrations'
 import { assertRequiredEnv } from './src/lib/env'
@@ -44,7 +47,7 @@ export default buildConfig({
           },
         },
       }),
-      BlocksFeature({ blocks: [GitHubReleaseBlock, CallToActionBlock] }),
+      BlocksFeature({ blocks: [GitHubReleaseBlock, CallToActionBlock, StatsBlock, CalloutBlock, QuoteBlock] }),
     ],
   }),
   secret: payloadSecret || '',

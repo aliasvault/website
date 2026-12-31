@@ -26,7 +26,7 @@ export const CallToActionBlock: Block = {
       required: true,
       admin: {
         description:
-          'A page on this site as a path, e.g. /survey/my-survey (the language prefix is added automatically), or a full https:// URL (opens in a new tab).',
+          'A page on this site as a path, e.g. /survey/my-survey (the language prefix is added automatically), or a full https:// URL or file such as /audits/report.pdf (opens in a new tab).',
       },
       validate: (value: unknown) =>
         !value || isAllowedCtaUrl(value) || 'Use a path starting with / or a full https:// URL.',

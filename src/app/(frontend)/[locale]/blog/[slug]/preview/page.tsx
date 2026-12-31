@@ -20,7 +20,7 @@ export default async function BlogPreviewPage({
   if (!post) notFound()
   return (
     <>
-      <ArticlePreview post={post} />
+      <ArticlePreview post={post} locale={locale} />
       <AdminEditButton collection="posts" id={post.id} locale={locale} />
     </>
   )

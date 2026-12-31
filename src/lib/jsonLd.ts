@@ -1,6 +1,7 @@
 /**
  * schema.org / JSON-LD builders.
  */
+import type { ContentPost } from '@/lib/blog'
 import type { HelpArticle } from '@/lib/help'
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.aliasvault.com'
@@ -112,6 +113,28 @@ export function articleJsonLd({
   ]
   if (article.faq.length) {
     graph.push(faqPage(article.faq.map((f) => ({ question: f.question, answer: f.answerText }))))
+  }
+  return { '@context': 'https://schema.org', '@graph': graph }
+}
+
+/** JSON-LD for a blog post: BlogPosting and, when it has one, its FAQ. */
+export function blogPostJsonLd({ post, url, locale }: { post: ContentPost; url: string; locale: string }) {
+  const graph: Record<string, unknown>[] = [
+    {
+      '@type': 'BlogPosting',
+      headline: post.title,
+      description: post.description,
+      inLanguage: locale,
+      url,
+      mainEntityOfPage: url,
+      ...(post.date ? { datePublished: post.date } : {}),
+      ...(post.image ? { image: new URL(post.image, BASE_URL).href } : {}),
+      author: { '@type': 'Person', name: post.author.name },
+      publisher: ORG,
+    },
+  ]
+  if (post.faq.length) {
+    graph.push(faqPage(post.faq.map((f) => ({ question: f.question, answer: f.answerText }))))
   }
   return { '@context': 'https://schema.org', '@graph': graph }
 }

@@ -2,19 +2,10 @@ import { getPayloadClient } from '@/payload/client'
 import type { User } from '@/payload-types'
 import { routing } from '@/i18n/routing'
 import { HELP_DEFAULT_SECTION, getHelpSection } from '@/lib/help-sections'
-import { lexicalToMarkdown, lexicalToPlainText } from '@/lib/lexical'
+import { lexicalToPlainText } from '@/lib/lexical'
+import { mapArticleFaq, type ArticleFaqItem } from '@/lib/article-faq'
 
 export type HelpStatus = 'draft' | 'published'
-
-export interface HelpFaqItem {
-  question: string
-  /** Lexical rich text. */
-  answer: unknown
-  /** Answer as plain text (JSON-LD). */
-  answerText: string
-  /** Answer as Markdown with links (.md twin). */
-  answerMarkdown: string
-}
 
 /** Lightweight reference to another article (for related lists). */
 export interface HelpArticleRef {
@@ -32,7 +23,7 @@ export interface HelpArticle extends HelpArticleRef {
   summary?: string
   seoTitle?: string
   tags: string[]
-  faq: HelpFaqItem[]
+  faq: ArticleFaqItem[]
   related: HelpArticleRef[]
   author?: string
   order: number
@@ -89,17 +80,7 @@ function mapArticle(doc: any): HelpArticle {
     summary: doc.summary || undefined,
     seoTitle: doc.seoTitle || undefined,
     tags: Array.isArray(doc.tags) ? doc.tags : [],
-    faq: Array.isArray(doc.faq)
-      ? doc.faq
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          .map((f: any) => ({
-            question: f?.question ?? '',
-            answer: f?.answer,
-            answerText: lexicalToPlainText(f?.answer),
-            answerMarkdown: lexicalToMarkdown(f?.answer),
-          }))
-          .filter((f: HelpFaqItem) => f.question && f.answerText)
-      : [],
+    faq: mapArticleFaq(doc.faq),
     related: Array.isArray(doc.related)
       ? // eslint-disable-next-line @typescript-eslint/no-explicit-any
         doc.related.filter((r: any) => r && typeof r === 'object' && r.slug).map(mapRef)

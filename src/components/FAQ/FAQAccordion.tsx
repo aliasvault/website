@@ -28,6 +28,8 @@ type FAQAccordionProps = {
   copyLabel?: string;
   /** Renders inside a parent container (e.g. pricing page) without extra section/container wrappers. */
   embedded?: boolean;
+  /** Fills the parent instead of a centered 800px column, e.g. inside an article. */
+  fullWidth?: boolean;
 };
 
 const FAQAccordion = ({
@@ -38,6 +40,7 @@ const FAQAccordion = ({
   className = "",
   copyLabel = "Copy link",
   embedded = false,
+  fullWidth = false,
 }: FAQAccordionProps) => {
   // Several answers can be open at once, so readers can compare them.
   const [openSlugs, setOpenSlugs] = useState<string[]>([]);
@@ -99,7 +102,7 @@ const FAQAccordion = ({
   const accordion = (
     <>
       {title ? <SectionTitle title={title} paragraph={description ?? ""} center width="800px" /> : null}
-      <div className="mx-auto max-w-[800px]">
+      <div className={fullWidth ? "" : "mx-auto max-w-[800px]"}>
         {items.map((faq) => {
           const isOpen = openSlugs.includes(faq.slug);
           return (
@@ -146,11 +149,13 @@ const FAQAccordion = ({
                 </svg>
               </div>
               <div
-                className={`transform transition-all duration-300 ease-in-out ${
-                  isOpen ? "visible max-h-128 opacity-100" : "invisible max-h-0 opacity-0"
+                className={`grid transition-all duration-300 ease-in-out ${
+                  isOpen ? "visible grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0"
                 }`}
               >
-                <div className="border-t border-gray-200 px-6 py-4 dark:border-white/10">{faq.answer}</div>
+                <div className="min-h-0 overflow-hidden">
+                  <div className="border-t border-gray-200 px-6 py-4 dark:border-white/10">{faq.answer}</div>
+                </div>
               </div>
             </div>
           );

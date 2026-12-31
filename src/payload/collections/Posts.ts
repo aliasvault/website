@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 import { publishedOrAuthenticated, authenticated, adminsOnly } from '../access'
 import { previewUrl } from '../livePreview'
 import { articleFields } from './articleFields'
+import { articleFaqField } from './articleFaqField'
 import { revalidateAfterChange, revalidateAfterDelete } from '../hooks/revalidate'
 
 export const Posts: CollectionConfig = {
@@ -24,6 +25,7 @@ export const Posts: CollectionConfig = {
   },
   fields: [
     ...articleFields,
+    articleFaqField,
     {
       name: 'layout',
       type: 'select',

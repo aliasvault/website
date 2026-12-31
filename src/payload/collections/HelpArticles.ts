@@ -3,7 +3,7 @@ import { publishedOrAuthenticated, authenticated, adminsOnly } from '../access'
 import { previewUrl } from '../livePreview'
 import { revalidateAfterChange, revalidateAfterDelete } from '../hooks/revalidate'
 import { authorSelectOptions } from '@/lib/authors'
-import { faqAnswerEditor } from './faqAnswerEditor'
+import { articleFaqField } from './articleFaqField'
 import {
   helpSectionSelectOptions,
   HELP_DEFAULT_SECTION,
@@ -119,19 +119,7 @@ export const HelpArticles: CollectionConfig = {
       },
       filterOptions: ({ id }) => ({ id: { not_equals: id } }),
     },
-    {
-      name: 'faq',
-      type: 'array',
-      localized: true,
-      labels: { singular: 'FAQ', plural: 'FAQs' },
-      admin: {
-        description: 'Optional Q&A pairs. Rendered at the bottom and emitted as FAQPage structured data.',
-      },
-      fields: [
-        { name: 'question', type: 'text', required: true },
-        { name: 'answer', type: 'richText', required: true, editor: faqAnswerEditor },
-      ],
-    },
+    articleFaqField,
     {
       name: 'author',
       type: 'select',

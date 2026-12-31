@@ -2,6 +2,7 @@ import { getPayloadClient } from '@/payload/client'
 import type { User } from '@/payload-types'
 import { resolveAuthor, type ResolvedAuthor } from './authors'
 import { lexicalToMarkdown } from './lexical'
+import { articleFaqMarkdown, mapArticleFaq, type ArticleFaqItem } from './article-faq'
 
 export interface ContentPost {
   /** Payload document id, used for the editor-only "Edit in admin" link. */
@@ -18,6 +19,8 @@ export interface ContentPost {
   author: ResolvedAuthor
   tags: string[]
   content: unknown
+  /** Blog only: Q&A pairs shown below the article. */
+  faq: ArticleFaqItem[]
 }
 
 /**
@@ -47,6 +50,7 @@ function mapPost(doc: any, type: 'blog' | 'news', locale: string): ContentPost {
     author: resolveAuthor(doc.author, locale),
     tags: Array.isArray(doc.tags) ? doc.tags : [],
     content: doc.content,
+    faq: mapArticleFaq(doc.faq),
   }
 }
 
@@ -122,6 +126,7 @@ export function contentPostToMarkdown(post: ContentPost): string {
   if (post.date) meta.push(`*Published: ${post.date}*`)
   if (post.tags?.length) meta.push(`*Tags: ${post.tags.join(', ')}*`)
   parts.push(...meta, '', '---', '', lexicalToMarkdown(post.content))
+  if (post.faq.length) parts.push('', articleFaqMarkdown(post.faq))
   return parts.join('\n')
 }
 

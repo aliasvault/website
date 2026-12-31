@@ -224,6 +224,14 @@ export function lexicalToMarkdown(data: any): string {
         if (f?.blockType === 'callToAction' && f.label && f.url) {
           const parts = [f.title && `**${f.title}**`, f.description, `[${f.label}](${f.url})`]
           blocks.push(parts.filter(Boolean).join('\n\n'))
+        } else if (f?.blockType === 'stats') {
+          const lines = (f.items ?? []).map((i: any) => `- **${i.value}** ${i.label}${i.note ? ` (${i.note})` : ''}`)
+          blocks.push(lines.join('\n'))
+        } else if (f?.blockType === 'callout') {
+          blocks.push([f.title && `**${f.title}**`, lexicalToMarkdown(f.content)].filter(Boolean).join('\n\n'))
+        } else if (f?.blockType === 'quote' && f.text) {
+          const lines = [...f.text.split('\n'), ...(f.source ? ['', `Source: ${f.source}`] : [])]
+          blocks.push(lines.map((l: string) => `> ${l}`.trimEnd()).join('\n'))
         }
         break
       }

@@ -321,6 +321,30 @@ export interface Post {
     [k: string]: unknown;
   };
   /**
+   * Optional Q&A pairs. Rendered at the bottom and emitted as FAQPage structured data.
+   */
+  faq?:
+    | {
+        question: string;
+        answer: {
+          root: {
+            type: string;
+            children: {
+              type: any;
+              version: number;
+              [k: string]: unknown;
+            }[];
+            direction: ('ltr' | 'rtl') | null;
+            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+            indent: number;
+            version: number;
+          };
+          [k: string]: unknown;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  /**
    * 'full' hides the sidebar.
    */
   layout?: ('default' | 'full') | null;
@@ -841,6 +865,13 @@ export interface PostsSelect<T extends boolean = true> {
   tags?: T;
   author?: T;
   content?: T;
+  faq?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
   layout?: T;
   updatedAt?: T;
   createdAt?: T;

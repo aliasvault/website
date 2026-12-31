@@ -20,7 +20,7 @@ export default async function NewsPreviewPage({
   if (!post) notFound()
   return (
     <>
-      <ArticlePreview post={post} />
+      <ArticlePreview post={post} locale={locale} />
       <AdminEditButton collection="news" id={post.id} locale={locale} />
     </>
   )

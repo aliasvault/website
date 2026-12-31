@@ -4,6 +4,7 @@ import { GitHubRelease } from '@/components/Common/GitHubRelease'
 import CodeBlock from '@/components/Common/CodeBlock'
 import CtaBlock, { CtaButton } from '@/components/Common/CtaBlock'
 import { isAllowedCtaUrl } from '@/payload/blocks/CallToActionBlock'
+import Card from '@/components/Common/Card'
 import { headingId, transformCodeBlocks } from '@/lib/lexical'
 
 /**
@@ -14,6 +15,7 @@ import { headingId, transformCodeBlocks } from '@/lib/lexical'
  *   static /uploads/<filename> path, with caption).
  * - `githubRelease` blocks render the live GitHubRelease download widget.
  * - `callToAction` blocks render a theme button, or a CtaBlock card with a title.
+ * - `stats`, `callout` and `quote` blocks break up longer articles.
  * - `codeblock` nodes (synthesised from literal ```fences``` by
  *   transformCodeBlocks) render the styled CodeBlock component.
  */
@@ -70,7 +72,8 @@ const jsxConverters = ({ defaultConverters }: any) => ({
       const { label, url, title, description } = node?.fields ?? {}
       if (!label || !isAllowedCtaUrl(url)) return null
       const href = url.trim()
-      const external = !href.startsWith('/')
+      // Files such as PDFs have no language prefix and open in a new tab too.
+      const external = !href.startsWith('/') || /\.[a-z0-9]+$/i.test(href)
       return (
         <div className="rich-text-embed my-8">
           {title ? (
@@ -88,6 +91,39 @@ const jsxConverters = ({ defaultConverters }: any) => ({
         </div>
       )
     },
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    stats: ({ node }: any) => (
+      <Card as="ul" className="rich-text-embed my-8 flex list-none flex-col gap-6 text-center sm:flex-row sm:gap-4">
+        {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+        {(node?.fields?.items ?? []).map((item: any, i: number) => (
+          <li key={item.id ?? i} className="flex-1">
+            <span className="block text-4xl font-bold leading-tight text-primary">{item.value}</span>
+            <span className="mt-1 block text-base font-semibold leading-snug text-black dark:text-white">{item.label}</span>
+            {item.note && <span className="mt-1 block text-sm leading-snug">{item.note}</span>}
+          </li>
+        ))}
+      </Card>
+    ),
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    callout: ({ node }: any) => (
+      <Card variant="highlight" className="rich-text-embed my-8">
+        {node?.fields?.title && (
+          <p className="!mb-2 text-lg font-semibold text-black dark:text-white">{node.fields.title}</p>
+        )}
+        <RichText data={node?.fields?.content} className="faq-answer" />
+      </Card>
+    ),
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    quote: ({ node }: any) => (
+      <figure className="rich-text-embed my-10 border-l-4 border-primary pl-6">
+        <blockquote className="border-0 bg-transparent p-0 text-xl font-medium not-italic leading-relaxed text-black dark:text-white sm:text-2xl sm:leading-relaxed">
+          &ldquo;{node?.fields?.text}&rdquo;
+        </blockquote>
+        {node?.fields?.source && (
+          <figcaption className="mt-3 text-sm text-body-color dark:text-body-color-dark">{node.fields.source}</figcaption>
+        )}
+      </figure>
+    ),
   },
 })
 

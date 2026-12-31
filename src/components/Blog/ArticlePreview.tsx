@@ -1,5 +1,6 @@
 import RichText from '@/components/Lexical/RichText'
 import RefreshOnSave from '@/components/Lexical/RefreshOnSave'
+import ArticleFaq from '@/components/Blog/ArticleFaq'
 import type { ContentPost } from '@/lib/blog'
 import SingleBlog from '@/components/Blog/SingleBlog'
 import SingleNews from '@/components/Blog/SingleNews'
@@ -8,7 +9,7 @@ import SingleNews from '@/components/Blog/SingleNews'
  * In-theme preview of a blog/news article (drafts included), used by the Payload
  * Live Preview iframe. Intentionally simpler than the public article layout.
  */
-export default function ArticlePreview({ post }: { post: ContentPost }) {
+export default function ArticlePreview({ post, locale }: { post: ContentPost; locale: string }) {
   const serverURL = process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3100'
   return (
     <section className="pb-[120px] pt-[150px]">
@@ -26,6 +27,7 @@ export default function ArticlePreview({ post }: { post: ContentPost }) {
               {[post.author?.name, post.date].filter(Boolean).join(' · ')}
             </p>
             <RichText data={post.content} />
+            <ArticleFaq faq={post.faq} locale={locale} />
           </div>
         </div>
 

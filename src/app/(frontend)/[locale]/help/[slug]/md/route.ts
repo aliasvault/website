@@ -1,6 +1,7 @@
 import { getHelpArticleBySlug } from '@/lib/help'
 import { getHelpSection } from '@/lib/help-sections'
 import { lexicalToMarkdown } from '@/lib/lexical'
+import { articleFaqMarkdown } from '@/lib/article-faq'
 import en from '@/messages/en.json'
 import nl from '@/messages/nl.json'
 
@@ -36,10 +37,7 @@ export async function GET(
   if (article.updated) parts.push(`*Last updated: ${article.updated}*`)
   parts.push('', '---', '', lexicalToMarkdown(article.content))
 
-  if (article.faq.length) {
-    parts.push('', '## Frequently asked questions', '')
-    for (const f of article.faq) parts.push(`### ${f.question}`, '', f.answerMarkdown, '')
-  }
+  if (article.faq.length) parts.push('', articleFaqMarkdown(article.faq))
 
   return new Response(parts.join('\n'), {
     headers: { 'Content-Type': 'text/markdown; charset=utf-8' },

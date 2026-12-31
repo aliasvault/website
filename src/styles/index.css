@@ -107,6 +107,10 @@
   .faq-answer {
     @apply body-text leading-7;
   }
+  /* Also inside .rich-text blocks, where p and li are larger. */
+  .faq-answer :where(p, li) {
+    @apply text-base leading-7;
+  }
   .faq-answer :where(p, ul, ol) {
     @apply mb-4 last:mb-0;
   }

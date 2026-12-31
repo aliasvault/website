@@ -5,10 +5,13 @@ import { Link } from '@/i18n/navigation'
 import AdminEditButton from '@/components/Common/AdminEditButton'
 import { Metadata } from 'next'
 import RichText from '@/components/Lexical/RichText'
+import ArticleFaq from '@/components/Blog/ArticleFaq'
 import RelatedPost from '@/components/Blog/RelatedPost'
 import TagButton from '@/components/Blog/TagButton'
 import { getTranslations } from 'next-intl/server'
 import { generatePageSEOMetadata } from '@/lib/seo-utils'
+import { blogPostJsonLd, jsonLdScript } from '@/lib/jsonLd'
+import { routing } from '@/i18n/routing'
 
 // Post content lives in the Payload database (runtime-only), so render on demand
 // at request time rather than prerendering at build.
@@ -57,6 +60,14 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   if (!post) {
     notFound()
   }
+
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.aliasvault.com'
+  const url = `${baseUrl}${locale === routing.defaultLocale ? '' : `/${locale}`}/blog/${slug}`
+  const jsonLd = blogPostJsonLd({
+    post,
+    url,
+    locale,
+  })
 
   const useFullLayout = post.layout === 'full'
 
@@ -136,6 +147,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         <div data-aos="fade-up" data-aos-delay="200">
           <RichText data={post.content} />
         </div>
+        <ArticleFaq faq={post.faq} locale={locale} />
         {!useFullLayout && (
           <div className="items-center justify-between sm:flex">
             <div className="mb-5">
@@ -156,6 +168,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   return (
     <section className="pb-[120px] pt-[150px]">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(jsonLd) }} />
       <div className="container">
         <div className={`-mx-4 flex flex-wrap ${useFullLayout ? 'justify-center' : ''}`}>
           {contentArea}

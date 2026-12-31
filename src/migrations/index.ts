@@ -8,6 +8,7 @@ import * as migration_20261220_130300_help_faq_rich_text from './20261220_130300
 import * as migration_20261220_134553_help_published_date from './20261220_134553_help_published_date';
 import * as migration_20261223_101942_pages_schema from './20261223_101942_pages_schema';
 import * as migration_20261223_102000_pages_seed from './20261223_102000_pages_seed';
+import * as migration_20261227_183641_blog_faq from './20261227_183641_blog_faq';
 
 export const migrations = [
   {
@@ -59,5 +60,10 @@ export const migrations = [
     up: migration_20261223_102000_pages_seed.up,
     down: migration_20261223_102000_pages_seed.down,
     name: '20261223_102000_pages_seed',
+  },
+  {
+    up: migration_20261227_183641_blog_faq.up,
+    down: migration_20261227_183641_blog_faq.down,
+    name: '20261227_183641_blog_faq'
   },
 ];
